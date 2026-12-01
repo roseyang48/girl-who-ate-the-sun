@@ -48,23 +48,37 @@ init python:
         def remove_item(self, item):
             self.inventory.remove(item)
         
+        def has_item(self, item) -> bool:
+            return self.inventory.contains(item)
+        
         def add_memory(self, item):
             self.memories.append(item)
         
         def remove_memory(self, item):
             self.memories.remove(item)
         
+        def has_memory(self, item) -> bool:
+            return self.memories.contains(item)
+        
         def modify_sunlight(self, amount):
             self.sunlight += amount
+    
+    class item_data:
+        def __init__(self, name, image, decription):
+            self.name = name
+            self.image = image
+            self.description = description
     
     def do_nothing():
         pass
 
-    # config.keymap[]
+    config.keymap['player_menu'] = 'K_i'
+
     testWorld = world_data("test world", "bg.png")
     testObject = interactable("test/%s.png", "test_label")
     testWorld.add_content(testObject)
     player = player_data(testWorld)
+    currMenuScreen = "memories"
 
 # The game starts here.
 

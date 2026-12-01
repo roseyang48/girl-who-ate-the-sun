@@ -1,37 +1,36 @@
-2026-12-01 14:47:07 UTC
+2026-12-01 19:00:21 UTC
 Windows-10-10.0.26300
 Ren'Py 8.3.7.25031702
 
-Early init took 0.07s
-Loading error handling took 0.03s
-Loading script took 0.34s
-Loading save slot metadata took 0.03s
+Early init took 0.06s
+Loading error handling took 0.02s
+Loading script took 0.13s
+Loading save slot metadata took 0.02s
 Loading persistent took 0.00s
-Running init code took 0.07s
+Running init code took 0.06s
 Loading analysis data took 0.01s
 Analyze and compile ATL took 0.00s
 Reloading save slot metadata took 0.02s
 Index archives took 0.00s
-Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
 Dump and make backups took 0.05s
 Cleaning cache took 0.00s
 Making clean stores took 0.00s
-Initial gc took 0.03s
+Initial gc took 0.04s
 DPI scale factor: 1.500000
 nvdrs: Loaded, about to disable thread optimizations.
 nvdrs: Disabled thread optimizations.
-Creating interface object took 0.22s
+Creating interface object took 0.20s
 Cleaning stores took 0.00s
 Init translation took 0.00s
 Build styles took 0.00s
-Load screen analysis took 0.00s
-Analyze screens took 0.01s
-Save screen analysis took 0.01s
-Prepare screens took 0.04s
+Load screen analysis took 0.01s
+Analyze screens took 0.00s
+Save screen analysis took 0.00s
+Prepare screens took 0.03s
 Save pyanalysis. took 0.00s
-Save bytecode. took 0.03s
+Save bytecode. took 0.02s
 Running _start took 0.00s
-Interface start took 0.73s
+Interface start took 0.60s
 
 Initializing gl2 renderer:
 primary display bounds: (0, 0, 2560, 1600)
@@ -43,25 +42,2064 @@ Version: b'4.6.0 NVIDIA 617.14'
 Display Info: None
 Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
 Maximum texture size: 4096x4096
-Cleaning stores took 0.00s
-Init translation took 0.00s
-Build styles took 0.00s
-Load screen analysis took 0.02s
-Analyze screens took 0.00s
-Prepare screens took 0.00s
-Running _start took 0.00s
-Cleaning stores took 0.00s
-Init translation took 0.00s
-Build styles took 0.00s
-Load screen analysis took 0.01s
-Analyze screens took 0.00s
-Prepare screens took 0.00s
-Running _start took 0.00s
 Resetting cache.
-Early init took 159.92s
+Early init took 88.56s
 Loading error handling took 0.03s
+Loading script took 0.19s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+Running init code took 0.02s
+Loading analysis data took 0.01s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.01s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.03s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.03s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.14s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.00s
+Save screen analysis took 0.01s
+Prepare screens took 0.04s
+Save pyanalysis. took 0.01s
+Save bytecode. took 0.02s
+Running _start took 0.00s
+Interface start took 0.36s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 178.47s
+Loading error handling took 0.01s
+Loading script took 0.13s
+Loading save slot metadata took 0.01s
+Loading persistent took 0.00s
+Running init code took 0.02s
+Loading analysis data took 0.01s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.01s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.03s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.03s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.14s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.01s
+Prepare screens took 0.03s
+Save pyanalysis. took 0.01s
+Save bytecode. took 0.01s
+Running _start took 0.00s
+Interface start took 0.33s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 218.28s
+Loading error handling took 0.02s
+Loading script took 0.15s
+Loading save slot metadata took 0.01s
+Loading persistent took 0.00s
+Running init code took 0.01s
+Loading analysis data took 0.01s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.01s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.02s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.04s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.14s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.01s
+Prepare screens took 0.04s
+Save pyanalysis. took 0.01s
+Save bytecode. took 0.02s
+Running _start took 0.00s
+Interface start took 0.19s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+
+Full traceback:
+  File "game/script.rpy", line 89, in script
+    "HI"
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 2586, in execute
+    Say.execute(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 623, in execute
+    renpy.exports.say(who, what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\exports\sayexports.py", line 132, in say
+    who(what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1471, in __call__
+    self.do_display(who, what, cb_args=self.cb_args, dtt=dtt, **display_args)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1117, in do_display
+    display_say(who,
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 814, in display_say
+    rv = renpy.ui.interact(mouse='say', type=type, roll_forward=roll_forward)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ui.py", line 301, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2218, in interact
+    repeat, rv = self.interact_core(preloads=preloads, trans_pause=trans_pause, pause=pause, pause_start=pause_start, pause_modal=pause_modal, **kwargs) # type: ignore
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in interact_core
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 480, in visit_all
+    callback(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in <lambda>
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 491, in per_interact
+    self.update()
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 700, in update
+    self.screen.function(**self.scope)
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 90, in execute
+    frame:
+  File "game/screens.rpy", line 97, in execute
+    textbutton "menu" action renpy.show_screen(player_menu)
+  File "game/screens.rpy", line 97, in keywords
+    textbutton "menu" action renpy.show_screen(player_menu)
+  File "game/screens.rpy", line 97, in <module>
+    textbutton "menu" action renpy.show_screen(player_menu)
+NameError: name 'player_menu' is not defined
+
+While running game code:
+  File "game/script.rpy", line 89, in script
+    "HI"
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 90, in execute
+    frame:
+  File "game/screens.rpy", line 97, in execute
+    textbutton "menu" action renpy.show_screen(player_menu)
+  File "game/screens.rpy", line 97, in keywords
+    textbutton "menu" action renpy.show_screen(player_menu)
+  File "game/screens.rpy", line 97, in <module>
+    textbutton "menu" action renpy.show_screen(player_menu)
+NameError: name 'player_menu' is not defined
+Resetting cache.
+Early init took 507.78s
+Loading error handling took 0.02s
+Loading script took 0.21s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+Running init code took 0.02s
+Loading analysis data took 0.01s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.02s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.03s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.04s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.14s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.01s
+Prepare screens took 0.04s
+Save pyanalysis. took 0.01s
+Save bytecode. took 0.01s
+Running _start took 0.00s
+Interface start took 0.23s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 519.01s
+Loading error handling took 0.02s
+Loading script took 0.24s
+Loading save slot metadata took 0.03s
+Loading persistent took 0.00s
+Running init code took 0.03s
+Loading analysis data took 0.01s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.02s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.05s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.05s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.17s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.01s
+Prepare screens took 0.03s
+Save pyanalysis. took 0.00s
+Save bytecode. took 0.01s
+Running _start took 0.00s
+Interface start took 0.25s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 1328.19s
+Loading error handling took 0.02s
+Loading script took 0.16s
+Loading save slot metadata took 0.03s
+Loading persistent took 0.00s
+Running init code took 0.04s
+Loading analysis data took 0.02s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.03s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.04s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.05s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.15s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.01s
+Prepare screens took 0.03s
+Save pyanalysis. took 0.00s
+Save bytecode. took 0.01s
+Running _start took 0.00s
+Interface start took 0.29s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 1362.00s
+Loading error handling took 0.02s
+Loading script took 0.20s
+Loading save slot metadata took 0.01s
+Loading persistent took 0.00s
+Running init code took 0.02s
+Loading analysis data took 0.01s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.01s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.03s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.04s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.15s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.01s
+Prepare screens took 0.03s
+Save pyanalysis. took 0.01s
+Save bytecode. took 0.01s
+Running _start took 0.00s
+Interface start took 0.24s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 1369.99s
+Loading error handling took 0.02s
+Loading script took 0.21s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+Running init code took 0.03s
+Loading analysis data took 0.01s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.02s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.05s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.05s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.16s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.00s
+Save screen analysis took 0.01s
+Prepare screens took 0.03s
+Save pyanalysis. took 0.00s
+Save bytecode. took 0.01s
+Running _start took 0.00s
+Interface start took 0.22s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 1376.52s
+Loading error handling took 0.02s
+Loading script took 0.23s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+Running init code took 0.03s
+Loading analysis data took 0.01s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.03s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.05s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.05s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.22s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.02s
+Prepare screens took 0.05s
+Save pyanalysis. took 0.00s
+Save bytecode. took 0.02s
+Running _start took 0.00s
+Interface start took 0.28s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 1381.35s
+Loading error handling took 0.02s
+Loading script took 0.27s
+Loading save slot metadata took 0.03s
+Loading persistent took 0.00s
+Running init code took 0.03s
+Loading analysis data took 0.02s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.02s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.05s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.05s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.21s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.02s
+Prepare screens took 0.07s
+Save pyanalysis. took 0.01s
+Save bytecode. took 0.02s
+Running _start took 0.00s
+Interface start took 0.24s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 1386.19s
+Loading error handling took 0.02s
+Loading script took 0.23s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+Running init code took 0.03s
+Loading analysis data took 0.01s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.02s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.05s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.05s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.22s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.01s
+Prepare screens took 0.05s
+Save pyanalysis. took 0.02s
+Save bytecode. took 0.02s
+Running _start took 0.00s
+Interface start took 0.32s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 1628.15s
+Loading error handling took 0.02s
+Loading script took 0.22s
+Loading save slot metadata took 0.03s
+Loading persistent took 0.00s
+Running init code took 0.03s
+Loading analysis data took 0.01s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.02s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.05s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.05s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.19s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.01s
+Prepare screens took 0.03s
+Save pyanalysis. took 0.01s
+Save bytecode. took 0.01s
+Running _start took 0.00s
+Interface start took 0.21s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+
+Full traceback:
+  File "game/script.rpy", line 91, in script
+    "HI"
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 2586, in execute
+    Say.execute(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 623, in execute
+    renpy.exports.say(who, what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\exports\sayexports.py", line 132, in say
+    who(what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1471, in __call__
+    self.do_display(who, what, cb_args=self.cb_args, dtt=dtt, **display_args)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1117, in do_display
+    display_say(who,
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 814, in display_say
+    rv = renpy.ui.interact(mouse='say', type=type, roll_forward=roll_forward)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ui.py", line 301, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2218, in interact
+    repeat, rv = self.interact_core(preloads=preloads, trans_pause=trans_pause, pause=pause, pause_start=pause_start, pause_modal=pause_modal, **kwargs) # type: ignore
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in interact_core
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 480, in visit_all
+    callback(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in <lambda>
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 491, in per_interact
+    self.update()
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 700, in update
+    self.screen.function(**self.scope)
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 91, in execute
+    frame:
+  File "game/screens.rpy", line 98, in execute
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 98, in keywords
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 98, in <module>
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 1362, in show_screen
+    sls.add(_layer, d, _tag, zorder=_zorder, transient=_transient, keep_st=True, name=name)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\scenelists.py", line 444, in add
+    if not self.hide_or_replace(layer, remove_index, "replaced"):
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\scenelists.py", line 528, in hide_or_replace
+    l.pop(index)
+IndexError: pop index out of range
+
+While running game code:
+  File "game/script.rpy", line 91, in script
+    "HI"
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 91, in execute
+    frame:
+  File "game/screens.rpy", line 98, in execute
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 98, in keywords
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 98, in <module>
+    textbutton "menu" action renpy.show_screen("player_menu"):
+IndexError: pop index out of range
+Resetting cache.
+Early init took 1633.01s
+Loading error handling took 0.02s
+Loading script took 0.24s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+Running init code took 0.03s
+Loading analysis data took 0.02s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.02s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.05s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.06s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.21s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.01s
+Prepare screens took 0.03s
+Save pyanalysis. took 0.01s
+Save bytecode. took 0.01s
+Running _start took 0.00s
+Interface start took 0.29s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+
+Full traceback:
+  File "game/script.rpy", line 91, in script
+    "HI"
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 2586, in execute
+    Say.execute(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 623, in execute
+    renpy.exports.say(who, what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\exports\sayexports.py", line 132, in say
+    who(what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1471, in __call__
+    self.do_display(who, what, cb_args=self.cb_args, dtt=dtt, **display_args)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1117, in do_display
+    display_say(who,
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 814, in display_say
+    rv = renpy.ui.interact(mouse='say', type=type, roll_forward=roll_forward)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ui.py", line 301, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2218, in interact
+    repeat, rv = self.interact_core(preloads=preloads, trans_pause=trans_pause, pause=pause, pause_start=pause_start, pause_modal=pause_modal, **kwargs) # type: ignore
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in interact_core
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 480, in visit_all
+    callback(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in <lambda>
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 491, in per_interact
+    self.update()
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 700, in update
+    self.screen.function(**self.scope)
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 91, in execute
+    frame:
+  File "game/screens.rpy", line 98, in execute
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 98, in keywords
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 98, in <module>
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 1362, in show_screen
+    sls.add(_layer, d, _tag, zorder=_zorder, transient=_transient, keep_st=True, name=name)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\scenelists.py", line 444, in add
+    if not self.hide_or_replace(layer, remove_index, "replaced"):
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\scenelists.py", line 528, in hide_or_replace
+    l.pop(index)
+IndexError: pop index out of range
+
+While running game code:
+  File "game/script.rpy", line 91, in script
+    "HI"
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 91, in execute
+    frame:
+  File "game/screens.rpy", line 98, in execute
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 98, in keywords
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 98, in <module>
+    textbutton "menu" action renpy.show_screen("player_menu"):
+IndexError: pop index out of range
+Resetting cache.
+Early init took 1704.48s
+Loading error handling took 0.02s
+Loading script took 0.22s
+Loading save slot metadata took 0.03s
+Loading persistent took 0.00s
+
+File "game/screens.rpy", line 101: keyword argument 'pos' is incompatible with 'xalign'.
+    pos (10, 10)
+       ^
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Interface start took 0.42s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 1707.68s
+Loading error handling took 0.02s
+Loading script took 0.25s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+
+File "game/screens.rpy", line 101: keyword argument 'pos' is incompatible with 'xalign'.
+    pos (-10, -10)
+       ^
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Interface start took 0.36s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 1713.93s
+Loading error handling took 0.02s
+Loading script took 0.12s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+
+File "game/screens.rpy", line 101: keyword argument 'pos' is incompatible with 'xalign'.
+    pos (-10, -10)
+       ^
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Interface start took 0.41s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 1730.67s
+Loading error handling took 0.02s
+Loading script took 0.11s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+
+File "game/screens.rpy", line 101: keyword argument 'pos' is incompatible with 'xalign'.
+    pos (-10, -10)
+       ^
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Interface start took 0.36s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 1742.94s
+Loading error handling took 0.02s
+Loading script took 0.24s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+
+File "game/screens.rpy", line 100: keyword argument 'pos' is incompatible with 'align'.
+    pos (-10, -10)
+       ^
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Interface start took 0.38s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 1746.45s
+Loading error handling took 0.02s
+Loading script took 0.11s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+
+File "game/screens.rpy", line 100: keyword argument 'pos' is incompatible with 'align'.
+    pos (-10, -10)
+       ^
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Interface start took 0.36s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 1747.73s
+Loading error handling took 0.02s
+Loading script took 0.11s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+
+File "game/screens.rpy", line 100: keyword argument 'pos' is incompatible with 'align'.
+    pos (-10, -10)
+       ^
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Interface start took 0.29s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 1755.49s
+Loading error handling took 0.02s
+Loading script took 0.19s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+
+File "game/screens.rpy", line 99: Line is indented, but the preceding textbutton statement does not expect a block. Please check this line's indentation. You may have forgotten a colon (:).
+    align (1.0, 0.0)
+    ^
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Interface start took 0.39s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 1756.99s
+Loading error handling took 0.01s
+Loading script took 0.11s
+Loading save slot metadata took 0.01s
+Loading persistent took 0.00s
+
+File "game/screens.rpy", line 99: Line is indented, but the preceding textbutton statement does not expect a block. Please check this line's indentation. You may have forgotten a colon (:).
+    align (1.0, 0.0)
+    ^
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Interface start took 0.26s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 1761.70s
+Loading error handling took 0.02s
+Loading script took 0.11s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+
+File "game/screens.rpy", line 100: keyword argument 'pos' is incompatible with 'align'.
+    pos (-10, -10)
+       ^
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Interface start took 0.39s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 1968.33s
+Loading error handling took 0.02s
+Loading script took 0.12s
+Loading save slot metadata took 0.03s
+Loading persistent took 0.00s
+
+File "game/screens.rpy", line 100: keyword argument 'pos' is incompatible with 'align'.
+    pos (-10, -10)
+       ^
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Interface start took 0.42s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 2268.32s
+Loading error handling took 0.02s
+Loading script took 0.19s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+
+File "game/screens.rpy", line 98: the at keyword argument was not given a value.
+    textbutton "menu" action renpy.show_screen("player_menu") at:
+                                                                ^
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Interface start took 0.28s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 2269.56s
+Loading error handling took 0.02s
+Loading script took 0.17s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+
+File "game/screens.rpy", line 98: the at keyword argument was not given a value.
+    textbutton "menu" action renpy.show_screen("player_menu") at:
+                                                                ^
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Interface start took 0.28s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 2278.80s
+Loading error handling took 0.02s
+Loading script took 0.21s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+
+File "game/screens.rpy", line 99: Line is indented, but the preceding textbutton statement does not expect a block. Please check this line's indentation. You may have forgotten a colon (:).
+    at:
+    ^
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Interface start took 0.32s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 2505.01s
+Loading error handling took 0.02s
+Loading script took 0.15s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+
+File "game/screens.rpy", line 100: keyword argument 'pos' is incompatible with 'align'.
+    pos (-10, -10)
+       ^
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Interface start took 0.30s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 2547.41s
+Loading error handling took 0.02s
+Loading script took 0.21s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+Running init code took 0.04s
+Loading analysis data took 0.01s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.02s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.04s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.04s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.15s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.01s
+Prepare screens took 0.04s
+Save pyanalysis. took 0.01s
+Save bytecode. took 0.01s
+Running _start took 0.00s
+Interface start took 0.21s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+
+Full traceback:
+  File "game/script.rpy", line 91, in script
+    "HI"
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 2586, in execute
+    Say.execute(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 623, in execute
+    renpy.exports.say(who, what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\exports\sayexports.py", line 132, in say
+    who(what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1471, in __call__
+    self.do_display(who, what, cb_args=self.cb_args, dtt=dtt, **display_args)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1117, in do_display
+    display_say(who,
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 814, in display_say
+    rv = renpy.ui.interact(mouse='say', type=type, roll_forward=roll_forward)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ui.py", line 301, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2218, in interact
+    repeat, rv = self.interact_core(preloads=preloads, trans_pause=trans_pause, pause=pause, pause_start=pause_start, pause_modal=pause_modal, **kwargs) # type: ignore
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in interact_core
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 480, in visit_all
+    callback(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in <lambda>
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 491, in per_interact
+    self.update()
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 700, in update
+    self.screen.function(**self.scope)
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 91, in execute
+    frame:
+  File "game/screens.rpy", line 98, in execute
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 98, in keywords
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 98, in <module>
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 1362, in show_screen
+    sls.add(_layer, d, _tag, zorder=_zorder, transient=_transient, keep_st=True, name=name)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\scenelists.py", line 444, in add
+    if not self.hide_or_replace(layer, remove_index, "replaced"):
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\scenelists.py", line 528, in hide_or_replace
+    l.pop(index)
+IndexError: pop index out of range
+
+While running game code:
+  File "game/script.rpy", line 91, in script
+    "HI"
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 91, in execute
+    frame:
+  File "game/screens.rpy", line 98, in execute
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 98, in keywords
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 98, in <module>
+    textbutton "menu" action renpy.show_screen("player_menu"):
+IndexError: pop index out of range
+Resetting cache.
+Early init took 2594.62s
+Loading error handling took 0.01s
+Loading script took 0.16s
+Loading save slot metadata took 0.01s
+Loading persistent took 0.00s
+Running init code took 0.02s
+Loading analysis data took 0.01s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.01s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.03s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.04s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.14s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.01s
+Prepare screens took 0.04s
+Save pyanalysis. took 0.01s
+Save bytecode. took 0.01s
+Running _start took 0.00s
+Interface start took 0.27s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+
+Full traceback:
+  File "game/script.rpy", line 91, in script
+    "HI"
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 2586, in execute
+    Say.execute(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 623, in execute
+    renpy.exports.say(who, what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\exports\sayexports.py", line 132, in say
+    who(what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1471, in __call__
+    self.do_display(who, what, cb_args=self.cb_args, dtt=dtt, **display_args)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1117, in do_display
+    display_say(who,
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 814, in display_say
+    rv = renpy.ui.interact(mouse='say', type=type, roll_forward=roll_forward)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ui.py", line 301, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2218, in interact
+    repeat, rv = self.interact_core(preloads=preloads, trans_pause=trans_pause, pause=pause, pause_start=pause_start, pause_modal=pause_modal, **kwargs) # type: ignore
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in interact_core
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 480, in visit_all
+    callback(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in <lambda>
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 491, in per_interact
+    self.update()
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 700, in update
+    self.screen.function(**self.scope)
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 91, in execute
+    frame:
+  File "game/screens.rpy", line 98, in execute
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 98, in keywords
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 98, in <module>
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 1362, in show_screen
+    sls.add(_layer, d, _tag, zorder=_zorder, transient=_transient, keep_st=True, name=name)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\scenelists.py", line 444, in add
+    if not self.hide_or_replace(layer, remove_index, "replaced"):
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\scenelists.py", line 528, in hide_or_replace
+    l.pop(index)
+IndexError: pop index out of range
+
+While running game code:
+  File "game/script.rpy", line 91, in script
+    "HI"
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 91, in execute
+    frame:
+  File "game/screens.rpy", line 98, in execute
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 98, in keywords
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 98, in <module>
+    textbutton "menu" action renpy.show_screen("player_menu"):
+IndexError: pop index out of range
+Resetting cache.
+Early init took 2607.07s
+Loading error handling took 0.02s
+Loading script took 0.24s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+Running init code took 0.03s
+Loading analysis data took 0.02s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.02s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.04s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.05s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.22s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.01s
+Prepare screens took 0.05s
+Save pyanalysis. took 0.01s
+Save bytecode. took 0.01s
+Running _start took 0.00s
+Interface start took 0.33s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+
+Full traceback:
+  File "game/script.rpy", line 91, in script
+    "HI"
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 2586, in execute
+    Say.execute(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 623, in execute
+    renpy.exports.say(who, what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\exports\sayexports.py", line 132, in say
+    who(what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1471, in __call__
+    self.do_display(who, what, cb_args=self.cb_args, dtt=dtt, **display_args)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1117, in do_display
+    display_say(who,
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 814, in display_say
+    rv = renpy.ui.interact(mouse='say', type=type, roll_forward=roll_forward)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ui.py", line 301, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2218, in interact
+    repeat, rv = self.interact_core(preloads=preloads, trans_pause=trans_pause, pause=pause, pause_start=pause_start, pause_modal=pause_modal, **kwargs) # type: ignore
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in interact_core
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 480, in visit_all
+    callback(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in <lambda>
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 491, in per_interact
+    self.update()
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 700, in update
+    self.screen.function(**self.scope)
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 91, in execute
+    frame:
+  File "game/screens.rpy", line 102, in execute
+    
+  File "game/screens.rpy", line 102, in keywords
+    
+  File "game/screens.rpy", line 102, in <module>
+    
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 1362, in show_screen
+    sls.add(_layer, d, _tag, zorder=_zorder, transient=_transient, keep_st=True, name=name)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\scenelists.py", line 444, in add
+    if not self.hide_or_replace(layer, remove_index, "replaced"):
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\scenelists.py", line 528, in hide_or_replace
+    l.pop(index)
+IndexError: pop index out of range
+
+While running game code:
+  File "game/script.rpy", line 91, in script
+    "HI"
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 91, in execute
+    frame:
+  File "game/screens.rpy", line 102, in execute
+    
+  File "game/screens.rpy", line 102, in keywords
+    
+  File "game/screens.rpy", line 102, in <module>
+    
+IndexError: pop index out of range
+Resetting cache.
+Early init took 2608.83s
+Loading error handling took 0.02s
+Loading script took 0.20s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+Running init code took 0.03s
+Loading analysis data took 0.01s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.02s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.05s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.06s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.14s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.01s
+Prepare screens took 0.04s
+Save pyanalysis. took 0.01s
+Save bytecode. took 0.01s
+Running _start took 0.00s
+Interface start took 0.17s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+
+Full traceback:
+  File "game/script.rpy", line 91, in script
+    "HI"
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 2586, in execute
+    Say.execute(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 623, in execute
+    renpy.exports.say(who, what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\exports\sayexports.py", line 132, in say
+    who(what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1471, in __call__
+    self.do_display(who, what, cb_args=self.cb_args, dtt=dtt, **display_args)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1117, in do_display
+    display_say(who,
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 814, in display_say
+    rv = renpy.ui.interact(mouse='say', type=type, roll_forward=roll_forward)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ui.py", line 301, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2218, in interact
+    repeat, rv = self.interact_core(preloads=preloads, trans_pause=trans_pause, pause=pause, pause_start=pause_start, pause_modal=pause_modal, **kwargs) # type: ignore
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in interact_core
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 480, in visit_all
+    callback(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in <lambda>
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 491, in per_interact
+    self.update()
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 700, in update
+    self.screen.function(**self.scope)
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 91, in execute
+    frame:
+  File "game/screens.rpy", line 103, in execute
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 103, in keywords
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 103, in <module>
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 1362, in show_screen
+    sls.add(_layer, d, _tag, zorder=_zorder, transient=_transient, keep_st=True, name=name)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\scenelists.py", line 444, in add
+    if not self.hide_or_replace(layer, remove_index, "replaced"):
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\scenelists.py", line 528, in hide_or_replace
+    l.pop(index)
+IndexError: pop index out of range
+
+While running game code:
+  File "game/script.rpy", line 91, in script
+    "HI"
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 91, in execute
+    frame:
+  File "game/screens.rpy", line 103, in execute
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 103, in keywords
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 103, in <module>
+    textbutton "menu" action renpy.show_screen("player_menu"):
+IndexError: pop index out of range
+Resetting cache.
+Early init took 2875.69s
+Loading error handling took 0.02s
+Loading script took 0.16s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+
+File "game/screens.rpy", line 96: 'background' is not a keyword argument or valid child of the fixed statement.
+    background data.image
+              ^
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Interface start took 0.29s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 2877.38s
+Loading error handling took 0.02s
+Loading script took 0.17s
+Loading save slot metadata took 0.03s
+Loading persistent took 0.00s
+
+File "game/screens.rpy", line 96: 'background' is not a keyword argument or valid child of the fixed statement.
+    background data.image
+              ^
+
+File "game/screens.rpy", line 112: 'padding' is not a keyword argument or valid child of the fixed statement.
+    padding (0, 0)
+           ^
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Interface start took 0.38s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 2879.06s
+Loading error handling took 0.02s
+Loading script took 0.19s
+Loading save slot metadata took 0.03s
+Loading persistent took 0.00s
+
+File "game/screens.rpy", line 96: 'background' is not a keyword argument or valid child of the fixed statement.
+    background data.image
+              ^
+
+File "game/screens.rpy", line 112: 'padding' is not a keyword argument or valid child of the fixed statement.
+    padding (0, 0)
+           ^
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Interface start took 0.34s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 2884.00s
+Loading error handling took 0.02s
+Loading script took 0.15s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+
+File "game/screens.rpy", line 96: 'background' is not a keyword argument or valid child of the fixed statement.
+    background data.image
+              ^
+
+File "game/screens.rpy", line 112: 'padding' is not a keyword argument or valid child of the fixed statement.
+    padding (0, 0)
+           ^
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Interface start took 0.27s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 2941.44s
+Loading error handling took 0.02s
+Loading script took 0.25s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+Running init code took 0.04s
+Loading analysis data took 0.01s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.02s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.05s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.04s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.19s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.01s
+Prepare screens took 0.06s
+Save pyanalysis. took 0.02s
+Save bytecode. took 0.02s
+Running _start took 0.00s
+Interface start took 0.33s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+
+Full traceback:
+  File "game/script.rpy", line 91, in script
+    "HI"
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 2586, in execute
+    Say.execute(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 623, in execute
+    renpy.exports.say(who, what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\exports\sayexports.py", line 132, in say
+    who(what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1471, in __call__
+    self.do_display(who, what, cb_args=self.cb_args, dtt=dtt, **display_args)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1117, in do_display
+    display_say(who,
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 814, in display_say
+    rv = renpy.ui.interact(mouse='say', type=type, roll_forward=roll_forward)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ui.py", line 301, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2218, in interact
+    repeat, rv = self.interact_core(preloads=preloads, trans_pause=trans_pause, pause=pause, pause_start=pause_start, pause_modal=pause_modal, **kwargs) # type: ignore
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in interact_core
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 480, in visit_all
+    callback(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in <lambda>
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 491, in per_interact
+    self.update()
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 700, in update
+    self.screen.function(**self.scope)
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 91, in execute
+    frame:
+  File "game/screens.rpy", line 98, in execute
+    fixed:
+  File "game/screens.rpy", line 104, in execute
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 104, in keywords
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 104, in <module>
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 1362, in show_screen
+    sls.add(_layer, d, _tag, zorder=_zorder, transient=_transient, keep_st=True, name=name)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\scenelists.py", line 444, in add
+    if not self.hide_or_replace(layer, remove_index, "replaced"):
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\scenelists.py", line 528, in hide_or_replace
+    l.pop(index)
+IndexError: pop index out of range
+
+While running game code:
+  File "game/script.rpy", line 91, in script
+    "HI"
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 91, in execute
+    frame:
+  File "game/screens.rpy", line 98, in execute
+    fixed:
+  File "game/screens.rpy", line 104, in execute
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 104, in keywords
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 104, in <module>
+    textbutton "menu" action renpy.show_screen("player_menu"):
+IndexError: pop index out of range
+Resetting cache.
+Early init took 2964.46s
+Loading error handling took 0.02s
+Loading script took 0.27s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+Running init code took 0.03s
+Loading analysis data took 0.01s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.02s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.04s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.05s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.16s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.01s
+Prepare screens took 0.03s
+Save pyanalysis. took 0.01s
+Save bytecode. took 0.01s
+Running _start took 0.00s
+Interface start took 0.29s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+
+Full traceback:
+  File "game/script.rpy", line 91, in script
+    "HI"
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 2586, in execute
+    Say.execute(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 623, in execute
+    renpy.exports.say(who, what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\exports\sayexports.py", line 132, in say
+    who(what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1471, in __call__
+    self.do_display(who, what, cb_args=self.cb_args, dtt=dtt, **display_args)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1117, in do_display
+    display_say(who,
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 814, in display_say
+    rv = renpy.ui.interact(mouse='say', type=type, roll_forward=roll_forward)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ui.py", line 301, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2218, in interact
+    repeat, rv = self.interact_core(preloads=preloads, trans_pause=trans_pause, pause=pause, pause_start=pause_start, pause_modal=pause_modal, **kwargs) # type: ignore
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in interact_core
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 480, in visit_all
+    callback(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in <lambda>
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 491, in per_interact
+    self.update()
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 700, in update
+    self.screen.function(**self.scope)
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 91, in execute
+    frame:
+  File "game/screens.rpy", line 98, in execute
+    fixed:
+  File "game/screens.rpy", line 104, in execute
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 104, in keywords
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 104, in <module>
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 1362, in show_screen
+    sls.add(_layer, d, _tag, zorder=_zorder, transient=_transient, keep_st=True, name=name)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\scenelists.py", line 444, in add
+    if not self.hide_or_replace(layer, remove_index, "replaced"):
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\scenelists.py", line 528, in hide_or_replace
+    l.pop(index)
+IndexError: pop index out of range
+
+While running game code:
+  File "game/script.rpy", line 91, in script
+    "HI"
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 91, in execute
+    frame:
+  File "game/screens.rpy", line 98, in execute
+    fixed:
+  File "game/screens.rpy", line 104, in execute
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 104, in keywords
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 104, in <module>
+    textbutton "menu" action renpy.show_screen("player_menu"):
+IndexError: pop index out of range
+Resetting cache.
+Early init took 2976.88s
+Loading error handling took 0.02s
 Loading script took 0.21s
 Loading save slot metadata took 0.03s
+Loading persistent took 0.00s
+Running init code took 0.03s
+Loading analysis data took 0.01s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.02s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.05s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.05s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.17s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.00s
+Save screen analysis took 0.01s
+Prepare screens took 0.03s
+Save pyanalysis. took 0.00s
+Save bytecode. took 0.01s
+Running _start took 0.00s
+Interface start took 0.33s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+
+Full traceback:
+  File "game/script.rpy", line 91, in script
+    "HI"
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 2586, in execute
+    Say.execute(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 623, in execute
+    renpy.exports.say(who, what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\exports\sayexports.py", line 132, in say
+    who(what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1471, in __call__
+    self.do_display(who, what, cb_args=self.cb_args, dtt=dtt, **display_args)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1117, in do_display
+    display_say(who,
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 814, in display_say
+    rv = renpy.ui.interact(mouse='say', type=type, roll_forward=roll_forward)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ui.py", line 301, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2218, in interact
+    repeat, rv = self.interact_core(preloads=preloads, trans_pause=trans_pause, pause=pause, pause_start=pause_start, pause_modal=pause_modal, **kwargs) # type: ignore
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in interact_core
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 480, in visit_all
+    callback(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in <lambda>
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 491, in per_interact
+    self.update()
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 700, in update
+    self.screen.function(**self.scope)
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 91, in execute
+    frame:
+  File "game/screens.rpy", line 98, in execute
+    fixed:
+  File "game/screens.rpy", line 104, in execute
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 104, in keywords
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 104, in <module>
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 1362, in show_screen
+    sls.add(_layer, d, _tag, zorder=_zorder, transient=_transient, keep_st=True, name=name)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\scenelists.py", line 444, in add
+    if not self.hide_or_replace(layer, remove_index, "replaced"):
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\scenelists.py", line 528, in hide_or_replace
+    l.pop(index)
+IndexError: pop index out of range
+
+While running game code:
+  File "game/script.rpy", line 91, in script
+    "HI"
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 91, in execute
+    frame:
+  File "game/screens.rpy", line 98, in execute
+    fixed:
+  File "game/screens.rpy", line 104, in execute
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 104, in keywords
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 104, in <module>
+    textbutton "menu" action renpy.show_screen("player_menu"):
+IndexError: pop index out of range
+Resetting cache.
+Early init took 2983.26s
+Loading error handling took 0.02s
+Loading script took 0.21s
+Loading save slot metadata took 0.02s
 Loading persistent took 0.00s
 Running init code took 0.03s
 Loading analysis data took 0.01s
@@ -81,13 +2119,13 @@ Cleaning stores took 0.00s
 Init translation took 0.00s
 Build styles took 0.00s
 Load screen analysis took 0.00s
-Analyze screens took 0.00s
+Analyze screens took 0.01s
 Save screen analysis took 0.01s
 Prepare screens took 0.03s
-Save pyanalysis. took 0.01s
+Save pyanalysis. took 0.00s
 Save bytecode. took 0.01s
 Running _start took 0.00s
-Interface start took 0.28s
+Interface start took 0.21s
 
 Initializing gl2 renderer:
 primary display bounds: (0, 0, 2560, 1600)
@@ -99,23 +2137,664 @@ Version: b'4.6.0 NVIDIA 617.14'
 Display Info: None
 Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
 Maximum texture size: 4096x4096
-Cleaning stores took 0.00s
-Init translation took 0.00s
-Build styles took 0.00s
-Load screen analysis took 0.02s
-Analyze screens took 0.00s
-Prepare screens took 0.00s
-Running _start took 0.00s
+
+Full traceback:
+  File "game/script.rpy", line 91, in script
+    "HI"
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 2586, in execute
+    Say.execute(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 623, in execute
+    renpy.exports.say(who, what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\exports\sayexports.py", line 132, in say
+    who(what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1471, in __call__
+    self.do_display(who, what, cb_args=self.cb_args, dtt=dtt, **display_args)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1117, in do_display
+    display_say(who,
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 814, in display_say
+    rv = renpy.ui.interact(mouse='say', type=type, roll_forward=roll_forward)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ui.py", line 301, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2218, in interact
+    repeat, rv = self.interact_core(preloads=preloads, trans_pause=trans_pause, pause=pause, pause_start=pause_start, pause_modal=pause_modal, **kwargs) # type: ignore
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in interact_core
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 480, in visit_all
+    callback(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in <lambda>
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 491, in per_interact
+    self.update()
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 700, in update
+    self.screen.function(**self.scope)
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 91, in execute
+    frame:
+  File "game/screens.rpy", line 98, in execute
+    fixed:
+  File "game/screens.rpy", line 104, in execute
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 104, in keywords
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 104, in <module>
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 1362, in show_screen
+    sls.add(_layer, d, _tag, zorder=_zorder, transient=_transient, keep_st=True, name=name)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\scenelists.py", line 444, in add
+    if not self.hide_or_replace(layer, remove_index, "replaced"):
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\scenelists.py", line 528, in hide_or_replace
+    l.pop(index)
+IndexError: pop index out of range
+
+While running game code:
+  File "game/script.rpy", line 91, in script
+    "HI"
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 91, in execute
+    frame:
+  File "game/screens.rpy", line 98, in execute
+    fixed:
+  File "game/screens.rpy", line 104, in execute
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 104, in keywords
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 104, in <module>
+    textbutton "menu" action renpy.show_screen("player_menu"):
+IndexError: pop index out of range
 Resetting cache.
-Early init took 231.91s
+Early init took 3094.12s
 Loading error handling took 0.02s
-Loading script took 0.12s
+Loading script took 0.21s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+
+File "game/screens.rpy", line 90: 'background' is not a keyword argument or valid child of the screen statement.
+    background data.image
+              ^
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Interface start took 0.42s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 3097.37s
+Loading error handling took 0.02s
+Loading script took 0.16s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+
+File "game/screens.rpy", line 90: 'background' is not a keyword argument or valid child of the screen statement.
+    background data.image
+              ^
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Interface start took 0.34s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 3099.06s
+Loading error handling took 0.02s
+Loading script took 0.19s
+Loading save slot metadata took 0.03s
+Loading persistent took 0.00s
+
+File "game/screens.rpy", line 90: 'background' is not a keyword argument or valid child of the screen statement.
+    background data.image
+              ^
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Interface start took 0.37s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 3115.85s
+Loading error handling took 0.02s
+Loading script took 0.21s
+Loading save slot metadata took 0.03s
+Loading persistent took 0.00s
+
+File "game/screens.rpy", line 90: 'background' is not a keyword argument or valid child of the screen statement.
+    background data.image
+              ^
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Interface start took 0.44s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 3119.07s
+Loading error handling took 0.03s
+Loading script took 0.22s
+Loading save slot metadata took 0.03s
+Loading persistent took 0.00s
+
+File "game/screens.rpy", line 90: 'background' is not a keyword argument or valid child of the screen statement.
+    background data.image
+              ^
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Interface start took 0.41s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 3120.79s
+Loading error handling took 0.02s
+Loading script took 0.19s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+
+File "game/screens.rpy", line 90: 'background' is not a keyword argument or valid child of the screen statement.
+    background data.image
+              ^
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Interface start took 0.41s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 3176.73s
+Loading error handling took 0.02s
+Loading script took 0.22s
 Loading save slot metadata took 0.02s
 Loading persistent took 0.00s
 Running init code took 0.04s
+Loading analysis data took 0.01s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.02s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.05s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.04s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.17s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.01s
+Prepare screens took 0.05s
+Save pyanalysis. took 0.01s
+Save bytecode. took 0.02s
+Running _start took 0.00s
+Interface start took 0.29s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+
+Full traceback:
+  File "game/script.rpy", line 91, in script
+    "HI"
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 2586, in execute
+    Say.execute(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 623, in execute
+    renpy.exports.say(who, what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\exports\sayexports.py", line 132, in say
+    who(what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1471, in __call__
+    self.do_display(who, what, cb_args=self.cb_args, dtt=dtt, **display_args)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1117, in do_display
+    display_say(who,
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 814, in display_say
+    rv = renpy.ui.interact(mouse='say', type=type, roll_forward=roll_forward)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ui.py", line 301, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2218, in interact
+    repeat, rv = self.interact_core(preloads=preloads, trans_pause=trans_pause, pause=pause, pause_start=pause_start, pause_modal=pause_modal, **kwargs) # type: ignore
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in interact_core
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 480, in visit_all
+    callback(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in <lambda>
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 491, in per_interact
+    self.update()
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 700, in update
+    self.screen.function(**self.scope)
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 98, in execute
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 98, in keywords
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 98, in <module>
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 1362, in show_screen
+    sls.add(_layer, d, _tag, zorder=_zorder, transient=_transient, keep_st=True, name=name)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\scenelists.py", line 444, in add
+    if not self.hide_or_replace(layer, remove_index, "replaced"):
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\scenelists.py", line 528, in hide_or_replace
+    l.pop(index)
+IndexError: pop index out of range
+
+While running game code:
+  File "game/script.rpy", line 91, in script
+    "HI"
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 98, in execute
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 98, in keywords
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 98, in <module>
+    textbutton "menu" action renpy.show_screen("player_menu"):
+IndexError: pop index out of range
+Resetting cache.
+Early init took 3325.47s
+Loading error handling took 0.02s
+Loading script took 0.16s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+Running init code took 0.03s
+Loading analysis data took 0.01s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.02s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.04s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.05s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.17s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.01s
+Prepare screens took 0.04s
+Save pyanalysis. took 0.01s
+Save bytecode. took 0.01s
+Running _start took 0.00s
+Interface start took 0.24s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+
+Full traceback:
+  File "game/script.rpy", line 91, in script
+    "HI"
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 2586, in execute
+    Say.execute(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 623, in execute
+    renpy.exports.say(who, what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\exports\sayexports.py", line 132, in say
+    who(what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1471, in __call__
+    self.do_display(who, what, cb_args=self.cb_args, dtt=dtt, **display_args)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1117, in do_display
+    display_say(who,
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 814, in display_say
+    rv = renpy.ui.interact(mouse='say', type=type, roll_forward=roll_forward)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ui.py", line 301, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2218, in interact
+    repeat, rv = self.interact_core(preloads=preloads, trans_pause=trans_pause, pause=pause, pause_start=pause_start, pause_modal=pause_modal, **kwargs) # type: ignore
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in interact_core
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 480, in visit_all
+    callback(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in <lambda>
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 491, in per_interact
+    self.update()
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 700, in update
+    self.screen.function(**self.scope)
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 97, in execute
+    transform:
+  File "game/screens.rpy", line 100, in execute
+    textbutton "menu" action renpy.show_screen("player_menu")
+  File "game/screens.rpy", line 100, in keywords
+    textbutton "menu" action renpy.show_screen("player_menu")
+  File "game/screens.rpy", line 100, in <module>
+    textbutton "menu" action renpy.show_screen("player_menu")
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 1362, in show_screen
+    sls.add(_layer, d, _tag, zorder=_zorder, transient=_transient, keep_st=True, name=name)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\scenelists.py", line 444, in add
+    if not self.hide_or_replace(layer, remove_index, "replaced"):
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\scenelists.py", line 528, in hide_or_replace
+    l.pop(index)
+IndexError: pop index out of range
+
+While running game code:
+  File "game/script.rpy", line 91, in script
+    "HI"
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 97, in execute
+    transform:
+  File "game/screens.rpy", line 100, in execute
+    textbutton "menu" action renpy.show_screen("player_menu")
+  File "game/screens.rpy", line 100, in keywords
+    textbutton "menu" action renpy.show_screen("player_menu")
+  File "game/screens.rpy", line 100, in <module>
+    textbutton "menu" action renpy.show_screen("player_menu")
+IndexError: pop index out of range
+Resetting cache.
+Early init took 3486.27s
+Loading error handling took 0.02s
+Loading script took 0.21s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+Running init code took 0.03s
+Loading analysis data took 0.01s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.02s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.04s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.06s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.16s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.01s
+Prepare screens took 0.03s
+Save pyanalysis. took 0.01s
+Save bytecode. took 0.01s
+Running _start took 0.00s
+Interface start took 0.32s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+
+Full traceback:
+  File "game/script.rpy", line 91, in script
+    "HI"
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 2586, in execute
+    Say.execute(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 623, in execute
+    renpy.exports.say(who, what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\exports\sayexports.py", line 132, in say
+    who(what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1471, in __call__
+    self.do_display(who, what, cb_args=self.cb_args, dtt=dtt, **display_args)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1117, in do_display
+    display_say(who,
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 814, in display_say
+    rv = renpy.ui.interact(mouse='say', type=type, roll_forward=roll_forward)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ui.py", line 301, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2218, in interact
+    repeat, rv = self.interact_core(preloads=preloads, trans_pause=trans_pause, pause=pause, pause_start=pause_start, pause_modal=pause_modal, **kwargs) # type: ignore
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in interact_core
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 480, in visit_all
+    callback(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in <lambda>
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 491, in per_interact
+    self.update()
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 700, in update
+    self.screen.function(**self.scope)
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 98, in execute
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 98, in keywords
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 98, in <module>
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 1362, in show_screen
+    sls.add(_layer, d, _tag, zorder=_zorder, transient=_transient, keep_st=True, name=name)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\scenelists.py", line 444, in add
+    if not self.hide_or_replace(layer, remove_index, "replaced"):
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\scenelists.py", line 528, in hide_or_replace
+    l.pop(index)
+IndexError: pop index out of range
+
+While running game code:
+  File "game/script.rpy", line 91, in script
+    "HI"
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data):
+  File "game/screens.rpy", line 98, in execute
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 98, in keywords
+    textbutton "menu" action renpy.show_screen("player_menu"):
+  File "game/screens.rpy", line 98, in <module>
+    textbutton "menu" action renpy.show_screen("player_menu"):
+IndexError: pop index out of range
+Resetting cache.
+Early init took 3566.86s
+Loading error handling took 0.02s
+Loading script took 0.13s
+Loading save slot metadata took 0.01s
+Loading persistent took 0.00s
+Running init code took 0.02s
+Loading analysis data took 0.01s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.01s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.02s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.04s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.13s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.00s
+Save screen analysis took 0.01s
+Prepare screens took 0.03s
+Save pyanalysis. took 0.00s
+Save bytecode. took 0.01s
+Running _start took 0.00s
+Interface start took 0.21s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+
+Full traceback:
+  File "game/script.rpy", line 91, in script
+    "HI"
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 2586, in execute
+    Say.execute(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 623, in execute
+    renpy.exports.say(who, what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\exports\sayexports.py", line 132, in say
+    who(what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1471, in __call__
+    self.do_display(who, what, cb_args=self.cb_args, dtt=dtt, **display_args)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1117, in do_display
+    display_say(who,
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 814, in display_say
+    rv = renpy.ui.interact(mouse='say', type=type, roll_forward=roll_forward)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ui.py", line 301, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2218, in interact
+    repeat, rv = self.interact_core(preloads=preloads, trans_pause=trans_pause, pause=pause, pause_start=pause_start, pause_modal=pause_modal, **kwargs) # type: ignore
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 3289, in interact_core
+    rv = root_widget.event(ev, x, y, 0)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\layout.py", line 1297, in event
+    rv = i.event(ev, x - xo, y - yo, cst)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\layout.py", line 1297, in event
+    rv = i.event(ev, x - xo, y - yo, cst)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\layout.py", line 1297, in event
+    rv = i.event(ev, x - xo, y - yo, cst)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 794, in event
+    rv = self.child.event(ev, x, y, st)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\layout.py", line 1297, in event
+    rv = i.event(ev, x - xo, y - yo, cst)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\behavior.py", line 554, in event
+    rv = run(action)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\behavior.py", line 401, in run
+    return action(*args, **kwargs)
+  File "renpy/common/00action_other.rpy", line 619, in __call__
+    rv = self.callable(*self.args, **self.kwargs)
+TypeError: 'NoneType' object is not callable
+
+While running game code:
+  File "game/script.rpy", line 91, in script
+    "HI"
+  File "renpy/common/00action_other.rpy", line 619, in __call__
+    rv = self.callable(*self.args, **self.kwargs)
+TypeError: 'NoneType' object is not callable
+Resetting cache.
+Early init took 3608.17s
+Loading error handling took 0.02s
+Loading script took 0.22s
+Loading save slot metadata took 0.03s
+Loading persistent took 0.00s
+Running init code took 0.03s
 Loading analysis data took 0.02s
 Analyze and compile ATL took 0.00s
-Reloading save slot metadata took 0.03s
+Reloading save slot metadata took 0.02s
 Index archives took 0.00s
 Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
 Dump and make backups took 0.05s
@@ -131,12 +2810,163 @@ Init translation took 0.00s
 Build styles took 0.00s
 Load screen analysis took 0.00s
 Analyze screens took 0.01s
-Save screen analysis took 0.01s
-Prepare screens took 0.03s
-Save pyanalysis. took 0.00s
+Save screen analysis took 0.02s
+Prepare screens took 0.05s
+Save pyanalysis. took 0.01s
 Save bytecode. took 0.01s
 Running _start took 0.00s
-Interface start took 0.31s
+Interface start took 0.26s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 3612.95s
+Loading error handling took 0.02s
+Loading script took 0.18s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+Running init code took 0.02s
+Loading analysis data took 0.01s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.02s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.04s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.05s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.13s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.01s
+Prepare screens took 0.03s
+Save pyanalysis. took 0.01s
+Save bytecode. took 0.01s
+Running _start took 0.00s
+Interface start took 0.19s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 3633.01s
+Loading error handling took 0.02s
+Loading script took 0.21s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+Running init code took 0.03s
+Loading analysis data took 0.02s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.02s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.05s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.06s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.21s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.01s
+Prepare screens took 0.04s
+Save pyanalysis. took 0.01s
+Save bytecode. took 0.01s
+Running _start took 0.00s
+Interface start took 0.27s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 3637.82s
+Loading error handling took 0.02s
+Loading script took 0.14s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+
+File "game/screens.rpy", line 101: expected statement.
+    Function(renpy.show_screen, "player_menu")
+                                              ^
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Interface start took 0.29s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 3641.02s
+Loading error handling took 0.02s
+Loading script took 0.23s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+Running init code took 0.04s
+Loading analysis data took 0.01s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.02s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.04s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.03s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.13s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.01s
+Save screen analysis took 0.01s
+Prepare screens took 0.03s
+Save pyanalysis. took 0.01s
+Save bytecode. took 0.01s
+Running _start took 0.00s
+Interface start took 0.23s
 
 Initializing gl2 renderer:
 primary display bounds: (0, 0, 2560, 1600)
@@ -156,12 +2986,12 @@ Analyze screens took 0.00s
 Prepare screens took 0.00s
 Running _start took 0.00s
 Resetting cache.
-Early init took 250.63s
+Early init took 3676.58s
 Loading error handling took 0.02s
 Loading script took 0.12s
-Loading save slot metadata took 0.02s
+Loading save slot metadata took 0.03s
 Loading persistent took 0.00s
-Running init code took 0.03s
+Running init code took 0.04s
 Loading analysis data took 0.01s
 Analyze and compile ATL took 0.00s
 Reloading save slot metadata took 0.02s
@@ -169,11 +2999,11 @@ Index archives took 0.00s
 Dump and make backups took 0.04s
 Cleaning cache took 0.00s
 Making clean stores took 0.00s
-Initial gc took 0.05s
+Initial gc took 0.06s
 DPI scale factor: 1.500000
 nvdrs: Loaded, about to disable thread optimizations.
 nvdrs: Disabled thread optimizations.
-Creating interface object took 0.16s
+Creating interface object took 0.21s
 Cleaning stores took 0.00s
 Init translation took 0.00s
 Build styles took 0.00s
@@ -184,7 +3014,49 @@ Prepare screens took 0.03s
 Save pyanalysis. took 0.00s
 Save bytecode. took 0.00s
 Running _start took 0.00s
-Interface start took 0.23s
+Interface start took 0.33s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 3693.81s
+Loading error handling took 0.02s
+Loading script took 0.12s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+Running init code took 0.04s
+Loading analysis data took 0.01s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.02s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.05s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.05s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.18s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.00s
+Analyze screens took 0.00s
+Save screen analysis took 0.01s
+Prepare screens took 0.03s
+Save pyanalysis. took 0.00s
+Save bytecode. took 0.01s
+Running _start took 0.00s
+Interface start took 0.22s
 
 Initializing gl2 renderer:
 primary display bounds: (0, 0, 2560, 1600)

@@ -2,9 +2,9 @@
 errors listed below, and try again.
 
 
-File "game/script.rpy", line 60: expected end of line.
-    pause hard True
-               ^
+File "game/screens.rpy", line 101: expected statement.
+    Function(renpy.show_screen, "player_menu")
+                                              ^
 
 Ren'Py Version: Ren'Py 8.3.7.25031702
-Tue Dec  1 09:41:34 2026
+Tue Dec  1 15:00:59 2026

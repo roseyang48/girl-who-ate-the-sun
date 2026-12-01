@@ -87,35 +87,38 @@ style frame:
 ##
 
 screen world(data):
-    # key "i" action renpy.show_screen("player_menu")
-    window:
-        xalign 0.0
-        yalign 0.0
-        xfill True
-        yfill True
-        background data.image
-
-        id "window"
-
-        if data.contents is not None:
-
-            for c in data.contents:
-                
-                imagebutton auto c.image action c.on_interact:
-                    focus_mask True
+    add data.image
+    
+    key "player_menu" action Function(renpy.show_screen, "player_menu")
+    if data.contents is not None:
+        for c in data.contents:
+            imagebutton auto c.image action c.on_interact:
+                        focus_mask True
+    
+    textbutton "menu" action Function(renpy.show_screen, "player_menu"):
+        align (1.0, 0.0)
+        offset (-10, -10)
 
 screen player_menu():
-    # key "i" action renpy.hide_screen("player_menu")
-    window:
+    style_prefix "player_menu"
+    key "player_menu" action Function(renpy.hide_screen, "player_menu")
+    on "show" action SetVariable("currMenuScreen", "memories")
+
+    frame:
+        padding (0, 0)
         xfill True
         yalign 0.0
-        ysize 10
-        background "emptytest.png"
+        ysize 0.1
+        background "temp_ui/top_bar.png"
+        fixed:
+            imagebutton idle "temp_ui/top_bar_tab_selected.png" action SetVariable("currMenuScreen", "inventory")
+            imagebutton idle "temp_ui/top_bar_tab_selected.png" action SetVariable("currMenuScreen", "memories")
+            imagebutton idle "temp_ui/top_bar_tab_selected.png" action SetVariable("currMenuScreen", "map")
+            
 
-        id "menuBar"
-
-
-
+style player_menu_button_text is button_text
+style player_menu_button_text:
+    properties gui.text_properties("quick_button")
 
 ## Say screen ##################################################################
 ##
@@ -151,7 +154,6 @@ screen say(who, what):
     ## phone variant - there's no room.
     if not renpy.variant("small"):
         add SideImage() xalign 0.0 yalign 1.0
-
 
 ## Make the namebox available for styling through the Character object.
 init python:
