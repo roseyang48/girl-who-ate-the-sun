@@ -2,13 +2,9 @@
 errors listed below, and try again.
 
 
-File "game/script.rpy", line 57: expected ':' not found.
-    else if isInstance(_return, str):
-         ^
-
-File "game/script.rpy", line 59: expected statement.
-    else:
-        ^
+File "game/script.rpy", line 60: expected end of line.
+    pause hard True
+               ^
 
 Ren'Py Version: Ren'Py 8.3.7.25031702
-Tue Nov 24 10:02:13 2026
+Tue Dec  1 09:41:34 2026

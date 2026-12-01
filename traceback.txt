@@ -1,34 +1,48 @@
 ﻿I'm sorry, but an uncaught exception occurred.
 
-While running game code:
-  File "game/script.rpy", line 49, in script
-    show screen expression "world" pass(testWorld)
-  File "renpy/common/000statements.rpy", line 647, in execute_show_screen
-    renpy.show_screen(name, *args, **kwargs)
-Exception: Unknown layer 0.
+After initialization, but before game start.
+  File "game/screens.rpy", line 133, in prepare_screen
+    screen say(who, what):
+  File "game/screens.rpy", line 133, in prepare
+    screen say(who, what):
+  File "game/screens.rpy", line 134, in prepare
+    imagebutton idle "empty.png" action pass:
+  File "game/screens.rpy", line 134, in prepare
+    imagebutton idle "empty.png" action pass:
+SyntaxError: unexpected EOF while parsing (game/screens.rpy, line 134)
 
 -- Full Traceback ------------------------------------------------------------
 
 Full traceback:
-  File "game/script.rpy", line 49, in script
-    show screen expression "world" pass(testWorld)
-  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 1987, in execute
-    self.call("execute")
-  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 1966, in call
-    return renpy.statements.call(method, parsed, *args, **kwargs)
-  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\statements.py", line 374, in call
-    return method(parsed, *args, **kwargs)
-  File "renpy/common/000statements.rpy", line 647, in execute_show_screen
-    renpy.show_screen(name, *args, **kwargs)
-  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 1349, in show_screen
-    old_d = get_screen(_tag, _layer, tag_only=True)
-  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 1152, in get_screen
-    sd = sl.get_displayable_by_tag(layer, tag)
-  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\scenelists.py", line 891, in get_displayable_by_tag
-    raise Exception("Unknown layer %r." % layer)
-Exception: Unknown layer 0.
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\bootstrap.py", line 359, in bootstrap
+    renpy.main.main()
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\main.py", line 652, in main
+    run(restart)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\main.py", line 94, in run
+    renpy.display.screen.prepare_screens()
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 1027, in prepare_screens
+    s.ast.prepare_screen()
+  File "game/screens.rpy", line 133, in prepare_screen
+    screen say(who, what):
+  File "game/screens.rpy", line 133, in prepare
+    screen say(who, what):
+  File "game/screens.rpy", line 134, in prepare
+    imagebutton idle "empty.png" action pass:
+  File "game/screens.rpy", line 134, in prepare
+    imagebutton idle "empty.png" action pass:
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\py3analysis.py", line 803, in ast_eval
+    return self.ast_eval_literal(expr)[0]
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\py3analysis.py", line 785, in ast_eval_literal
+    expr = py_compile(expr, 'eval', ast_node=True)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\python.py", line 1153, in py_compile
+    raise e
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\python.py", line 1090, in py_compile
+    raise orig_e
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\python.py", line 1082, in py_compile
+    tree = compile(source, filename, py_mode, ast.PyCF_ONLY_AST | flags, 1)
+SyntaxError: unexpected EOF while parsing (game/screens.rpy, line 134)
 
-Windows-10-10.0.26200 AMD64
+Windows-10-10.0.26300 AMD64
 Ren'Py 8.3.7.25031702
 The Girl Who Ate The Sun 1.0
-Tue Nov 24 10:34:09 2026
+Tue Dec  1 09:43:37 2026

@@ -87,9 +87,8 @@ style frame:
 ##
 
 screen world(data):
-    modal False
-
-    frame:
+    # key "i" action renpy.show_screen("player_menu")
+    window:
         xalign 0.0
         yalign 0.0
         xfill True
@@ -104,7 +103,19 @@ screen world(data):
                 
                 imagebutton auto c.image action c.on_interact:
                     focus_mask True
-    
+
+screen player_menu():
+    # key "i" action renpy.hide_screen("player_menu")
+    window:
+        xfill True
+        yalign 0.0
+        ysize 10
+        background "emptytest.png"
+
+        id "menuBar"
+
+
+
 
 ## Say screen ##################################################################
 ##
@@ -120,6 +131,9 @@ screen world(data):
 ## https://www.renpy.org/doc/html/screen_special.html#say
 
 screen say(who, what):
+    imagebutton idle "empty.png" action do_nothing():
+        xfill True
+        yfill True
     window:
         id "window"
 
@@ -229,11 +243,13 @@ style input:
 
 screen choice(items):
     style_prefix "choice"
+    imagebutton idle "empty.png" action do_nothing():
+            xfill True
+            yfill True
 
     vbox:
         for i in items:
             textbutton i.caption action i.action
-
 
 style choice_vbox is vbox
 style choice_button is button
