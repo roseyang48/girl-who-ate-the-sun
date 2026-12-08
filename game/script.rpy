@@ -80,7 +80,13 @@ init python:
     player = player_data(testWorld)
     currMenuScreen = "memories"
 
+transform large_size: 
+    zoom 1.15 #adjust as required
 
+transform half_size:
+    zoom 0.5
+
+#Game Characters
 define ni = Character('Niamh', color="#000000")
 
 define col = Character('The Collector', color="#000000")
@@ -92,9 +98,11 @@ define fish = Character('The Fisherman', color="#000000")
 # The game starts here.
 
 label start:
-    # show screen expression "world" pass(player.currLocation)
+    #show screen expression "world" pass(player.currLocation)
 
-    show "coast"
+    $ opening = True
+
+    scene bg coast at large_size
     with fade
 
     ni "Huh...?"
@@ -102,22 +110,275 @@ label start:
     ni "Ugh... my head."
 
     # Screen Fade
-    show images background "coast"
+    scene bg coast at large_size
     with fade
 
+    ni "These... memories."
 
-    $ renpy.pause(100000000, hard=True)
+    "My head is pounding. I can't think straight. My vision fades in and out."
 
+    "These memories. Are they mine? Why do I have... so many?"
 
-label test_label:
-    "HI"
-    "THIS IS A TEST LABEL"
-    menu test_menu:
-        "oh okay":
-            "YAY"
-        "what i hate you":
-            "oh :("
-    "END"
+    ni "I need... to get rid of them..."
+
+    "There's someone... someone who takes memories. What was her name?"
+
+    ni "The Collector..."
+
+    "I need to find her."
+
+    # player can now intereact with background images
+    jump coast_opening
+
+label coast_opening:
     hide screen say
     window hide
-    jump start
+
+    # possible interactions go here, but have limited dialogue
+
+    # show screen expression "world" pass(player.currLocation)
+    # $ renpy.pause(100000000, hard=True)
+
+    # after interacting with town
+
+    jump mainst_opening
+
+label mainst_opening:
+    scene bg mainst
+    with fade
+
+    scene bg landsend
+    with fade
+
+    ni "Augh... where's the emporium?"
+
+    jump emporium_opening
+
+label emporium_opening:
+    scene bg emporium
+    with fade
+
+    ni "Collector..."
+
+    show collector
+    with fade
+
+    col "Well, what an unexpected face. I never thought I'd see you back in Pescasola."
+
+    col "When did you get back?"
+
+    ni "I.. don't know."
+
+    scene bg emporium
+    show collector
+    with fade
+
+    ni "Augh!"
+
+    col "You do have a lot of memories in that head of yours. I'd recommend getting rid of few."
+
+    show collector_with_hand
+
+    col "And I'd be happy to take them off your hands."
+
+    # selling to Collector Interaction Goes Here
+
+    # end of selling to collector
+
+    show collector
+
+    col "Well. It was a pleasure doing business with you."
+
+    col "Return if you wish to relieve yourself of any more memories."
+
+    jump emporium_to_landsend
+
+label emporium:
+
+    "The Collector sits silently at her desk."
+
+    menu:
+        "Talk to Collector":
+            jump collector_sell
+        "Leave":
+            jump emporium_to_landsend
+
+label collector_sell:
+    show collector
+    with fade
+
+    col "Leave the girl we don't need her"
+
+    hide collector
+
+    jump emporium
+
+label emporium_to_landsend:
+    scene bg landsend
+    with fade
+    
+    if opening == True:
+        
+        "I exit the emporium onto the main street. Land's End, I think it's called. My head feels a touch lighter."
+
+        $ opening = False
+
+    else:
+
+        "I exit the emporium to Land's End. Where to now?"
+
+    jump landsend
+
+label landsend:
+
+    #This is where the player can interact with the main street
+
+    #For now this is a menu
+    menu:
+        "Go to the Emporium":
+            jump landsend_to_emporium
+        "Go to the Camp":
+            jump landsend_to_camp
+        "Go to the Creek":
+            jump landsend_to_wharf
+        "Go to the Main Street":
+            jump landsend_to_mainst
+        "Enter the Town Hall":
+            jump landsend_to_townhall
+
+label landsend_to_emporium:
+    scene bg emporium
+    with fade
+
+    "I enter the emporium from the street. The smell of burning wax immediately assults my noise."
+
+    jump emporium
+
+label landsend_to_camp:
+    scene bg camp
+    with fade
+
+    "I walk along the gravel path into a desolate refuge camp."
+    
+    jump camp
+
+label landsend_to_wharf:
+    scene bg wharf
+    with fade
+
+    "I walk down the gravel path and across the bridge to the wharf."
+
+    jump wharf
+
+label landsend_to_mainst:
+    scene bg mainst
+    with fade
+
+    "I cross the bridge to the residential section of town."
+    
+    jump mainst
+
+label landsend_to_townhall:
+    scene bg townhall
+    with fade
+
+    "I push open the doors to the town hall."
+
+label camp:
+
+    #camp interactions
+    menu:
+        "Talk to Scavenger":
+            jump scavenger_convo
+        "Go to Land's End":
+            jump camp_to_landsend
+
+label scavenger_convo:
+    show bjorn at half_size
+    with fade
+
+    "There's an older man lurking around the building.
+    He's got a sharp smile and attentive eyes, the second I make eye contact he immediately makes his way over to me."
+
+    scav "Why hello there, little miss. I have an absolutely amazing deal for you."
+
+    ni "Not interested."
+
+    hide bjorn
+    with fade
+
+    jump camp 
+
+label camp_to_landsend:
+    scene bg landsend
+    with fade
+
+    "I leave the refuge camp behind."
+
+    jump landsend
+
+label mainst:
+    "fucking main street babey"
+
+    menu:
+        "Go to Land's End":
+            jump mainst_to_landsend
+        "Go to Coast":
+            jump mainst_to_coast
+        "Go to Wharf":
+            jump mainst_to_wharf
+        "Enter House":
+            "it's locked bastard"
+
+label mainst_to_landsend:
+    scene bg landsend
+    with fade
+
+label mainst_to_coast:
+    scene bg coast at large_size
+    with fade
+
+    "I climb down the rockface to the coast."
+
+label mainst_to_wharf:
+    scene bg wharf
+    with fade
+    
+    "I walk down the gravel path and across the bridge to the wharf."
+
+label coast:
+
+    # coast interactions go here
+    # for now it is a menu
+
+    menu:
+        "Mushrooms":
+            "testing"
+        "Go to Main Street":
+            jump coast_to_mainst
+
+label coast_to_mainst:
+    scene bg mainst
+    with fade
+
+    "I climb up the rock face to the main street."
+
+label wharf:
+
+    "Boats sit on scaffolding, ready to be lowered into the water. The smell of salt and seafood pervades through the air."
+
+
+
+
+#label test_label:
+#    "HI"
+#    "THIS IS A TEST LABEL"
+#    menu test_menu:
+#        "oh okay":
+#            "YAY"
+#        "what i hate you":
+#            "oh :("
+#    "END"
+#    hide screen say
+#    window hide
+#    jump start

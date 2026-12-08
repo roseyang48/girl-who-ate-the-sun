@@ -2,9 +2,13 @@
 errors listed below, and try again.
 
 
-File "game/script.rpy", line 97: expected 'image_name_component' not found.
-    show "coast"
-         ^
+File "game/script.rpy", line 191: if statement expects a non-empty block.
+    if opening == True:
+                       ^
+
+File "game/script.rpy", line 193: expected statement.
+    else:
+        ^
 
 Ren'Py Version: Ren'Py 8.6.2.26112614
-Tue Dec  8 09:07:35 2026
+Tue Dec  8 09:55:12 2026
