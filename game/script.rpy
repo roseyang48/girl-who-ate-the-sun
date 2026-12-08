@@ -80,12 +80,34 @@ init python:
     player = player_data(testWorld)
     currMenuScreen = "memories"
 
+
+define ni = Character('Niamh', color="#000000")
+
+define col = Character('The Collector', color="#000000")
+
+define scav = Character('The Scavenger', color="#000000")
+
+define fish = Character('The Fisherman', color="#000000")
+
 # The game starts here.
 
 label start:
-    show screen expression "world" pass(player.currLocation)
+    # show screen expression "world" pass(player.currLocation)
+
+    show "coast"
+    with fade
+
+    ni "Huh...?"
+
+    ni "Ugh... my head."
+
+    # Screen Fade
+    show images background "coast"
+    with fade
+
+
     $ renpy.pause(100000000, hard=True)
-    
+
 
 label test_label:
     "HI"

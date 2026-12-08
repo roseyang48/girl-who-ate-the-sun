@@ -2,9 +2,9 @@
 errors listed below, and try again.
 
 
-File "game/screens.rpy", line 101: expected statement.
-    Function(renpy.show_screen, "player_menu")
-                                              ^
+File "game/script.rpy", line 97: expected 'image_name_component' not found.
+    show "coast"
+         ^
 
-Ren'Py Version: Ren'Py 8.3.7.25031702
-Tue Dec  1 15:00:59 2026
+Ren'Py Version: Ren'Py 8.6.2.26112614
+Tue Dec  8 09:07:35 2026
