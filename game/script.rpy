@@ -334,17 +334,25 @@ label mainst_to_landsend:
     scene bg landsend
     with fade
 
+    "I walk across the bridge toward the rest of town."
+
+    jump landsend
+
 label mainst_to_coast:
     scene bg coast at large_size
     with fade
 
     "I climb down the rockface to the coast."
 
+    jump coast
+
 label mainst_to_wharf:
     scene bg wharf
     with fade
     
     "I walk down the gravel path and across the bridge to the wharf."
+
+    jump wharf
 
 label coast:
 
@@ -363,9 +371,52 @@ label coast_to_mainst:
 
     "I climb up the rock face to the main street."
 
+    jump mainst
+
 label wharf:
 
     "Boats sit on scaffolding, ready to be lowered into the water. The smell of salt and seafood pervades through the air."
+
+    menu:
+        "Talk to Fisherman":
+            jump fisherman_convo
+        "Go to Land's End":
+            jump wharf_to_landsend
+        "Go to Main Street":
+            jump wharf_to_landsend
+
+# fisherman_convo variables
+
+
+label fisherman_convo:
+
+    "An older man sits on the edge of the boardwalk. 
+    He grips a fishing pole in his hands, although how he is able to catch anything from this high up eludes me."
+
+    show volya neutral
+    with fade
+
+    "He looks tired, but in a content way. Like the lulling push and pull of the waves."
+
+    jump wharf
+
+label wharf_to_landsend:
+
+    scene bg landsend
+    with fade
+
+    "The gravel crunches under my feet as I head back to the village proper."
+
+    jump landsend
+
+label wharf_to_mainst:
+
+    scene bg mainst
+    with Fade
+
+    "I leave the boats behind and approach the houses of the residental area."
+
+    jump mainst
 
 
 
