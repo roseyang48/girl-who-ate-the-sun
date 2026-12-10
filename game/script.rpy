@@ -100,7 +100,12 @@ define fish = Character('The Fisherman', color="#000000")
 label start:
     #show screen expression "world" pass(player.currLocation)
 
+    # variables---------------------
     $ opening = True
+
+    # fisherman_convo variables
+    $ volyaTalked = False
+    $ threwMemory = False
 
     scene bg coast at large_size
     with fade
@@ -193,6 +198,7 @@ label emporium_opening:
 
     jump emporium_to_landsend
 
+
 label emporium:
 
     "The Collector sits silently at her desk."
@@ -228,6 +234,7 @@ label emporium_to_landsend:
         "I exit the emporium to Land's End. Where to now?"
 
     jump landsend
+
 
 label landsend:
 
@@ -284,6 +291,7 @@ label landsend_to_townhall:
 
     "I push open the doors to the town hall."
 
+
 label camp:
 
     #camp interactions
@@ -317,6 +325,7 @@ label camp_to_landsend:
 
     jump landsend
 
+
 label mainst:
     "fucking main street babey"
 
@@ -334,17 +343,26 @@ label mainst_to_landsend:
     scene bg landsend
     with fade
 
+    "I walk across the bridge toward the rest of town."
+
+    jump landsend
+
 label mainst_to_coast:
     scene bg coast at large_size
     with fade
 
     "I climb down the rockface to the coast."
 
+    jump coast
+
 label mainst_to_wharf:
     scene bg wharf
     with fade
     
     "I walk down the gravel path and across the bridge to the wharf."
+
+    jump wharf
+
 
 label coast:
 
@@ -363,9 +381,342 @@ label coast_to_mainst:
 
     "I climb up the rock face to the main street."
 
+    jump mainst
+
+
 label wharf:
 
     "Boats sit on scaffolding, ready to be lowered into the water. The smell of salt and seafood pervades through the air."
+
+    menu:
+        "Talk to Fisherman":
+            if volyaTalked == False:
+                jump fisherman_convo_1
+            else:
+                jump fisherman_convo_repeat
+        "Go to Land's End":
+            jump wharf_to_landsend
+        "Go to Main Street":
+            jump wharf_to_landsend
+
+label fisherman_convo_1:
+
+    "An older man sits on the edge of the boardwalk. 
+    He grips a fishing pole in his hands, although how he is able to catch anything from this high up eludes me."
+
+    show volya neutral at half_size
+    with fade
+
+    "He looks tired, but in a content way. Like the lulling push and pull of the waves."
+
+    show volya talk eyes left
+
+    fish "You just gonna stand and stare, or are you gonna say hello?"
+
+    show volya neutral
+
+    "I jump slightly at the sudden voice. I don't know how long I was standing there."
+
+    ni "Apologies. Do you know me? I'm Niamh. I'm from this village, I think."
+
+    "He chuckles. His face is steady as stone, it's hard for me to tell what he's thinking."
+
+    show volya talk eyes closed
+
+    fish "Nope. Don't remember much of anything these days."
+
+    show volya neutral
+
+    menu:
+        "Do you remember the mayor?":
+            ni "Do you remember the mayor?"
+
+            show volya talk
+
+            fish "Didn't know we had one."
+
+            show volya neutral
+
+            ni "Did you sell the memory?"
+
+            show volya talk
+
+            fish "Can't sell what you never had."
+        
+            show volya neutral
+
+        "What are you fishing for?":
+            ni "What are you fishing for?"
+
+            show volya talk eyes left
+
+            fish "Why don't you grab a rod and find out?"
+
+            show volya neutral
+
+            ni "No, no thank you."
+
+            show volya talk
+
+            fish "Your loss."
+
+            show volya talk eyes closed
+
+            fish "Not really fishing for anything in particular. Just enjoying the ocean breeze."
+
+            show volya neutral
+
+            ni "Do you do this often?"
+
+            show volya talk
+
+            fish "I can't recall."
+        
+            show volya neutral
+
+        "Are you running low on sunlight?":
+            show volya neutral
+        
+    ni "Are you running low on sunlight?"
+
+    show volya talk
+
+    fish "Aren't we all these days?"
+
+    show volya neutral
+
+    menu:
+        "Offer to share your sunlight.":
+            jump fisherman_convo_2
+        "Do not.":
+            jump fisherman_convo_2
+
+label fisherman_convo_2:
+
+    show volya talk
+
+    fish "I see that look, don't bother. I have no need for sunlight, 'cept for buying more bait."
+
+    show volya neutral
+
+    ni "Don't you have any memories you want to keep?"
+
+    show volya talk
+
+    fish "Nope."
+
+    show volya talk eyes left
+
+    fish "Do you?"
+
+    show volya neutral
+
+    "I open my mouth to speak, but hesitate. I'm not really sure of my response. Do I even have any memories I want to keep?"
+
+    menu:
+        "Of course.":
+            ni "Of course."
+
+            show volya talk eyes closed
+
+            fish "If you say so. I don't know you nor your memories, maybe you got something real special in there."
+        "No... maybe, I don't know.":
+            ni "No... maybe, I don't know."
+            
+            show volya talk eyes closed
+
+            "He chuckles. I'm caught off guard and I'm sure the confusion shows on my face."
+
+            show volya talk
+
+            fish "That sounds about right."
+
+    show volya talk eyes left
+
+    fish "If we were meant to hold onto our memories, they wouldn't fade so quick, would they?"
+
+    show volya talk eyes closed
+
+    fish "You can't get caught up in the past, you'll miss the whole present."
+
+    show volya neutral
+
+    ni "I suppose. But… what if I were to forget something I'd miss."
+
+    show volya talk
+
+    fish "Sit down with me."
+
+    show volya neutral
+
+    "I do. I swing my legs over the edge. 
+    The boardwalk is damp, but looking out over the expansive ocean, I barely notice it."
+
+    show volya talk
+
+    fish "It's almost sunrise, you can see the light peaking over the water."
+
+    # CG Goes here if we have one
+
+    fish "Most of the folks 'round here see that shining light as a resource. Something to harvest, to hoard."
+
+    show volya talk eyes closed
+
+    fish "But it ain't none of that. It's warm and natural and a blessing upon this cold world."
+    
+    fish "And when you don't remember, every time you see it is like the first. 
+    There's no need to hoard the past, when there's so much beauty in every present moment."
+
+    show volya neutral
+
+    "He turns to look at me. 
+    His expression is the same flat stone, but his eyes shine with tears and kindness. It pushes me to talk."
+
+    ni "I have too many memories. They make it hard to focus."
+
+    ni "I can't even tell which ones are worth keeping, which ones are real."
+
+    show volya talk eyes left
+
+    fish "Well, I can't say I know what that's like. But what I do with any memory that sticks around..."
+
+    show volya talk
+
+    fish "I let the ocean take it."
+
+    fish "You could do the same."
+
+    show volya neutral
+
+    menu:
+        "Toss a memory into the water.":
+            jump throw_memory
+        "Do not.":
+            "I stand abruptly."
+
+            "This isn't helping me."
+
+            show volya talk eyes left
+
+            fish "That's fine too."
+
+            show volya neutral
+
+            "I turn to go. I don't have the luxury of throwing away memories for nothing. 
+            Any one of them might have the answers I'm looking for."
+
+            show volya talk eyes closed
+
+            fish "I hope you find your peace, even if it's in the past."
+
+            show volya neutral
+
+            hide volya neutral
+
+            $ volyaTalked = True
+
+            jump wharf
+
+label throw_memory:
+
+    # choice in which memory to throw goes here
+
+    # if this is the last memory, jump to different scene
+
+    if threwMemory == False:
+        show volya talk
+
+        fish "Don't you feel lighter now?"
+
+        show volya neutral
+
+        menu:
+            "Yes, I think I do.":
+                "I don't say anything."
+            "I feel sick.":
+                "I don't say anything."
+
+        "The memory of my past is gone and soon the memory of this entire conversation will fade."
+
+        "I stand. It's time to go."
+
+        show volya talk
+
+        fish "Good luck, Niamh. I hope you find your peace."
+
+        show volya neutral
+    else:
+        "I sit down on the pier again. He hands me another candle to light. 
+        I repeat the same ritual as before and watch as the memory falls into the uncaring ocean."
+
+        "I don't know if that helped."
+
+        "I get up to leave."
+
+        show volya talk
+
+        fish "Take care, Niamh. I'll be here if you ever want to let another one go."
+
+        show volya neutral
+
+    $ threwMemory = True
+    $ volyaTalked = True
+    hide volya neutral
+    jump wharf
+
+label fisherman_convo_repeat:
+
+    show volya neutral
+    with fade
+
+    show volya talk
+
+    fish "Welcome back."
+
+    if(threwMemory == False):
+        fish "You change your mind?"
+    else:
+        fish "You here to let another piece of the past float away?"
+
+    show volya neutral
+
+    menu:
+        "Nod.":
+            jump throw_memory
+        "Walk away.":
+            if (threwMemory == False):
+                ni "No. No I didn't."
+            else:
+                ni "No. No I'm not."
+            
+            show volya talk
+
+            fish "Well, I'll be here if you change your mind."
+    
+    jump wharf
+
+label fisherman_last_memory:
+
+    "This is my last memory."
+
+label wharf_to_landsend:
+
+    scene bg landsend
+    with fade
+
+    "The gravel crunches under my feet as I head back to the village proper."
+
+    jump landsend
+
+label wharf_to_mainst:
+
+    scene bg mainst
+    with Fade
+
+    "I leave the boats behind and approach the houses of the residental area."
+
+    jump mainst
+
 
 
 
