@@ -100,7 +100,11 @@ define fish = Character('The Fisherman', color="#000000")
 label start:
     #show screen expression "world" pass(player.currLocation)
 
+    # variables---------------------
     $ opening = True
+
+    # fisherman_convo variables
+    $ volyaTalk = False
 
     scene bg coast at large_size
     with fade
@@ -373,32 +377,110 @@ label coast_to_mainst:
 
     jump mainst
 
+
 label wharf:
 
     "Boats sit on scaffolding, ready to be lowered into the water. The smell of salt and seafood pervades through the air."
 
     menu:
         "Talk to Fisherman":
-            jump fisherman_convo
+            if volyaTalk == False:
+                jump fisherman_convo_1
+            else:
+                jump fisherman_convo_repeat
         "Go to Land's End":
             jump wharf_to_landsend
         "Go to Main Street":
             jump wharf_to_landsend
 
-# fisherman_convo variables
-
-
-label fisherman_convo:
+label fisherman_convo_1:
 
     "An older man sits on the edge of the boardwalk. 
     He grips a fishing pole in his hands, although how he is able to catch anything from this high up eludes me."
 
-    show volya neutral
+    show volya neutral at half_size
     with fade
 
     "He looks tired, but in a content way. Like the lulling push and pull of the waves."
 
+    show volya talk eyes left at half_size
+
+    fish "You just gonna stand and stare, or are you gonna say hello?"
+
+    show volya neutral at half_size
+
+    "I jump slightly at the sudden voice. I don't know how long I was standing there."
+
+    ni "Apologies. Do you know me? I'm Niamh. I'm from this village, I think."
+
+    "He chuckles. His face is steady as stone, it's hard for me to tell what he's thinking."
+
+    show volya talk eyes closed at half_size
+
+    fish "Nope. Don't remember much of anything these days."
+
+    show volya neutral at half_size
+
+    menu:
+        "Do you remember the mayor?":
+            ni "Do you remember the mayor?"
+
+            show volya talk at half_size
+
+            fish "Didn't know we had one."
+
+            show volya neutral at half_size
+
+            ni "Did you sell the memory?"
+
+            show volya talk at half_size
+
+            fish "Can't sell what you never had."
+        
+            show volya neutral at half_size
+
+        "What are you fishing for?":
+            ni "What are you fishing for?"
+
+            show volya talk eyes left at half_size
+
+            fish "Why don't you grab a rod and find out?"
+
+            show volya neutral at half_size
+
+            ni "No, no thank you."
+
+            show volya talk at half_size
+
+            fish "Your loss."
+
+            show volya talk eyes closed at half_size
+
+            fish "Not really fishing for anything in particular. Just enjoying the ocean breeze."
+
+            show volya neutral at half_size
+
+            ni "Do you do this often?"
+
+            show volya talk at half_size
+
+            fish "I can't recall."
+        
+            show volya neutral at half_size
+
+        "Are you running low on sunlight?":
+            show volya neutral at half_size
+        
+    ni "Are you running low on sunlight?"
+
+    show volya talk at half_size
+
+    fish "Aren't we all these days?"
+
     jump wharf
+
+label fisherman_convo_2:
+
 
 label wharf_to_landsend:
 

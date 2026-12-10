@@ -6,8 +6,8 @@ NameError: name 'nia' is not defined. Did you mean: 'ni'?
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "game/script.rpy", line 232, in script
-    nia "Not interested."
+  File "game/script.rpy", line 414, in script
+    nia "Apologies. Do you know me? I'm Niamh. I'm from this village, I think."
 Exception: Sayer 'nia' is not defined.
 
 -- Full Traceback ------------------------------------------------------------
@@ -28,8 +28,8 @@ NameError: name 'nia' is not defined. Did you mean: 'ni'?
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "game/script.rpy", line 232, in script
-    nia "Not interested."
+  File "game/script.rpy", line 414, in script
+    nia "Apologies. Do you know me? I'm Niamh. I'm from this village, I think."
   File "renpy/ast.py", line 2996, in execute
     Say.execute(self)
     ~~~~~~~~~~~^^^^^^
@@ -43,4 +43,4 @@ Exception: Sayer 'nia' is not defined.
 macOS-26.6.2-arm64-arm-64bit arm64
 Ren'Py 8.6.2.26112614
 The Girl Who Ate The Sun 1.0
-Tue Dec  8 10:08:29 2026
+Thu Dec 10 09:26:00 2026
