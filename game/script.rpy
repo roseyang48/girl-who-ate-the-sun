@@ -18,22 +18,30 @@ init python:
         @abstractmethod
         def on_interact():
             pass
+
+        def set_active(self, state):
+            self.active = state
         
     class door(world_content):
         def __init__(self, image, nextLocation):
             self.image = image
             self.nextLocation = nextLocation
+            self.active = True
 
         def on_interact(self):
             player.move_to(nextLocation)
     
     class interactable(world_content):
-        def __init__(self, image, label):
+        def __init__(self, image, label, disableSelf):
             self.image = image
             self.label = label
+            self.active = True
+            self.disableSelf = disableSelf
 
         def on_interact(self):
             renpy.call(self.label)
+            if disableSelf:
+                set_active(False)
     
     class player_data:
         inventory = []
@@ -68,7 +76,7 @@ init python:
             renpy.show_screen(newLocation)
         
         def curr_location(self) -> world_data:
-            return currLocation
+            return self.currLocation
     
     class item_data:
         def __init__(self, name, image, decription):
@@ -85,7 +93,7 @@ init python:
 
     ##### TESTING #####
     testWorld = world_data("test world", "bg.png")
-    testObject = interactable("test/%s.png", "test_label")
+    testObject = interactable("test/%s.png", "test_label", True)
     testWorld.add_content(testObject)
 
     ##### LANDS END #####
@@ -93,12 +101,18 @@ init python:
 
     ##### EMPORIUM #####
     emporiumWorld = world_data("The Emporium", "backgrounds/emporium.png")
+    emporiumCollector = interactable("sprites/bgsprites/collector %s.png", "emporium_collector_talk_test", True)
+    emporiumMemories = interactable("sprites/bgsprites/emporium memories %s.png", "emporium_memories_test", False)
+    emporiumSunlight = interactable("sprites/bgsprites/emporium sunlight %s.png", "emporium_sunlight_test", False)
+    emporiumWorld.add_content(emporiumCollector)
+    emporiumWorld.add_content(emporiumMemories)
+    emporiumWorld.add_content(emporiumSunlight)
 
     ##### CAMP #####
     campWorld = world_data("Camp", "backgrounds/camp.png")
 
     ##################### INITIALIZATION #####################
-    player = player_data(landsEndWorld)
+    player = player_data(emporiumWorld)
     currMenuScreen = "memories"
 
 transform large_size: 
@@ -119,6 +133,7 @@ define fish = Character('The Fisherman', color="#000000")
 # The game starts here.
 
 label start:
+    jump show_current_world_location
     #show screen expression "world" pass(player.currLocation)
 
     # variables---------------------
@@ -128,7 +143,7 @@ label start:
     $ volyaTalked = False
     $ threwMemory = False
 
-    scene bg coast at large_size
+    scene coast at large_size
     with fade
 
     ni "Huh...?"
@@ -136,7 +151,7 @@ label start:
     ni "Ugh... my head."
 
     # Screen Fade
-    scene bg coast at large_size
+    scene coast at large_size
     with fade
 
     ni "These... memories."
@@ -156,8 +171,21 @@ label start:
     # player can now intereact with background images
     jump coast_opening
 
+label emporium_collector_talk_test:
+    "woah it's working"
+    jump show_current_world_location
+
+label emporium_sunlight_test:
+    "woah sunlight test"
+    jump show_current_world_location
+
+label emporium_memories_test:
+    "woah memories test"
+    jump show_current_world_location
+
 label show_current_world_location:
-    show screen expression "world" pass(player.curr_location())
+    window hide
+    show screen expression "world" pass(player.curr_location(), True)
     $ renpy.pause(100000000, hard=True)
 
 label coast_opening:
@@ -174,10 +202,10 @@ label coast_opening:
     jump mainst_opening
 
 label mainst_opening:
-    scene bg mainst
+    scene mainst
     with fade
 
-    scene bg landsend
+    scene landsend
     with fade
 
     ni "Augh... where's the emporium?"
@@ -185,7 +213,7 @@ label mainst_opening:
     jump emporium_opening
 
 label emporium_opening:
-    scene bg emporium
+    scene emporium
     with fade
 
     ni "Collector..."
@@ -199,7 +227,7 @@ label emporium_opening:
 
     ni "I.. don't know."
 
-    scene bg emporium
+    scene emporium
     show collector
     with fade
 
@@ -245,7 +273,7 @@ label collector_sell:
     jump emporium
 
 label emporium_to_landsend:
-    scene bg landsend
+    scene landsend
     with fade
     
     if opening == True:
@@ -279,7 +307,7 @@ label landsend:
             jump landsend_to_townhall
 
 label landsend_to_emporium:
-    scene bg emporium
+    scene emporium
     with fade
 
     "I enter the emporium from the street. The smell of burning wax immediately assults my noise."
@@ -287,7 +315,7 @@ label landsend_to_emporium:
     jump emporium
 
 label landsend_to_camp:
-    scene bg camp
+    scene camp
     with fade
 
     "I walk along the gravel path into a desolate refuge camp."
@@ -295,7 +323,7 @@ label landsend_to_camp:
     jump camp
 
 label landsend_to_wharf:
-    scene bg wharf
+    scene wharf
     with fade
 
     "I walk down the gravel path and across the bridge to the wharf."
@@ -303,7 +331,7 @@ label landsend_to_wharf:
     jump wharf
 
 label landsend_to_mainst:
-    scene bg mainst
+    scene mainst
     with fade
 
     "I cross the bridge to the residential section of town."
@@ -311,7 +339,7 @@ label landsend_to_mainst:
     jump mainst
 
 label landsend_to_townhall:
-    scene bg townhall
+    scene townhall
     with fade
 
     "I push open the doors to the town hall."
@@ -343,7 +371,7 @@ label scavenger_convo:
     jump camp 
 
 label camp_to_landsend:
-    scene bg landsend
+    scene landsend
     with fade
 
     "I leave the refuge camp behind."
@@ -365,7 +393,7 @@ label mainst:
             "it's locked bastard"
 
 label mainst_to_landsend:
-    scene bg landsend
+    scene landsend
     with fade
 
     "I walk across the bridge toward the rest of town."
@@ -373,7 +401,7 @@ label mainst_to_landsend:
     jump landsend
 
 label mainst_to_coast:
-    scene bg coast at large_size
+    scene coast at large_size
     with fade
 
     "I climb down the rockface to the coast."
@@ -381,7 +409,7 @@ label mainst_to_coast:
     jump coast
 
 label mainst_to_wharf:
-    scene bg wharf
+    scene wharf
     with fade
     
     "I walk down the gravel path and across the bridge to the wharf."
@@ -401,7 +429,7 @@ label coast:
             jump coast_to_mainst
 
 label coast_to_mainst:
-    scene bg mainst
+    scene mainst
     with fade
 
     "I climb up the rock face to the main street."
@@ -726,7 +754,7 @@ label fisherman_last_memory:
 
 label wharf_to_landsend:
 
-    scene bg landsend
+    scene landsend
     with fade
 
     "The gravel crunches under my feet as I head back to the village proper."
@@ -735,7 +763,7 @@ label wharf_to_landsend:
 
 label wharf_to_mainst:
 
-    scene bg mainst
+    scene mainst
     with Fade
 
     "I leave the boats behind and approach the houses of the residental area."

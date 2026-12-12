@@ -1,46 +1,74 @@
 ﻿I'm sorry, but an uncaught exception occurred.
 
 While running game code:
-NameError: name 'nia' is not defined. Did you mean: 'ni'?
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "game/script.rpy", line 414, in script
-    nia "Apologies. Do you know me? I'm Niamh. I'm from this village, I think."
-Exception: Sayer 'nia' is not defined.
+  File "game/script.rpy", line 207, in script
+    ni "Augh... where's the emporium?"
+  File "game/screens.rpy", line 89, in execute
+    screen world(data, new):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data, new):
+  File "game/screens.rpy", line 98, in execute
+    if data.contents is not None:
+  File "game/screens.rpy", line 99, in execute
+    for c in data.contents:
+  File "game/screens.rpy", line 101, in execute
+    imagebutton auto c.image action c.on_interact:
+Exception: Imagebutton does not have a idle image. (auto='sprites/bgsprites/emporium memories %s.png').
 
 -- Full Traceback ------------------------------------------------------------
 
-Traceback (most recent call last):
-  File "renpy/ast.py", line 626, in eval_who
-    return renpy.python.py_eval(who)
-           ~~~~~~~~~~~~~~~~~~~~^^^^^
-  File "renpy/python.py", line 1294, in py_eval
-    return py_eval_bytecode(code, globals, locals)
-           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/python.py", line 1287, in py_eval_bytecode
-    return eval(bytecode, globals, locals)
-           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<none>", line 1, in <module>
-NameError: name 'nia' is not defined. Did you mean: 'ni'?
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "game/script.rpy", line 414, in script
-    nia "Apologies. Do you know me? I'm Niamh. I'm from this village, I think."
-  File "renpy/ast.py", line 2996, in execute
+Full traceback:
+  File "game/script.rpy", line 207, in script
+    ni "Augh... where's the emporium?"
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 2586, in execute
     Say.execute(self)
-    ~~~~~~~~~~~^^^^^^
-  File "renpy/ast.py", line 981, in execute
-    who = eval_who(self.who, self.who_fast)
-          ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/ast.py", line 628, in eval_who
-    raise Exception("Sayer '%s' is not defined." % who)
-Exception: Sayer 'nia' is not defined.
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ast.py", line 623, in execute
+    renpy.exports.say(who, what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\exports\sayexports.py", line 132, in say
+    who(what, *args, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1471, in __call__
+    self.do_display(who, what, cb_args=self.cb_args, dtt=dtt, **display_args)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 1117, in do_display
+    display_say(who,
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\character.py", line 814, in display_say
+    rv = renpy.ui.interact(mouse='say', type=type, roll_forward=roll_forward)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ui.py", line 301, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2218, in interact
+    repeat, rv = self.interact_core(preloads=preloads, trans_pause=trans_pause, pause=pause, pause_start=pause_start, pause_modal=pause_modal, **kwargs) # type: ignore
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in interact_core
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\displayable.py", line 434, in visit_all
+    d.visit_all(callback, seen)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 480, in visit_all
+    callback(self)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\core.py", line 2748, in <lambda>
+    root_widget.visit_all(lambda d : d.per_interact())
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 491, in per_interact
+    self.update()
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\display\screen.py", line 700, in update
+    self.screen.function(**self.scope)
+  File "game/screens.rpy", line 89, in execute
+    screen world(data, new):
+  File "game/screens.rpy", line 89, in execute
+    screen world(data, new):
+  File "game/screens.rpy", line 98, in execute
+    if data.contents is not None:
+  File "game/screens.rpy", line 99, in execute
+    for c in data.contents:
+  File "game/screens.rpy", line 101, in execute
+    imagebutton auto c.image action c.on_interact:
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ui.py", line 975, in _imagebutton
+    idle = choice(idle, idle_image, "idle", required=True)
+  File "C:\Users\ryang\Downloads\renpy-8.3.7-sdk\renpy\ui.py", line 969, in choice
+    raise Exception("Imagebutton does not have a %s image. (auto=%r)." % (name, auto))
+Exception: Imagebutton does not have a idle image. (auto='sprites/bgsprites/emporium memories %s.png').
 
-macOS-26.6.2-arm64-arm-64bit arm64
-Ren'Py 8.6.2.26112614
+Windows-10-10.0.26300 AMD64
+Ren'Py 8.3.7.25031702
 The Girl Who Ate The Sun 1.0
-Thu Dec 10 09:26:00 2026
+Sat Dec 12 16:31:48 2026
