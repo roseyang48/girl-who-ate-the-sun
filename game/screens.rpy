@@ -86,14 +86,20 @@ style frame:
 ## does world things yippeeee
 ##
 
-screen world(data):
+screen world(data, new):
     add data.image
     
     key "player_menu" action Function(renpy.show_screen, "player_menu")
+
+    if new:
+        for c in data.contents:
+            $ c.set_active(True)
+
     if data.contents is not None:
         for c in data.contents:
-            imagebutton auto c.image action c.on_interact:
-                        focus_mask True
+            # if(c.active):
+                imagebutton auto c.image action c.on_interact:
+                    focus_mask True
     
     textbutton "menu" action Function(renpy.show_screen, "player_menu"):
         align (1.0, 0.0)
