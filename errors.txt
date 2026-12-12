@@ -2,9 +2,9 @@
 errors listed below, and try again.
 
 
-File "game/screens.rpy", line 96: 'c' is not a keyword argument or valid child of the for statement.
-    c.set_active(True)
-     ^
+File "game/screens.rpy", line 131: add expects a non-empty block.
+    add "map_resized.png":
+                          ^
 
 Ren'Py Version: Ren'Py 8.3.7.25031702
-Sat Dec 12 16:20:54 2026
+Sat Dec 12 18:17:14 2026

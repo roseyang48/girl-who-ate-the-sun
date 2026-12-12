@@ -114,6 +114,7 @@ init python:
     ##################### INITIALIZATION #####################
     player = player_data(emporiumWorld)
     currMenuScreen = "memories"
+    selectedItem = None
 
 transform large_size: 
     zoom 1.15 #adjust as required

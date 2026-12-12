@@ -97,29 +97,54 @@ screen world(data, new):
 
     if data.contents is not None:
         for c in data.contents:
-            # if(c.active):
+            if(c.active):
                 imagebutton auto c.image action c.on_interact:
                     focus_mask True
     
     textbutton "menu" action Function(renpy.show_screen, "player_menu"):
         align (1.0, 0.0)
-        offset (-10, -10)
+        offset (-20, 15)
 
 screen player_menu():
     style_prefix "player_menu"
     key "player_menu" action Function(renpy.hide_screen, "player_menu")
     on "show" action SetVariable("currMenuScreen", "memories")
-
-    frame:
-        padding (0, 0)
-        xfill True
-        yalign 0.0
-        ysize 0.1
-        background "temp_ui/top_bar.png"
+    fixed:
+        add "temp_ui/emptytest.png"
         fixed:
-            imagebutton idle "temp_ui/top_bar_tab_selected.png" action SetVariable("currMenuScreen", "inventory")
-            imagebutton idle "temp_ui/top_bar_tab_selected.png" action SetVariable("currMenuScreen", "memories")
-            imagebutton idle "temp_ui/top_bar_tab_selected.png" action SetVariable("currMenuScreen", "map")
+            offset (0, 0)
+            align(0, 0)
+            add "temp_ui/top_bar.png"
+            fixed:
+                imagebutton idle If(currMenuScreen == "inventory", "temp_ui/top_bar_tab_selected.png", "temp_ui/top_bar_tab_unselected.png") action SetVariable("currMenuScreen", "inventory"):
+                    xcenter 0.167
+                imagebutton idle If(currMenuScreen == "memories", "temp_ui/top_bar_tab_selected.png", "temp_ui/top_bar_tab_unselected.png") action SetVariable("currMenuScreen", "memories"):
+                    xcenter 0.5
+                imagebutton idle If(currMenuScreen == "map", "temp_ui/top_bar_tab_selected.png", "temp_ui/top_bar_tab_unselected.png") action SetVariable("currMenuScreen", "map"):
+                    xcenter 0.833
+        fixed:
+            if currMenuScreen == "map":
+                fixed:
+                    xysize(1.0, 0.9)
+                    xcenter 0.5
+                    yalign 1.0
+                    add "map_resized.png" fit "contain" xycenter (0.5, 0.5)
+                        
+
+            else:
+                xysize (0.5, 0.9)
+                yalign 1.0
+                add "temp_ui/emptytest.png" fit "fill" xysize (1.0, 1.0) 
+                fixed:
+                    align (0.25, 0.5)
+                    xysize (0.4, 0.6)
+                    hbox:
+                        viewport id "vp":
+                            mousewheel True
+                            draggable True
+                            for i in player_data.inventory:
+                                pass
+                        vbar value YScrollValue("vp")
             
 
 style player_menu_button_text is button_text
@@ -140,7 +165,7 @@ style player_menu_button_text:
 ## https://www.renpy.org/doc/html/screen_special.html#say
 
 screen say(who, what):
-    imagebutton idle "empty.png" action do_nothing():
+    imagebutton idle "empty.png" action Function(renpy.run, RollForward):
         xfill True
         yfill True
     window:
@@ -251,9 +276,9 @@ style input:
 
 screen choice(items):
     style_prefix "choice"
-    imagebutton idle "empty.png" action do_nothing():
-            xfill True
-            yfill True
+    imagebutton idle "empty.png" action Function(renpy.run, RollForward):
+        xfill True
+        yfill True
 
     vbox:
         for i in items:
