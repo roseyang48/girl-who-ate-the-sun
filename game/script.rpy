@@ -25,7 +25,7 @@ init python:
             self.nextLocation = nextLocation
 
         def on_interact(self):
-            renpy.show_screen(self.nextLocation)
+            player.move_to(nextLocation)
     
     class interactable(world_content):
         def __init__(self, image, label):
@@ -62,6 +62,13 @@ init python:
         
         def modify_sunlight(self, amount):
             self.sunlight += amount
+        
+        def move_to(self, newLocation):
+            self.currLocation = newLocation
+            renpy.show_screen(newLocation)
+        
+        def curr_location(self) -> world_data:
+            return currLocation
     
     class item_data:
         def __init__(self, name, image, decription):
@@ -74,10 +81,24 @@ init python:
 
     config.keymap['player_menu'] = 'K_i'
 
+    ##################### WORLD LOCATIONS #####################
+
+    ##### TESTING #####
     testWorld = world_data("test world", "bg.png")
     testObject = interactable("test/%s.png", "test_label")
     testWorld.add_content(testObject)
-    player = player_data(testWorld)
+
+    ##### LANDS END #####
+    landsEndWorld = world_data("Land's End", "backgrounds/landsend.png")
+
+    ##### EMPORIUM #####
+    emporiumWorld = world_data("The Emporium", "backgrounds/emporium.png")
+
+    ##### CAMP #####
+    campWorld = world_data("Camp", "backgrounds/camp.png")
+
+    ##################### INITIALIZATION #####################
+    player = player_data(landsEndWorld)
     currMenuScreen = "memories"
 
 transform large_size: 
@@ -134,6 +155,10 @@ label start:
 
     # player can now intereact with background images
     jump coast_opening
+
+label show_current_world_location:
+    show screen expression "world" pass(player.curr_location())
+    $ renpy.pause(100000000, hard=True)
 
 label coast_opening:
     hide screen say

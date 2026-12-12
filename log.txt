@@ -1,50 +1,72 @@
-2026-12-10 15:43:33 UTC
-macOS-26.6.2-arm64-arm-64bit
-Ren'Py 8.6.2.26112614
+2026-12-12 04:07:01 UTC
+Windows-10-10.0.26300
+Ren'Py 8.3.7.25031702
 
-Early init took 31 ms
-Loading error handling took 13 ms
-Loading script took 51 ms
-Loading save slot metadata took 11 ms
-Loading persistent took 0 ms
-Running init code took 17 ms
-Loading analysis data took 2 ms
-Analyze and compile ATL took 1 ms
-Reloading save slot metadata took 2 ms
-Backing up script files to '/Users/Owner/Library/RenPy/backups/girl-who-ate-the-sun':
-Dump and make backups took 21 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 18 ms
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 0 ms
-Analyze screens took 5 ms
-Save screen analysis took 6 ms
-Save pyanalysis took 0 ms
-Save bytecode took 17 ms
-Running _start took 0 ms
-Interface start took 373 ms
+Early init took 0.26s
+Loading error handling took 0.25s
+Loading script took 2.59s
+Loading save slot metadata took 0.04s
+Loading persistent took 0.00s
+
+File "game/script.rpy", line 149: end of line expected.
+    show screen expression "world" pass player.curr_location()
+                                        ^
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Interface start took 0.48s
 
 Initializing gl2 renderer:
-primary display bounds: (0, 0, 1728, 1117)
+primary display bounds: (0, 0, 2560, 1600)
 swap interval: 1 frames
-Requesting OpenGL 3.3.
-Fullscreen mode.
-Opening in fullscreen failed: error('Failed creating OpenGL context at version requested')
 Windowed mode.
-Could not get pygame screen: error('Failed creating OpenGL context at version requested')
-Requesting OpenGL 3.3 core.
-Fullscreen mode.
-Vendor: 'Apple'
-Renderer: 'Apple M5 Pro'
-Version: '4.1 Metal - 90.5'
-Shading language version: '4.10'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1728, 'current_h': 1117, 'refresh_rate': 120.0, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Emitting shaders as GLSL 330.
-Screen sizes: virtual=(1920, 1080) physical=(1728, 994) drawable=(3456, 1988)
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
 Maximum texture size: 4096x4096
-Screen sizes: virtual=(1920, 1080) physical=(1728, 1084) drawable=(3456, 2168)
+Resetting cache.
+Early init took 22.96s
+Loading error handling took 0.01s
+Loading script took 0.15s
+Loading save slot metadata took 0.02s
+Loading persistent took 0.00s
+ - Init at renpy/common/00console.rpy:125 took 0.37306 s.
+ - Init at renpy/common/00updater.rpy:23 took 0.31236 s.
+Running init code took 0.74s
+Loading analysis data took 0.02s
+Analyze and compile ATL took 0.00s
+Reloading save slot metadata took 0.02s
+Index archives took 0.00s
+Backing up script files to 'C:\\Users\\ryang\\AppData\\Roaming/RenPy/backups\\The Girl Who Ate The Sun':
+Dump and make backups took 0.05s
+Cleaning cache took 0.00s
+Making clean stores took 0.00s
+Initial gc took 0.03s
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 0.20s
+Cleaning stores took 0.00s
+Init translation took 0.00s
+Build styles took 0.00s
+Load screen analysis took 0.01s
+Analyze screens took 0.02s
+Save screen analysis took 0.01s
+Prepare screens took 0.06s
+Save pyanalysis. took 0.01s
+Save bytecode. took 0.02s
+Running _start took 0.00s
+Interface start took 0.14s
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: "b'NVIDIA Corporation'"
+Renderer: b'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: b'4.6.0 NVIDIA 617.14'
+Display Info: None
+Screen sizes: virtual=(1920, 1080) physical=(2115, 1190) drawable=(2115, 1190)
 Maximum texture size: 4096x4096
-Resize event: <Event(518-WINDOWRESIZED data1=1728, data2=1084, mod=0, window=<renpy.pygame.display.Window object at 0x10618d170>, x=1728, y=1084)>

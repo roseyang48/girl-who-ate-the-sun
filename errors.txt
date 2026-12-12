@@ -2,9 +2,9 @@
 errors listed below, and try again.
 
 
-File "game/script.rpy", line 463: choice menuitem expects a non-empty block.
-    "Are you running low on sunlight?":
-                                       ^
+File "game/script.rpy", line 149: end of line expected.
+    show screen expression "world" pass player.curr_location()
+                                        ^
 
-Ren'Py Version: Ren'Py 8.6.2.26112614
-Thu Dec 10 09:18:27 2026
+Ren'Py Version: Ren'Py 8.3.7.25031702
+Fri Dec 11 23:07:04 2026
