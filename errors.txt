@@ -2,13 +2,9 @@
 errors listed below, and try again.
 
 
-File "game/script.rpy", line 191: if statement expects a non-empty block.
-    if opening == True:
-                       ^
-
-File "game/script.rpy", line 193: expected statement.
-    else:
-        ^
+File "game/script.rpy", line 463: choice menuitem expects a non-empty block.
+    "Are you running low on sunlight?":
+                                       ^
 
 Ren'Py Version: Ren'Py 8.6.2.26112614
-Tue Dec  8 09:55:12 2026
+Thu Dec 10 09:18:27 2026
