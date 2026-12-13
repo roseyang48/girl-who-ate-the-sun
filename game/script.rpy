@@ -79,10 +79,15 @@ init python:
             return self.currLocation
     
     class item_data:
-        def __init__(self, name, image, decription):
+        def __init__(self, name, description):
             self.name = name
-            self.image = image
             self.description = description
+    
+    class memory_data(item_data):
+        def __init__(self, name, description, value):
+            self.name = name
+            self.description = description
+            self.value = value
     
     def do_nothing():
         pass
@@ -101,9 +106,9 @@ init python:
 
     ##### EMPORIUM #####
     emporiumWorld = world_data("The Emporium", "backgrounds/emporium.png")
-    emporiumCollector = interactable("sprites/bgsprites/collector %s.png", "emporium_collector_talk_test", True)
-    emporiumMemories = interactable("sprites/bgsprites/emporium memories %s.png", "emporium_memories_test", False)
-    emporiumSunlight = interactable("sprites/bgsprites/emporium sunlight %s.png", "emporium_sunlight_test", False)
+    emporiumCollector = interactable("sprites/bgsprites/emporium/collector %s.png", "emporium_collector_talk_test", True)
+    emporiumMemories = interactable("sprites/bgsprites/emporium/emporium memories %s.png", "emporium_memories_test", False)
+    emporiumSunlight = interactable("sprites/bgsprites/emporium/emporium sunlight %s.png", "emporium_sunlight_test", False)
     emporiumWorld.add_content(emporiumCollector)
     emporiumWorld.add_content(emporiumMemories)
     emporiumWorld.add_content(emporiumSunlight)
@@ -113,8 +118,32 @@ init python:
 
     ##################### INITIALIZATION #####################
     player = player_data(emporiumWorld)
+
+    ##################### ITEMS #####################
+
+    ##### TESTING #####
+    testItem1 = item_data("test item 1", "it's a test item. it tests")
+    testItem2 = item_data("test item 2", "it's a test item. it tests. but #2")
+    testItem3 = item_data("test item 3", "it's a test item. it tests. #3 this time")
+    testItem4 = item_data("test item 4", "it's a test item. it tests. and it's a big #4 moment")
+    player.add_item(testItem1)
+    player.add_item(testItem2)
+    player.add_item(testItem3)
+    player.add_item(testItem4)
+
+    ##################### MEMORIES #####################
+
+    ##### TESTING #####
+    testMemory1 = memory_data("test memory 1", "i remember... something", 20)
+    testMemory2 = memory_data("test memory 2", "i forgor D:", 0)
+    testMemory3 = memory_data("test memory 3", "mmmm tasty tasty memories", 100)
+    player.add_memory(testMemory1)
+    player.add_memory(testMemory2)
+    player.add_memory(testMemory3)
+
     currMenuScreen = "memories"
-    selectedItem = None
+    selectedItem: item_data = None
+    selectedMemory: memory_data = None
 
 transform large_size: 
     zoom 1.15 #adjust as required
@@ -134,6 +163,7 @@ define fish = Character('The Fisherman', color="#000000")
 # The game starts here.
 
 label start:
+    show screen menu_button
     jump show_current_world_location
     #show screen expression "world" pass(player.currLocation)
 

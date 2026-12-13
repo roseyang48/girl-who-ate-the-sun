@@ -101,51 +101,122 @@ screen world(data, new):
                 imagebutton auto c.image action c.on_interact:
                     focus_mask True
     
+
+screen menu_button:
+    zorder 9
     textbutton "menu" action Function(renpy.show_screen, "player_menu"):
         align (1.0, 0.0)
         offset (-20, 15)
 
 screen player_menu():
+    modal True
+    zorder 10
     style_prefix "player_menu"
     key "player_menu" action Function(renpy.hide_screen, "player_menu")
-    on "show" action SetVariable("currMenuScreen", "memories")
+    on "show" action (SetVariable("currMenuScreen", "memories"), SetVariable("selectedItem", None), SetVariable("selectedMemory", None))
     fixed:
         add "temp_ui/emptytest.png"
         fixed:
-            offset (0, 0)
-            align(0, 0)
-            add "temp_ui/top_bar.png"
+            xysize (1.0, 0.1)
+            add "temp_ui/top_bar.png" fit "fill" xysize (1.0, 1.0)
             fixed:
-                imagebutton idle If(currMenuScreen == "inventory", "temp_ui/top_bar_tab_selected.png", "temp_ui/top_bar_tab_unselected.png") action SetVariable("currMenuScreen", "inventory"):
+                button action SetVariable("currMenuScreen", "inventory"):
                     xcenter 0.167
-                imagebutton idle If(currMenuScreen == "memories", "temp_ui/top_bar_tab_selected.png", "temp_ui/top_bar_tab_unselected.png") action SetVariable("currMenuScreen", "memories"):
+                    xysize(0.4, 1.0)
+                    add If(currMenuScreen == "inventory", "temp_ui/top_bar_tab_selected.png", "temp_ui/top_bar_tab_unselected.png") fit "fill" xysize (1.0, 1.0)
+                    text "Inventory" xycenter (0.5, 0.5) bold True color (255, 255, 255)
+                button action SetVariable("currMenuScreen", "memories"):
                     xcenter 0.5
-                imagebutton idle If(currMenuScreen == "map", "temp_ui/top_bar_tab_selected.png", "temp_ui/top_bar_tab_unselected.png") action SetVariable("currMenuScreen", "map"):
+                    xysize(0.4, 1.0)
+                    add If(currMenuScreen == "memories", "temp_ui/top_bar_tab_selected.png", "temp_ui/top_bar_tab_unselected.png") fit "fill" xysize (1.0, 1.0)
+                    text "Memories" xycenter (0.5, 0.5) bold True color (255, 255, 255)
+                button action SetVariable("currMenuScreen", "map"):
                     xcenter 0.833
-        fixed:
-            if currMenuScreen == "map":
-                fixed:
-                    xysize(1.0, 0.9)
-                    xcenter 0.5
-                    yalign 1.0
-                    add "map_resized.png" fit "contain" xycenter (0.5, 0.5)
-                        
-
-            else:
-                xysize (0.5, 0.9)
+                    xysize(0.4, 1.0)
+                    add If(currMenuScreen == "map", "temp_ui/top_bar_tab_selected.png", "temp_ui/top_bar_tab_unselected.png") fit "fill" xysize (1.0, 1.0)
+                    text "Map" xycenter (0.5, 0.5) bold True color (255, 255, 255)
+        if currMenuScreen == "map":
+            fixed:
+                xysize(1.0, 0.9)
+                xcenter 0.5
                 yalign 1.0
+                add "map_resized.png" fit "contain" xycenter (0.5, 0.5)
+        elif currMenuScreen == "inventory":
+            fixed:
+                xysize (0.5, 0.9)
+                align (0.0, 1.0)
                 add "temp_ui/emptytest.png" fit "fill" xysize (1.0, 1.0) 
                 fixed:
                     align (0.25, 0.5)
                     xysize (0.4, 0.6)
-                    hbox:
-                        viewport id "vp":
-                            mousewheel True
-                            draggable True
+                    viewport:
+                        mousewheel True
+                        draggable True
+                        vbox:
                             for i in player_data.inventory:
-                                pass
-                        vbar value YScrollValue("vp")
-            
+                                button action SetVariable("selectedItem", i):
+                                    xfill True
+                                    ysize 120
+                                    add "temp_ui/item_frame.png" fit "fill" xysize (1.0, 1.0)
+                                    text i.name xycenter (0.5, 0.5) bold True
+            fixed:
+                xysize(0.5, 0.9)
+                align (1.0, 1.0)
+                fixed:
+                    xysize(0.3, 0.1)
+                    align(1.0, 0.0)
+                    hbox:
+                        xalign 0.9
+                        spacing 20
+                        add "icons/sunlight.png" fit "contain"
+                        text str(player.sunlight) yalign 0.5
+                if selectedItem == None:
+                    text "No Item Selected" xycenter (0.5, 0.2) bold True
+                else:
+                    text selectedItem.name xycenter (0.5, 0.2) bold True
+                    text selectedItem.description xycenter (0.5, 0.3)
+        else:
+            fixed:
+                xysize (0.5, 0.9)
+                align (0.0, 1.0)
+                add "temp_ui/emptytest.png" fit "fill" xysize (1.0, 1.0) 
+                fixed:
+                    align (0.25, 0.5)
+                    xysize (0.4, 0.6)
+                    viewport:
+                        mousewheel True
+                        draggable True
+                        vbox:
+                            for m in player_data.memories:
+                                button action SetVariable("selectedMemory", m):
+                                    xfill True
+                                    ysize 120
+                                    add "temp_ui/item_frame.png" fit "fill" xysize (1.0, 1.0)
+                                    text m.name xycenter (0.5, 0.5) bold True
+            fixed:
+                xysize(0.5, 0.9)
+                align (1.0, 1.0)
+                fixed:
+                    xysize(0.3, 0.1)
+                    align(1.0, 0.0)
+                    hbox:
+                        xalign 0.9
+                        spacing 20
+                        add "icons/sunlight.png" fit "contain"
+                        text str(player.sunlight) yalign 0.5
+                if selectedMemory == None:
+                    text "No Memory Selected" xycenter (0.5, 0.2) bold True
+                else:
+                    text selectedMemory.name xycenter (0.5, 0.2) bold True
+                    text selectedMemory.description xycenter (0.5, 0.3)
+                    hbox:
+                        xysize (1.0, 0.1)
+                        xalign 0.5
+                        ycenter 0.7
+                        spacing 20
+                        text "Sells For: " + str(selectedMemory.value) yalign 0.5
+                        add "icons/sunlight.png" fit "contain"
+                
 
 style player_menu_button_text is button_text
 style player_menu_button_text:
@@ -168,6 +239,7 @@ screen say(who, what):
     imagebutton idle "empty.png" action Function(renpy.run, RollForward):
         xfill True
         yfill True
+        
     window:
         id "window"
 
