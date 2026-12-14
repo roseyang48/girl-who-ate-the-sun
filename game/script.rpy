@@ -255,7 +255,7 @@ label collector_last_memory_label:
     jump show_current_world_location
 
 label collector_default_exit:
-    shopIntro = False;
+    $ shopIntro = False;
     if didBuyItem:
         col "A pleasure doing business with you. Please do come again."
     else:
