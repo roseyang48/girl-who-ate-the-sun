@@ -290,7 +290,7 @@ screen shop(data, quit_label):
                         text f"Price: {selectedMemory.value * 1.2:.0f}" yalign 0.5
                         add "icons/sunlight.png" fit "contain"
                         null width 30
-                        button action (Function(buy_item, data, selectedMemory, selectedMemory.value * 1.2, "collector_broke_label"), SetVariable("selectedMemory", None), SetVariable("didBuyItem", False)):
+                        button action (Function(buy_item, data, selectedMemory, selectedMemory.value * 1.2, "collector_broke_label"), SetVariable("selectedMemory", None), SetVariable("didBuyItem", True)):
                             xysize (0.3, 1.0)
                             add "temp_ui/item_frame.png" fit "fill" xysize (1.0, 1.0)
                             text "Buy" xycenter (0.5, 0.5)
@@ -335,7 +335,7 @@ screen shop(data, quit_label):
                         spacing 20
                         text f"Sells For: {selectedMemory.value:.0f}" yalign 0.5
                         add "icons/sunlight.png" fit "contain"
-                        button action (Function(sell_item, data, selectedMemory, selectedMemory.value, "collector_last_memory_label"), SetVariable("selectedMemory", None), SetVariable("didBuyItem", False)):
+                        button action (Function(sell_item, data, selectedMemory, selectedMemory.value, "collector_last_memory_label"), SetVariable("selectedMemory", None), SetVariable("didBuyItem", True)):
                             xysize (0.3, 1.0)
                             add "temp_ui/item_frame.png" fit "fill" xysize (1.0, 1.0)
                             text "Buy" xycenter (0.5, 0.5)
