@@ -333,7 +333,7 @@ screen shop(data, quit_label):
                         xalign 0.5
                         ycenter 0.7
                         spacing 20
-                        text f"Sells For: {selectedMemory.value * 1.2:.0f}" yalign 0.5
+                        text f"Sells For: {selectedMemory.value:.0f}" yalign 0.5
                         add "icons/sunlight.png" fit "contain"
                         button action (Function(sell_item, data, selectedMemory, selectedMemory.value, "collector_last_memory_label"), SetVariable("selectedMemory", None), SetVariable("didBuyItem", False)):
                             xysize (0.3, 1.0)
