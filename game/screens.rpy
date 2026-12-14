@@ -170,7 +170,7 @@ screen player_menu():
                         xalign 0.9
                         spacing 20
                         add "icons/sunlight.png" fit "contain"
-                        text str(player.sunlight) yalign 0.5
+                        text f"{player.sunlight:.0f}" yalign 0.5
                 if selectedItem == None:
                     text "No Item Selected" xycenter (0.5, 0.2) bold True
                 else:
@@ -276,7 +276,7 @@ screen shop(data, quit_label):
                         xalign 0.9
                         spacing 20
                         add "icons/sunlight.png" fit "contain"
-                        text str(player.sunlight) yalign 0.5
+                        text f"{player.sunlight:.0f}" yalign 0.5
                 if selectedMemory == None:
                     text "No Memory Selected" xycenter (0.5, 0.2) bold True
                 else:
@@ -322,7 +322,7 @@ screen shop(data, quit_label):
                         xalign 0.9
                         spacing 20
                         add "icons/sunlight.png" fit "contain"
-                        text str(player.sunlight) yalign 0.5
+                        text f"{player.sunlight:.0f}" yalign 0.5
                 if selectedMemory == None:
                     text "No Memory Selected" xycenter (0.5, 0.2) bold True
                 else:
