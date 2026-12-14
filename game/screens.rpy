@@ -113,6 +113,7 @@ screen player_menu():
     zorder 10
     style_prefix "player_menu"
     key "player_menu" action Function(renpy.hide_screen, "player_menu")
+    key "game_menu" action Function(renpy.hide_screen, "player_menu")
     on "show" action (SetVariable("currMenuScreen", "memories"), SetVariable("selectedItem", None), SetVariable("selectedMemory", None))
     fixed:
         add "temp_ui/emptytest.png"
@@ -214,9 +215,130 @@ screen player_menu():
                         xalign 0.5
                         ycenter 0.7
                         spacing 20
-                        text "Sells For: " + str(selectedMemory.value) yalign 0.5
+                        text f"Sells For: {selectedMemory.value * 1.2:.0f}" yalign 0.5
                         add "icons/sunlight.png" fit "contain"
-                
+
+screen shop(data, quit_label):
+    modal True
+    zorder 10
+    style_prefix "player_menu"
+    key "game_menu" action (Function(renpy.hide_screen, "shop"), Function(renpy.jump, quit_label))
+    on "show" action (SetVariable("currShopScreen", "buy"), SetVariable("selectedMemory", None), SetVariable("didBuyItem", False))
+    fixed:
+        add "temp_ui/emptytest.png"
+        fixed:
+            xysize (1.0, 0.1)
+            add "temp_ui/top_bar.png" fit "fill" xysize (1.0, 1.0)
+            fixed:
+                button action SetVariable("currShopScreen", "buy"):
+                    xcenter 0.333
+                    xysize(0.4, 1.0)
+                    add If(currShopScreen == "buy", "temp_ui/top_bar_tab_selected.png", "temp_ui/top_bar_tab_unselected.png") fit "fill" xysize (1.0, 1.0)
+                    text "Buy" xycenter (0.5, 0.5) bold True color (255, 255, 255)
+                button action SetVariable("currShopScreen", "sell"):
+                    xcenter 0.667
+                    xysize(0.4, 1.0)
+                    add If(currShopScreen == "sell", "temp_ui/top_bar_tab_selected.png", "temp_ui/top_bar_tab_unselected.png") fit "fill" xysize (1.0, 1.0)
+                    text "Sell" xycenter (0.5, 0.5) bold True color (255, 255, 255)
+                button action (Function(renpy.hide_screen, "shop"), Function(renpy.jump, quit_label)):
+                    align (1.0, 0.5)
+                    xysize (0.1, 1.0)
+                    add "temp_ui/item_frame.png" fit "fill" xysize (1.0, 1.0)
+                    text "X" xycenter (0.5, 0.5) bold True
+        if currShopScreen == "buy":
+            fixed:
+                xysize (0.5, 0.9)
+                align (0.0, 1.0)
+                add "temp_ui/emptytest.png" fit "fill" xysize (1.0, 1.0) 
+                fixed:
+                    align (0.25, 0.5)
+                    xysize (0.4, 0.6)
+                    viewport:
+                        mousewheel True
+                        draggable True
+                        vbox:
+                            if len(data) == 0:
+                                text "Out of Stock!" xycenter (0.5, 0.5) bold True
+                            else:
+                                for i in data:
+                                    button action SetVariable("selectedMemory", i):
+                                        xfill True
+                                        ysize 120
+                                        add "temp_ui/item_frame.png" fit "fill" xysize (1.0, 1.0)
+                                        text i.name xycenter (0.5, 0.5) bold True
+            fixed:
+                xysize(0.5, 0.9)
+                align (1.0, 1.0)
+                fixed:
+                    xysize(0.3, 0.1)
+                    align(1.0, 0.0)
+                    hbox:
+                        xalign 0.9
+                        spacing 20
+                        add "icons/sunlight.png" fit "contain"
+                        text str(player.sunlight) yalign 0.5
+                if selectedMemory == None:
+                    text "No Memory Selected" xycenter (0.5, 0.2) bold True
+                else:
+                    text selectedMemory.name xycenter (0.5, 0.2) bold True
+                    text selectedMemory.description xycenter (0.5, 0.3)
+                    hbox:
+                        xysize (1.0, 0.1)
+                        xalign 0.5
+                        ycenter 0.7
+                        spacing 15
+                        text f"Price: {selectedMemory.value * 1.2:.0f}" yalign 0.5
+                        add "icons/sunlight.png" fit "contain"
+                        null width 30
+                        button action (Function(buy_item, data, selectedMemory, selectedMemory.value * 1.2, "collector_broke_label"), SetVariable("selectedMemory", None), SetVariable("didBuyItem", False)):
+                            xysize (0.3, 1.0)
+                            add "temp_ui/item_frame.png" fit "fill" xysize (1.0, 1.0)
+                            text "Buy" xycenter (0.5, 0.5)
+        else:
+            fixed:
+                xysize (0.5, 0.9)
+                align (0.0, 1.0)
+                add "temp_ui/emptytest.png" fit "fill" xysize (1.0, 1.0) 
+                fixed:
+                    align (0.25, 0.5)
+                    xysize (0.4, 0.6)
+                    viewport:
+                        mousewheel True
+                        draggable True
+                        vbox:
+                            for m in player_data.memories:
+                                button action SetVariable("selectedMemory", m):
+                                    xfill True
+                                    ysize 120
+                                    add "temp_ui/item_frame.png" fit "fill" xysize (1.0, 1.0)
+                                    text m.name xycenter (0.5, 0.5) bold True
+            fixed:
+                xysize(0.5, 0.9)
+                align (1.0, 1.0)
+                fixed:
+                    xysize(0.3, 0.1)
+                    align(1.0, 0.0)
+                    hbox:
+                        xalign 0.9
+                        spacing 20
+                        add "icons/sunlight.png" fit "contain"
+                        text str(player.sunlight) yalign 0.5
+                if selectedMemory == None:
+                    text "No Memory Selected" xycenter (0.5, 0.2) bold True
+                else:
+                    text selectedMemory.name xycenter (0.5, 0.2) bold True
+                    text selectedMemory.description xycenter (0.5, 0.3)
+                    hbox:
+                        xysize (1.0, 0.1)
+                        xalign 0.5
+                        ycenter 0.7
+                        spacing 20
+                        text f"Sells For: {selectedMemory.value * 1.2:.0f}" yalign 0.5
+                        add "icons/sunlight.png" fit "contain"
+                        button action (Function(sell_item, data, selectedMemory, selectedMemory.value, "collector_last_memory_label"), SetVariable("selectedMemory", None), SetVariable("didBuyItem", False)):
+                            xysize (0.3, 1.0)
+                            add "temp_ui/item_frame.png" fit "fill" xysize (1.0, 1.0)
+                            text "Buy" xycenter (0.5, 0.5)
 
 style player_menu_button_text is button_text
 style player_menu_button_text:

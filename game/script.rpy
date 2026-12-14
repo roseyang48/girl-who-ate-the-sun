@@ -89,8 +89,23 @@ init python:
             self.description = description
             self.value = value
     
-    def do_nothing():
-        pass
+    def buy_item(shop, memory, price, fail_label):
+        if player.sunlight >= price:
+            player.sunlight -= price
+            player.add_memory(memory)
+            shop.remove(memory)
+        else:
+            renpy.hide_screen("shop")
+            renpy.jump(fail_label)
+    
+    def sell_item(shop, memory, price, fail_label):
+        if len(player.memories) <= 1:
+            renpy.hide_screen("shop")
+            renpy.jump(fail_label)
+        else:
+            player.remove_memory(memory)
+            shop.append(memory)
+            player.sunlight += price
 
     config.keymap['player_menu'] = 'K_i'
 
@@ -144,6 +159,10 @@ init python:
     currMenuScreen = "memories"
     selectedItem: item_data = None
     selectedMemory: memory_data = None
+    didBuyItem = False
+    collector_stock = []
+    collector_stock.append(testMemory3)
+    currShopScreen: memory_data = "buy"
 
 transform large_size: 
     zoom 1.15 #adjust as required
@@ -163,16 +182,18 @@ define fish = Character('The Fisherman', color="#000000")
 # The game starts here.
 
 label start:
-    show screen menu_button
-    jump show_current_world_location
-    #show screen expression "world" pass(player.currLocation)
-
     # variables---------------------
     $ opening = True
+    $ shopIntro = True
 
     # fisherman_convo variables
     $ volyaTalked = False
     $ threwMemory = False
+
+
+    show screen menu_button
+    jump show_current_world_location
+    #show screen expression "world" pass(player.currLocation)
 
     scene coast at large_size
     with fade
@@ -185,25 +206,26 @@ label start:
     scene coast at large_size
     with fade
 
-    ni "These... memories."
+    ni "What's... where am I?"
 
     "My head is pounding. I can't think straight. My vision fades in and out."
 
-    "These memories. Are they mine? Why do I have... so many?"
+    "As I try to reach for the memory of how I got here, I'm assaulted by a deluge of conflicting memories."
 
-    ni "I need... to get rid of them..."
+    ni "These... so many memories. What— whose are these?"
 
-    "There's someone... someone who takes memories. What was her name?"
+    "I'm barely able to pluck out a single piece of useful information in the torrent."
 
     ni "The Collector..."
 
-    "I need to find her."
+    ni "I need to find her."
 
     # player can now intereact with background images
     jump coast_opening
 
 label emporium_collector_talk_test:
     "woah it's working"
+    show screen expression "shop" pass(collector_stock, "collector_default_exit")
     jump show_current_world_location
 
 label emporium_sunlight_test:
@@ -213,6 +235,31 @@ label emporium_sunlight_test:
 label emporium_memories_test:
     "woah memories test"
     jump show_current_world_location
+
+label collector_broke_label:
+    if shopIntro:
+        col "I thought you were in the business of selling your memories, not buying more..."
+        col "Surely even in your pitiful state you can understand the difference between buying and selling, right?"
+    else:
+        col "Come now, you've not lost so many of your marbles you forget how money works, Niamh."
+        col "Come back when you actually have sunlight to spend."
+    jump show_current_world_location
+
+label collector_last_memory_label:
+    if shopIntro:
+        col "I know you're overwhelmed, but I think you'd rather keep a few memories of your own."
+        col "It won't do to have you stumbling around town an amnesiac, yes?"
+    else:
+        col "Please don't sell me your last memory, Niamh. It may not look it, but I have principles, you know."
+        col "If you're really that desperate to do that to yourself, I certainly won't be helping you."
+    jump show_current_world_location
+
+label collector_default_exit:
+    shopIntro = False;
+    if didBuyItem:
+        col "A pleasure doing business with you. Please do come again."
+    else:
+        col "Return anytime if you do wish to make an exchange."
 
 label show_current_world_location:
     window hide
@@ -239,7 +286,7 @@ label mainst_opening:
     scene landsend
     with fade
 
-    ni "Augh... where's the emporium?"
+    ni "The emporium... I need to..."
 
     jump emporium_opening
 
@@ -256,7 +303,7 @@ label emporium_opening:
 
     col "When did you get back?"
 
-    ni "I.. don't know."
+    ni "I... don't know."
 
     scene emporium
     show collector
@@ -264,15 +311,13 @@ label emporium_opening:
 
     ni "Augh!"
 
-    col "You do have a lot of memories in that head of yours. I'd recommend getting rid of few."
+    col "Ah, my apologies. I see there are more pressing matters at hand."
 
     show collector_with_hand
 
-    col "And I'd be happy to take them off your hands."
+    col "You've got an abundance of memories, I see, and I'd be happy to take them off your hands."
 
-    # selling to Collector Interaction Goes Here
-
-    # end of selling to collector
+    show screen expression "shop" pass(collector_stock)
 
     show collector
 
