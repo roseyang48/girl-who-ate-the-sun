@@ -29,7 +29,7 @@ init python:
             self.active = True
 
         def on_interact(self):
-            player.move_to(nextLocation)
+            player.move_to(self.nextLocation)
     
     class interactable(world_content):
         def __init__(self, image, label, disableSelf):
@@ -118,18 +118,56 @@ init python:
 
     ##### LANDS END #####
     landsEndWorld = world_data("Land's End", "backgrounds/landsend.png")
+    landsEndCamp = door("sprites/bgsprites/landsend/landsend camp %s.png", "campWorld")
+    landsEndEmporium = door("sprites/bgsprites/landsend/landsend emporium %s.png", "emporiumWorld")
+    landsEndMainst = door("sprites/bgsprites/landsend/landsend mainst %s.png", "mainstWorld")
+    landsEndTownhall = door("sprites/bgsprites/landsend/landsend townhall %s.png", "townhallWorld")
+    landsEndWorld.add_content(landsEndCamp)
+    landsEndWorld.add_content(landsEndEmporium)
+    landsEndWorld.add_content(landsEndMainst)
+    landsEndWorld.add_content(landsEndTownhall)
 
     ##### EMPORIUM #####
     emporiumWorld = world_data("The Emporium", "backgrounds/emporium.png")
     emporiumCollector = interactable("sprites/bgsprites/emporium/collector %s.png", "emporium_collector_talk_test", True)
     emporiumMemories = interactable("sprites/bgsprites/emporium/emporium memories %s.png", "emporium_memories_test", False)
     emporiumSunlight = interactable("sprites/bgsprites/emporium/emporium sunlight %s.png", "emporium_sunlight_test", False)
+    emporiumExit = door("sprites/bgsprites/arrow l %s.png", "landsEndWorld")
     emporiumWorld.add_content(emporiumCollector)
     emporiumWorld.add_content(emporiumMemories)
     emporiumWorld.add_content(emporiumSunlight)
+    emporiumWorld.add_content(emporiumExit)
 
     ##### CAMP #####
     campWorld = world_data("Camp", "backgrounds/camp.png")
+    campBjorn = interactable("sprites/bgsprites/emporium/bjorn %s.png", "scavenger_convo", True)
+    campCanopy = interactable("sprites/bgsprites/emporium/camp canopy %s.png", "camp_canopy_text", False)
+    campFirepit = interactable("sprites/bgsprites/emporium/camp firepit %s.png", "camp_firepit_text", False)
+    campWater = interactable("sprites/bgsprites/emporium/camp water %s.png", "camp_water_text", False)
+    campLandsEnd = door("sprites/bgsprites/camp/camp landsend %s.png", "landsEndWorld")
+    campWorld.add_content(campBjorn)
+    campWorld.add_content(campCanopy)
+    campWorld.add_content(campFirepit)
+    campWorld.add_content(campWater)
+    campWorld.add_content(campLandsEnd)
+
+    ##### MAIN STREET ######
+    mainstWorld = world_data("Mainst", "backgrounds/mainst.png")
+
+    ##### COAST #####
+    coastWorld = world_data("Coast", "backgrounds/coast.png")
+
+    ##### HOUSE #####
+    wharfWorld = world_data("Wharf", "backgrounds/wharf.png")
+
+    ##### TOWN HALL #####
+    townhallWorld = world_data("Townhall", "backgrounds/townhall.png")
+
+    ##### LIBRARY #####
+    wharfWorld = world_data("Wharf", "backgrounds/wharf.png")
+
+    ##### WHARF #####
+    wharfWorld = world_data("Wharf", "backgrounds/wharf.png")
 
     ##################### INITIALIZATION #####################
     player = player_data(emporiumWorld)
@@ -192,7 +230,7 @@ label start:
 
 
     show screen menu_button
-    jump show_current_world_location
+    #jump show_current_world_location
     #show screen expression "world" pass(player.currLocation)
 
     scene coast at large_size
@@ -220,8 +258,59 @@ label start:
 
     ni "I need to find her."
 
-    # player can now intereact with background images
     jump coast_opening
+
+label show_current_world_location:
+    window hide
+    show screen expression "world" pass(player.curr_location(), True)
+    $ renpy.pause(100000000, hard=True)
+
+label coast_opening:
+    hide screen say
+    window hide
+
+    jump mainst_opening
+
+label mainst_opening:
+    scene mainst
+    with fade
+
+    scene landsend
+    with fade
+
+    ni "The emporium... I need to..."
+
+    jump emporium_opening
+
+label emporium_opening:
+    scene emporium
+    with fade
+
+    ni "Collector..."
+
+    show collector neutral
+    with fade
+
+    col "Well, what an unexpected face. I never thought I'd see you back in Pescasola."
+
+    col "When did you get back?"
+
+    ni "I... don't know."
+
+    scene emporium
+    show collector neutral
+    with fade
+
+    ni "Augh!"
+
+    col "Ah, my apologies. I see there are more pressing matters at hand."
+
+    show collector hand
+
+    col "You've got an abundance of memories, I see, and I'd be happy to take them off your hands."
+
+    show screen expression "shop" pass(collector_stock, "collector_default_exit")
+    jump show_current_world_location
 
 label emporium_collector_talk_test:
     "woah it's working"
@@ -235,6 +324,9 @@ label emporium_sunlight_test:
 label emporium_memories_test:
     "woah memories test"
     jump show_current_world_location
+
+label emporium_exit:
+    jump emporium_to_landsend
 
 label collector_broke_label:
     if shopIntro:
@@ -261,92 +353,11 @@ label collector_default_exit:
     else:
         col "Return anytime if you do wish to make an exchange."
 
-label show_current_world_location:
-    window hide
-    show screen expression "world" pass(player.curr_location(), True)
-    $ renpy.pause(100000000, hard=True)
-
-label coast_opening:
-    hide screen say
-    window hide
-
-    # possible interactions go here, but have limited dialogue
-
-    # show screen expression "world" pass(player.currLocation)
-    # $ renpy.pause(100000000, hard=True)
-
-    # after interacting with town
-
-    jump mainst_opening
-
-label mainst_opening:
-    scene mainst
-    with fade
-
-    scene landsend
-    with fade
-
-    ni "The emporium... I need to..."
-
-    jump emporium_opening
-
-label emporium_opening:
-    scene emporium
-    with fade
-
-    ni "Collector..."
-
-    show collector
-    with fade
-
-    col "Well, what an unexpected face. I never thought I'd see you back in Pescasola."
-
-    col "When did you get back?"
-
-    ni "I... don't know."
-
-    scene emporium
-    show collector
-    with fade
-
-    ni "Augh!"
-
-    col "Ah, my apologies. I see there are more pressing matters at hand."
-
-    show collector_with_hand
-
-    col "You've got an abundance of memories, I see, and I'd be happy to take them off your hands."
-
-    show screen expression "shop" pass(collector_stock)
-
-    show collector
-
-    col "Well. It was a pleasure doing business with you."
-
-    col "Return if you wish to relieve yourself of any more memories."
-
-    jump emporium_to_landsend
-
-
 label emporium:
 
     "The Collector sits silently at her desk."
+    jump show_current_world_location
 
-    menu:
-        "Talk to Collector":
-            jump collector_sell
-        "Leave":
-            jump emporium_to_landsend
-
-label collector_sell:
-    show collector
-    with fade
-
-    col "Leave the girl we don't need her"
-
-    hide collector
-
-    jump emporium
 
 label emporium_to_landsend:
     scene landsend
@@ -367,22 +378,11 @@ label emporium_to_landsend:
 
 label landsend:
 
-    #This is where the player can interact with the main street
+    "This is Land's End."
+    jump show_current_world_location
+   
 
-    #For now this is a menu
-    menu:
-        "Go to the Emporium":
-            jump landsend_to_emporium
-        "Go to the Camp":
-            jump landsend_to_camp
-        "Go to the Creek":
-            jump landsend_to_wharf
-        "Go to the Main Street":
-            jump landsend_to_mainst
-        "Enter the Town Hall":
-            jump landsend_to_townhall
-
-label landsend_to_emporium:
+#label landsend_to_emporium:
     scene emporium
     with fade
 
@@ -390,7 +390,7 @@ label landsend_to_emporium:
 
     jump emporium
 
-label landsend_to_camp:
+#label landsend_to_camp:
     scene camp
     with fade
 
@@ -398,7 +398,7 @@ label landsend_to_camp:
     
     jump camp
 
-label landsend_to_wharf:
+#label landsend_to_wharf:
     scene wharf
     with fade
 
@@ -406,7 +406,7 @@ label landsend_to_wharf:
 
     jump wharf
 
-label landsend_to_mainst:
+#label landsend_to_mainst:
     scene mainst
     with fade
 
@@ -414,7 +414,7 @@ label landsend_to_mainst:
     
     jump mainst
 
-label landsend_to_townhall:
+#label landsend_to_townhall:
     scene townhall
     with fade
 
