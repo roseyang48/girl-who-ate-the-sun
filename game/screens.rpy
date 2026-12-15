@@ -223,7 +223,7 @@ screen shop(data, quit_label):
     zorder 10
     style_prefix "player_menu"
     key "game_menu" action (Function(renpy.hide_screen, "shop"), Function(renpy.jump, quit_label))
-    on "show" action (SetVariable("currShopScreen", "buy"), SetVariable("selectedMemory", None), SetVariable("didBuyItem", False))
+    on "show" action (SetVariable("currShopScreen", "sell"), SetVariable("selectedMemory", None), SetVariable("didBuyItem", False))
     fixed:
         add "temp_ui/emptytest.png"
         fixed:

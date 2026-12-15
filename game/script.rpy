@@ -73,7 +73,7 @@ init python:
         
         def move_to(self, newLocation):
             self.currLocation = newLocation
-            renpy.show_screen(newLocation)
+            renpy.jump("show_current_world_location")
         
         def curr_location(self) -> world_data:
             return self.currLocation
@@ -116,35 +116,43 @@ init python:
     testObject = interactable("test/%s.png", "test_label", True)
     testWorld.add_content(testObject)
 
-    ##### LANDS END #####
+    ##### WORLD DATA INITIALIZATION #####
     landsEndWorld = world_data("Land's End", "backgrounds/landsend.png")
-    landsEndCamp = door("sprites/bgsprites/landsend/landsend camp %s.png", "campWorld")
-    landsEndEmporium = door("sprites/bgsprites/landsend/landsend emporium %s.png", "emporiumWorld")
-    landsEndMainst = door("sprites/bgsprites/landsend/landsend mainst %s.png", "mainstWorld")
-    landsEndTownhall = door("sprites/bgsprites/landsend/landsend townhall %s.png", "townhallWorld")
+    emporiumWorld = world_data("The Emporium", "backgrounds/emporium.png")
+    campWorld = world_data("Camp", "backgrounds/camp.png")
+    mainstWorld = world_data("Mainst", "backgrounds/mainst.png")
+    coastWorld = world_data("Coast", "backgrounds/coast.png")
+    houseWorld = world_data("House", "backgrounds/house.png")
+    townhallWorld = world_data("Townhall", "backgrounds/townhall.png")
+    wharfWorld = world_data("Wharf", "backgrounds/wharf.png")
+    libraryWorld = world_data("Library", "backgrounds/library.png")
+
+    ##### LANDS END #####
+    landsEndCamp = door("sprites/bgsprites/landsend/landsend camp %s.png", campWorld)
+    landsEndEmporium = door("sprites/bgsprites/landsend/landsend emporium %s.png", emporiumWorld)
+    landsEndMainst = door("sprites/bgsprites/landsend/landsend mainst %s.png", mainstWorld)
+    landsEndTownhall = door("sprites/bgsprites/landsend/landsend townhall %s.png", townhallWorld)
     landsEndWorld.add_content(landsEndCamp)
     landsEndWorld.add_content(landsEndEmporium)
     landsEndWorld.add_content(landsEndMainst)
     landsEndWorld.add_content(landsEndTownhall)
 
     ##### EMPORIUM #####
-    emporiumWorld = world_data("The Emporium", "backgrounds/emporium.png")
     emporiumCollector = interactable("sprites/bgsprites/emporium/collector %s.png", "emporium_collector_talk_test", True)
     emporiumMemories = interactable("sprites/bgsprites/emporium/emporium memories %s.png", "emporium_memories_test", False)
     emporiumSunlight = interactable("sprites/bgsprites/emporium/emporium sunlight %s.png", "emporium_sunlight_test", False)
-    emporiumExit = door("sprites/bgsprites/arrow l %s.png", "landsEndWorld")
+    emporiumExit = door("sprites/bgsprites/arrow l %s.png", landsEndWorld)
     emporiumWorld.add_content(emporiumCollector)
     emporiumWorld.add_content(emporiumMemories)
     emporiumWorld.add_content(emporiumSunlight)
     emporiumWorld.add_content(emporiumExit)
 
     ##### CAMP #####
-    campWorld = world_data("Camp", "backgrounds/camp.png")
     campBjorn = interactable("sprites/bgsprites/emporium/bjorn %s.png", "scavenger_convo", True)
     campCanopy = interactable("sprites/bgsprites/emporium/camp canopy %s.png", "camp_canopy_text", False)
     campFirepit = interactable("sprites/bgsprites/emporium/camp firepit %s.png", "camp_firepit_text", False)
     campWater = interactable("sprites/bgsprites/emporium/camp water %s.png", "camp_water_text", False)
-    campLandsEnd = door("sprites/bgsprites/camp/camp landsend %s.png", "landsEndWorld")
+    campLandsEnd = door("sprites/bgsprites/camp/camp landsend %s.png", landsEndWorld)
     campWorld.add_content(campBjorn)
     campWorld.add_content(campCanopy)
     campWorld.add_content(campFirepit)
@@ -152,22 +160,16 @@ init python:
     campWorld.add_content(campLandsEnd)
 
     ##### MAIN STREET ######
-    mainstWorld = world_data("Mainst", "backgrounds/mainst.png")
 
     ##### COAST #####
-    coastWorld = world_data("Coast", "backgrounds/coast.png")
 
     ##### HOUSE #####
-    wharfWorld = world_data("Wharf", "backgrounds/wharf.png")
 
     ##### TOWN HALL #####
-    townhallWorld = world_data("Townhall", "backgrounds/townhall.png")
 
     ##### LIBRARY #####
-    wharfWorld = world_data("Wharf", "backgrounds/wharf.png")
 
     ##### WHARF #####
-    wharfWorld = world_data("Wharf", "backgrounds/wharf.png")
 
     ##################### INITIALIZATION #####################
     player = player_data(emporiumWorld)
@@ -307,7 +309,7 @@ label emporium_opening:
 
     show collector hand
 
-    col "You've got an abundance of memories, I see, and I'd be happy to take them off your hands."
+    col "You've got an abundance of memories, and I'd be happy to take them off your hands."
 
     show screen expression "shop" pass(collector_stock, "collector_default_exit")
     jump show_current_world_location
@@ -352,6 +354,7 @@ label collector_default_exit:
         col "A pleasure doing business with you. Please do come again."
     else:
         col "Return anytime if you do wish to make an exchange."
+    jump show_current_world_location
 
 label emporium:
 
