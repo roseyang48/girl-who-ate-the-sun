@@ -148,10 +148,10 @@ init python:
     emporiumWorld.add_content(emporiumExit)
 
     ##### CAMP #####
-    campBjorn = interactable("sprites/bgsprites/emporium/bjorn %s.png", "scavenger_convo", True)
-    campCanopy = interactable("sprites/bgsprites/emporium/camp canopy %s.png", "camp_canopy_text", False)
-    campFirepit = interactable("sprites/bgsprites/emporium/camp firepit %s.png", "camp_firepit_text", False)
-    campWater = interactable("sprites/bgsprites/emporium/camp water %s.png", "camp_water_text", False)
+    campBjorn = interactable("sprites/bgsprites/camp/bjorn %s.png", "scavenger_convo", True)
+    campCanopy = interactable("sprites/bgsprites/camp/camp canopy %s.png", "camp_canopy_text", False)
+    campFirepit = interactable("sprites/bgsprites/camp/camp firepit %s.png", "camp_firepit_text", False)
+    campWater = interactable("sprites/bgsprites/camp/camp water %s.png", "camp_water_text", False)
     campLandsEnd = door("sprites/bgsprites/camp/camp landsend %s.png", landsEndWorld)
     campWorld.add_content(campBjorn)
     campWorld.add_content(campCanopy)
@@ -160,8 +160,24 @@ init python:
     campWorld.add_content(campLandsEnd)
 
     ##### MAIN STREET ######
+    mainstEmptyHouse = interactable("sprites/bgsprites/mainst/mainst emptyhouse %s.png", "mainst_emptyhouse_text", False)
+    mainstSign = interactable("sprites/bgsprites/mainst/mainst emptyhouse %s.png", "mainst_emptyhouse_text", False)
+    mainstKaraHouse = door("sprites/bgsprites/mainst/mainst karahouse %s.png", houseWorld)
+    mainstWharf = door("sprites/bgsprites/mainst/mainst wharf %s.png", wharfWorld)
+    mainstWorld.add_content(mainstEmptyHouse)
+    mainstWorld.add_content(mainstSign)
+    mainstWorld.add_content(mainstKaraHouse)
+    mainstWorld.add_content(mainstWharf)
 
     ##### COAST #####
+    coastCrabtrap = interactable("sprites/bgsprites/coast/coast crabtrap %s.png", "coast_crabtrap_text", False)
+    coastMoonlight = interactable("sprites/bgsprites/coast/coast moonlight %s.png", "coast_moonlight_text", False)
+    coastMushroom = interactable("sprites/bgsprites/coast/coast mushrooms %s.png", "coast_mushrooms_text", False)
+    coastMainst = door("sprites/bgsprites/coast/coast mainst %s.png", mainstWorld)
+    coastWorld.add_content(coastCrabtrap)
+    coastWorld.add_content(coastMoonlight)
+    coastWorld.add_content(coastMushroom)
+    coastWorld.add_content(coastMainst)
 
     ##### HOUSE #####
 
@@ -170,6 +186,16 @@ init python:
     ##### LIBRARY #####
 
     ##### WHARF #####
+    wharfFisherman = interactable("sprites/bgsprites/wharf/fisherman %s.png", "fisherman_convo_1", True)
+    wharfBarrel = interactable("sprites/bgsprites/wharf/wharf barrel %s.png", "wharf_barrel_text", False)
+    wharfShack = interactable("sprites/bgsprites/wharf/wharf shack %s.png", "wharf_shack_text", False)
+    wharfMainst = door("sprites/bgsprites/wharf/wharf mainst %s.png", mainstWorld)
+    wharfLandsend = door("sprites/bgsprites/wharf/wharf landsend %s.png", landsEndWorld)
+    wharfWorld.add_content(wharfFisherman)
+    wharfWorld.add_content(wharfBarrel)
+    wharfWorld.add_content(wharfShack)
+    wharfWorld.add_content(wharfMainst)
+    wharfWorld.add_content(wharfLandsend)
 
     ##################### INITIALIZATION #####################
     player = player_data(emporiumWorld)
@@ -210,6 +236,19 @@ transform large_size:
 transform half_size:
     zoom 0.5
 
+transform move_col:
+    xoffset 400
+    yoffset -100
+
+#move scavenger into correct space
+transform move_scav:
+    xoffset 400
+    yoffset -100
+
+transform move_fish:
+    zoom 5
+
+    
 #Game Characters
 define ni = Character('Niamh', color="#000000")
 
@@ -229,6 +268,8 @@ label start:
     # fisherman_convo variables
     $ volyaTalked = False
     $ threwMemory = False
+
+    jump wharf
 
 
     show screen menu_button
@@ -290,7 +331,7 @@ label emporium_opening:
 
     ni "Collector..."
 
-    show collector neutral
+    show collector neutral at move_col
     with fade
 
     col "Well, what an unexpected face. I never thought I'd see you back in Pescasola."
@@ -300,7 +341,7 @@ label emporium_opening:
     ni "I... don't know."
 
     scene emporium
-    show collector neutral
+    show collector neutral at move_col
     with fade
 
     ni "Augh!"
@@ -385,78 +426,38 @@ label landsend:
     jump show_current_world_location
    
 
-#label landsend_to_emporium:
-    scene emporium
-    with fade
-
-    "I enter the emporium from the street. The smell of burning wax immediately assults my noise."
-
-    jump emporium
-
-#label landsend_to_camp:
-    scene camp
-    with fade
-
-    "I walk along the gravel path into a desolate refuge camp."
-    
-    jump camp
-
-#label landsend_to_wharf:
-    scene wharf
-    with fade
-
-    "I walk down the gravel path and across the bridge to the wharf."
-
-    jump wharf
-
-#label landsend_to_mainst:
-    scene mainst
-    with fade
-
-    "I cross the bridge to the residential section of town."
-    
-    jump mainst
-
-#label landsend_to_townhall:
-    scene townhall
-    with fade
-
-    "I push open the doors to the town hall."
-
-
 label camp:
 
-    #camp interactions
-    menu:
-        "Talk to Scavenger":
-            jump scavenger_convo
-        "Go to Land's End":
-            jump camp_to_landsend
+    jump show_current_world_location
 
 label scavenger_convo:
-    show bjorn at half_size
-    with fade
 
     "There's an older man lurking around the building.
     He's got a sharp smile and attentive eyes, the second I make eye contact he immediately makes his way over to me."
+
+    show bjorn talk at move_scav
+    with fade
 
     scav "Why hello there, little miss. I have an absolutely amazing deal for you."
 
     ni "Not interested."
 
-    hide bjorn
+    hide bjorn talk
     with fade
 
     jump camp 
 
-label camp_to_landsend:
-    scene landsend
-    with fade
+label camp_canopy_text:
+    "Canopy Text"
+    jump camp
 
-    "I leave the refuge camp behind."
+label camp_firepit_text:
+    "Firepit text"
+    jump camp
 
-    jump landsend
-
+label camp_water_text:
+    "Water Text"
+    jump camp
 
 label mainst:
     "fucking main street babey"
@@ -519,24 +520,25 @@ label coast_to_mainst:
 label wharf:
 
     "Boats sit on scaffolding, ready to be lowered into the water. The smell of salt and seafood pervades through the air."
+    jump show_current_world_location
 
-    menu:
-        "Talk to Fisherman":
-            if volyaTalked == False:
-                jump fisherman_convo_1
-            else:
-                jump fisherman_convo_repeat
-        "Go to Land's End":
-            jump wharf_to_landsend
-        "Go to Main Street":
-            jump wharf_to_landsend
+
+label wharf_barrel_text:
+    "Barrels"
+
+    jump wharf
+
+label wharf_shack_text:
+    "Shack"
+
+    jump wharf  
 
 label fisherman_convo_1:
 
     "An older man sits on the edge of the boardwalk. 
     He grips a fishing pole in his hands, although how he is able to catch anything from this high up eludes me."
 
-    show volya neutral at half_size
+    show volya neutral
     with fade
 
     "He looks tired, but in a content way. Like the lulling push and pull of the waves."
