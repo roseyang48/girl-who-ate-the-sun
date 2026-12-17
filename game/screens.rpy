@@ -90,6 +90,37 @@ screen talksprite(sprite):
         yoffset -25
         zoom 0.75
 
+## end screen for endings duh -- could be customized for the different ending types?##############################################
+
+screen end_screen():
+
+    zorder 50
+    tag menu
+
+    add Solid("#000")
+
+    vbox:
+        xalign 0.5
+        yalign 0.5
+        spacing 30
+
+        text "The End":
+            size 60
+            xalign 0.5
+
+        text "Thank you for playing.":
+            size 30
+            xalign 0.5
+
+        textbutton "Return to Main Menu":
+            xalign 0.5
+            action MainMenu()
+
+        textbutton "Quit":
+            xalign 0.5
+            action Quit(confirm=False)
+
+
 ## World screen ##################################################################
 ##
 ## does world things yippeeee
