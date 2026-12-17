@@ -138,9 +138,9 @@ init python:
     landsEndWorld.add_content(landsEndTownhall)
 
     ##### EMPORIUM #####
-    emporiumCollector = interactable("sprites/bgsprites/emporium/collector %s.png", "emporium_collector_talk_test", True)
-    emporiumMemories = interactable("sprites/bgsprites/emporium/emporium memories %s.png", "emporium_memories_test", False)
-    emporiumSunlight = interactable("sprites/bgsprites/emporium/emporium sunlight %s.png", "emporium_sunlight_test", False)
+    emporiumCollector = interactable("sprites/bgsprites/emporium/collector %s.png", "emporium_collector_talk", True)
+    emporiumMemories = interactable("sprites/bgsprites/emporium/emporium memories %s.png", "emporium_memories_text", False)
+    emporiumSunlight = interactable("sprites/bgsprites/emporium/emporium sunlight %s.png", "emporium_sunlight_text", False)
     emporiumExit = door("sprites/bgsprites/arrow l %s.png", landsEndWorld)
     emporiumWorld.add_content(emporiumCollector)
     emporiumWorld.add_content(emporiumMemories)
@@ -180,10 +180,36 @@ init python:
     coastWorld.add_content(coastMainst)
 
     ##### HOUSE #####
+    houseBed = interactable("sprites/bgsprites/house/house bed %s.png", "house_bed_text", False)
+    houseMemory = interactable("sprites/bgsprites/house/house memory %s.png", "house_memory_text", False)
+    houseWindow = interactable("sprites/bgsprites/house/house window %s.png", "house_window_text", False)
+    houseKara = interactable("sprites/bgsprites/house/kara %s.png", "kara_convo", True)
+    houseMainst = door("sprites/bgsprites/house/house mainst %s.png", mainstWorld)
+    houseWorld.add_content(houseBed)
+    houseWorld.add_content(houseMemory)
+    houseWorld.add_content(houseWindow)
+    houseWorld.add_content(houseKara)
+    houseWorld.add_content(houseMainst)
 
     ##### TOWN HALL #####
+    townhallCorkboard = interactable("sprites/bgsprites/townhall/townhall corkboard %s.png", "townhall_corkboard_text", False)
+    townhallAndres = interactable("sprites/bgsprites/townhall/Andres %s.png", "andres_convo", True)
+    townhallMainst = door("sprites/bgsprites/townhall/townhall mainst %s.png", mainstWorld)
+    townhallLibrary = door("sprites/bgsprites/townhall/townhall library %s.png", libraryWorld)
+    townhallWorld.add_content(townhallCorkboard)
+    townhallWorld.add_content(townhallAndres)
+    townhallWorld.add_content(townhallMainst)
+    townhallWorld.add_content(townhallLibrary)
 
     ##### LIBRARY #####
+    libraryBookshelf = interactable("sprites/bgsprites/library/library bookshelf %s.png", "library_bookshelf_text", False)
+    libraryWindow = interactable("sprites/bgsprites/library/library window %s.png", "library_window_text", False)
+    libraryRaina = interactable("sprites/bgsprites/library/raina %s.png", "raina_convo", True)
+    libraryTownhall = door("sprites/bgsprites/library/libraryTownhall %s.png", townhallWorld)
+    libraryWorld.add_content(libraryBookshelf)
+    libraryWorld.add_content(libraryWindow)
+    libraryWorld.add_content(libraryRaina)
+    libraryWorld.add_content(libraryTownhall)
 
     ##### WHARF #####
     wharfFisherman = interactable("sprites/bgsprites/wharf/fisherman %s.png", "fisherman_convo_1", True)
@@ -269,9 +295,6 @@ label start:
     $ volyaTalked = False
     $ threwMemory = False
 
-    jump wharf
-
-
     show screen menu_button
     #jump show_current_world_location
     #show screen expression "world" pass(player.currLocation)
@@ -321,7 +344,7 @@ label mainst_opening:
     scene landsend
     with fade
 
-    ni "The emporium... I need to..."
+    ni "The emporium... The Collector will be there."
 
     jump emporium_opening
 
@@ -334,7 +357,7 @@ label emporium_opening:
     show collector neutral at move_col
     with fade
 
-    col "Well, what an unexpected face. I never thought I'd see you back in Pescasola."
+    col "Niamh, what an unexpected face. I never thought I'd see you back in Pescasola."
 
     col "When did you get back?"
 
@@ -355,21 +378,18 @@ label emporium_opening:
     show screen expression "shop" pass(collector_stock, "collector_default_exit")
     jump show_current_world_location
 
-label emporium_collector_talk_test:
-    "woah it's working"
+label emporium_collector_talk:
+    "Welcome to my emporium. I hope you find the stock to your liking."
     show screen expression "shop" pass(collector_stock, "collector_default_exit")
     jump show_current_world_location
 
-label emporium_sunlight_test:
-    "woah sunlight test"
+label emporium_sunlight_text:
+    "Bottled sunlight, both decoration and a display of wealth, adorn the shelves of the Collector's emporium."
     jump show_current_world_location
 
-label emporium_memories_test:
-    "woah memories test"
+label emporium_memories_text:
+    "The emporium's stock of memories, stored as candles. I wonder what lies within?"
     jump show_current_world_location
-
-label emporium_exit:
-    jump emporium_to_landsend
 
 label collector_broke_label:
     if shopIntro:
@@ -391,44 +411,51 @@ label collector_last_memory_label:
 
 label collector_default_exit:
     $ shopIntro = False;
-    if didBuyItem:
+    if opening:
+        show collector neutral at move_col
+        if didBuyItem:
+            col "Feeling better? Not that I don't appreciate the business, but I certainly hope it will be under better circumstances going forward."
+            col "Don't do something so rash as overdosing on sunlight again, yes?"
+            $ opening = False
+        else:
+            col "I'm not sure you want to be wandering town in your condition... You may want to sell me at least one of your memories, that'll help take the load off."
+            show screen expression "shop" pass(collector_stock, "collector_default_exit")
+            jump show_current_world_location
+    elif didBuyItem:
         col "A pleasure doing business with you. Please do come again."
     else:
         col "Return anytime if you do wish to make an exchange."
     jump show_current_world_location
 
-label emporium:
+# label emporium:
 
-    "The Collector sits silently at her desk."
-    jump show_current_world_location
+#     # "The Collector sits silently at her desk."
+#     jump show_current_world_location
 
 
-label emporium_to_landsend:
-    scene landsend
-    with fade
+# label emporium_to_landsend:
+#     scene landsend
+#     with fade
     
-    if opening == True:
+#     if opening == True:
         
-        "I exit the emporium onto the main street. Land's End, I think it's called. My head feels a touch lighter."
+#         "I exit the emporium onto the main street. Land's End, I think it's called. My head feels a touch lighter."
 
-        $ opening = False
+#         $ opening = False
 
-    else:
+#     else:
 
-        "I exit the emporium to Land's End. Where to now?"
+#         "I exit the emporium to Land's End. Where to now?"
 
-    jump landsend
+#     jump landsend
 
 
-label landsend:
-
-    "This is Land's End."
-    jump show_current_world_location
+# label landsend:
+#     jump show_current_world_location
    
 
-label camp:
-
-    jump show_current_world_location
+# label camp:
+#     jump show_current_world_location
 
 label scavenger_convo:
 
@@ -445,93 +472,91 @@ label scavenger_convo:
     hide bjorn talk
     with fade
 
-    jump camp 
+    jump show_current_world_location 
 
 label camp_canopy_text:
     "Canopy Text"
-    jump camp
+    jump show_current_world_location
 
 label camp_firepit_text:
     "Firepit text"
-    jump camp
+    jump show_current_world_location
 
 label camp_water_text:
     "Water Text"
-    jump camp
-
-label mainst:
-    "fucking main street babey"
-
-    menu:
-        "Go to Land's End":
-            jump mainst_to_landsend
-        "Go to Coast":
-            jump mainst_to_coast
-        "Go to Wharf":
-            jump mainst_to_wharf
-        "Enter House":
-            "it's locked bastard"
-
-label mainst_to_landsend:
-    scene landsend
-    with fade
-
-    "I walk across the bridge toward the rest of town."
-
-    jump landsend
-
-label mainst_to_coast:
-    scene coast at large_size
-    with fade
-
-    "I climb down the rockface to the coast."
-
-    jump coast
-
-label mainst_to_wharf:
-    scene wharf
-    with fade
-    
-    "I walk down the gravel path and across the bridge to the wharf."
-
-    jump wharf
-
-
-label coast:
-
-    # coast interactions go here
-    # for now it is a menu
-
-    menu:
-        "Mushrooms":
-            "testing"
-        "Go to Main Street":
-            jump coast_to_mainst
-
-label coast_to_mainst:
-    scene mainst
-    with fade
-
-    "I climb up the rock face to the main street."
-
-    jump mainst
-
-
-label wharf:
-
-    "Boats sit on scaffolding, ready to be lowered into the water. The smell of salt and seafood pervades through the air."
     jump show_current_world_location
+
+# label mainst:
+#     "fucking main street babey"
+
+#     menu:
+#         "Go to Land's End":
+#             jump mainst_to_landsend
+#         "Go to Coast":
+#             jump mainst_to_coast
+#         "Go to Wharf":
+#             jump mainst_to_wharf
+#         "Enter House":
+#             "it's locked bastard"
+
+# label mainst_to_landsend:
+#     scene landsend
+#     with fade
+
+#     "I walk across the bridge toward the rest of town."
+
+#     jump landsend
+
+# label mainst_to_coast:
+#     scene coast at large_size
+#     with fade
+
+#     "I climb down the rockface to the coast."
+
+#     jump coast
+
+# label mainst_to_wharf:
+#     scene wharf
+#     with fade
+    
+#     "I walk down the gravel path and across the bridge to the wharf."
+
+#     jump wharf
+
+
+# label coast:
+
+#     # coast interactions go here
+#     # for now it is a menu
+
+#     menu:
+#         "Mushrooms":
+#             "testing"
+#         "Go to Main Street":
+#             jump coast_to_mainst
+
+# label coast_to_mainst:
+#     scene mainst
+#     with fade
+
+#     "I climb up the rock face to the main street."
+
+#     jump mainst
+
+
+# label wharf:
+#     jump show_current_world_location
 
 
 label wharf_barrel_text:
     "Barrels"
 
-    jump wharf
+    jump show_current_world_location
 
 label wharf_shack_text:
     "Shack"
 
-    jump wharf  
+    jump show_current_world_location
 
 label fisherman_convo_1:
 
@@ -749,7 +774,7 @@ label fisherman_convo_2:
 
             $ volyaTalked = True
 
-            jump wharf
+            jump show_current_world_location
 
 label throw_memory:
 
@@ -796,7 +821,7 @@ label throw_memory:
     $ threwMemory = True
     $ volyaTalked = True
     hide volya neutral
-    jump wharf
+    jump show_current_world_location
 
 label fisherman_convo_repeat:
 
@@ -827,29 +852,29 @@ label fisherman_convo_repeat:
 
             fish "Well, I'll be here if you change your mind."
     
-    jump wharf
+    jump show_current_world_location
 
 label fisherman_last_memory:
 
     "This is my last memory."
 
-label wharf_to_landsend:
+# label wharf_to_landsend:
 
-    scene landsend
-    with fade
+#     scene landsend
+#     with fade
 
-    "The gravel crunches under my feet as I head back to the village proper."
+#     "The gravel crunches under my feet as I head back to the village proper."
 
-    jump landsend
+#     jump landsend
 
-label wharf_to_mainst:
+# label wharf_to_mainst:
 
-    scene mainst
-    with Fade
+#     scene mainst
+#     with Fade
 
-    "I leave the boats behind and approach the houses of the residental area."
+#     "I leave the boats behind and approach the houses of the residental area."
 
-    jump mainst
+#     jump mainst
 
 
 
