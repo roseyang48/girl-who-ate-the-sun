@@ -81,6 +81,15 @@ style frame:
 ## In-game screens
 ################################################################################
 
+## talksprite screen yay hi rose ##############################
+
+screen talksprite(sprite):
+    zorder 1
+    add sprite:
+        xoffset 400
+        yoffset -25
+        zoom 0.75
+
 ## World screen ##################################################################
 ##
 ## does world things yippeeee
@@ -358,6 +367,7 @@ style player_menu_button_text:
 ## https://www.renpy.org/doc/html/screen_special.html#say
 
 screen say(who, what):
+    zorder 2
     imagebutton idle "empty.png" action Function(renpy.run, RollForward):
         xfill True
         yfill True
@@ -469,6 +479,7 @@ style input:
 ## https://www.renpy.org/doc/html/screen_special.html#choice
 
 screen choice(items):
+    zorder 3
     style_prefix "choice"
     imagebutton idle "empty.png" action Function(renpy.run, RollForward):
         xfill True

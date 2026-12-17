@@ -130,7 +130,7 @@ init python:
     ##### LANDS END #####
     landsEndCamp = door("sprites/bgsprites/landsend/landsend camp %s.png", campWorld)
     landsEndEmporium = door("sprites/bgsprites/landsend/landsend emporium %s.png", emporiumWorld)
-    landsEndMainst = door("sprites/bgsprites/landsend/landsend mainst %s.png", mainstWorld)
+    landsEndMainst = door("sprites/bgsprites/landsend/landsend mainst %s.png", wharfWorld)
     landsEndTownhall = door("sprites/bgsprites/landsend/landsend townhall %s.png", townhallWorld)
     landsEndWorld.add_content(landsEndCamp)
     landsEndWorld.add_content(landsEndEmporium)
@@ -240,20 +240,70 @@ init python:
 
     ##################### MEMORIES #####################
 
-    ##### TESTING #####
-    testMemory1 = memory_data("test memory 1", "i remember... something", 20)
-    testMemory2 = memory_data("test memory 2", "i forgor D:", 0)
-    testMemory3 = memory_data("test memory 3", "mmmm tasty tasty memories", 100)
-    player.add_memory(testMemory1)
-    player.add_memory(testMemory2)
-    player.add_memory(testMemory3)
+##################### MEMORIES #####################
+
+# mundane
+    Memory1 = memory_data("Bread", "The smell of fresh bread. Baked not with love, but attention to detail, to quality. The warm scent cuts through the biting cold of winter.", 10)
+    Memory2 = memory_data("A lone bloom", "A flower growing from within the cracks of concrete. Delicate and weak, reaching out into the meagre sunlight of the day.", 15)
+    Memory3 = memory_data("Reading", "Reading a book, the contents no longer remembered, but the texture of the pages, the cool wind, the metal of a park bench remain.", 10)
+    Memory4 = memory_data("A close one", "Tripping and barely managing to stop from hitting the cobblestones.", 10)
+    Memory5 = memory_data("A cold morning", "Waking up to a cold morning and immediately rolling over to sleep. The harshness of the world can wait.", 5)
+    Memory6 = memory_data("Illness", "A garbage bag. The smell of sickness. Taking a bite of food and throwing up. There’s illness going around.", 10)
+
+# scary
+    Memory7 = memory_data("Abandoned", "The feeling of being alone. Abandoned. The cold months are coming. A torn blanket is the only protection.", 20)
+    Memory8 = memory_data("Hiding", "A shouting voice. Clanging metal and falling ceramics. Hiding in the closet, hoping to be left alone just for today.", 20)
+    Memory9 = memory_data("The Glass Boat Race", "I got invited to join one of the fishermen in the annual Pescasola Glass Boat Race. It was cool but seeing all of the animals below and seeing how far it goes down was terrifying!", 25)
+
+# happy
+    Memory10 = memory_data("Raina", "Mayor Andres brought his daughter Raina to come visit us today and she’s super smart and pretty and cool. I hope we can be friends!", 15)
+    Memory11 = memory_data("A Big Feast", "One of the nice fishermen by the docks had an extra big haul today so we had a big feast down by the beach! I love Pescasol so much!", 15)
+    Memory12 = memory_data("Chocolate", "We got to try some fancy chocolate today from an out-of-towner visiting! I think humanity has peaked…", 10)
+
+# sad
+    Memory13 = memory_data("A Fight", "Raina and I got into a huge fight about something stupid…I can’t remember what the fight was about but seeing her so angry with me felt horrible. I never want to fight with her again.", 20)
+    Memory14 = memory_data("Another Family Leaves", "Another family moved out of Pescasola… There's so few of us left nowadays.", 20)
+    Memory15 = memory_data("A Better World", "I dreamt of a better world again last night… The world was bright and sunlight was plentiful. Just to wake up to the darkness all over again.", 25)
+
+#### HISTORY
+# history A
+    Memory16 = memory_data("Her Parents Leave", "“We’ll be gone for a few weeks this time, Niamh. Be good and listen to Andres. Don’t make trouble… sweet girl.” -Niamh's Parents\n\nThey left so early in the morning that day. I remember the fog blanketed over Pescasola’s docks that day. The gentle sound of the waves washing over the beach feels so different when the village isn’t awake yet. I hope they’re okay out there, wherever they are.", 40)
+    Memory17 = memory_data("The Strange Boat", "“There was a weird boat out there, I’m telling you something is going on. We’re not alo-” -Random Man\n\nEveryone ended up just telling us kids that he had eaten some bad fish and drank seawater after being lost at sea for a while. Even now, I’m not sure what really happened that day.", 40)
+
+#history B
+    Memory18 = memory_data("The Forgetful Fisherman", "“The fisherman by the docks? He doesn't hold onto memories anymore. You'd think its crazy but to be honest I've never seen anyone be so relaxed.”\n\nI wondered how a life like that could be relaxing. Wouldn't he be scared of forgetting what matters? I couldn't imagine living like that myself…", 45)
+
+#history C
+    Memory19 = memory_data("A Buried Shame", "“Nobody can ever know. I won't even risk taking this one out to destroy it. I'll just... I'll…I'll flood it away. If I'm full of memories maybe it'll sink all the way to the back of my mind!”\n\nMy greatest shame. I'd have to consume an insane amount of sunlight to hide it away but I've been saving for years. It's gotta be worth it. Nobody can ever know…", 50)
+    Memory20 = memory_data("The Pit of Sunlight", "“This could help so many people in Pescasola. I just have to be strong enough to hold it together for a few miles. Too dangerous to carry it all back and I don’t want anyone else to take it…”\n\nI found a pit full of sunlight miles outside of Pescasola in the forest while I was traveling to a nearby village to find some medicine for the mayor. It was greedy and probably stupid, but how could I resist trying to bring it all back for my village?", 50)
+
+    player.add_memory(Memory1)
+    player.add_memory(Memory2)
+    player.add_memory(Memory3)
+    player.add_memory(Memory4)
+    player.add_memory(Memory5)
+    player.add_memory(Memory6)
+    player.add_memory(Memory7)
+    player.add_memory(Memory8)
+    player.add_memory(Memory9)
+    player.add_memory(Memory10)
+    player.add_memory(Memory11)
+    player.add_memory(Memory12)
+    player.add_memory(Memory13)
+    player.add_memory(Memory14)
+    player.add_memory(Memory15)
+    player.add_memory(Memory16)
+    player.add_memory(Memory17)
+    player.add_memory(Memory18)
+    player.add_memory(Memory19)
+    player.add_memory(Memory20)
 
     currMenuScreen = "memories"
     selectedItem: item_data = None
     selectedMemory: memory_data = None
     didBuyItem = False
     collector_stock = []
-    collector_stock.append(testMemory3)
+    collector_stock.append(Memory3) #MAYBE CHANGE THIS TO BE ANOTHER MEMORY!
     currShopScreen: memory_data = "buy"
 
 transform large_size: 
@@ -274,7 +324,7 @@ transform move_scav:
 transform move_fish:
     zoom 5
 
-    
+
 #Game Characters
 define ni = Character('Niamh', color="#000000")
 
@@ -283,6 +333,7 @@ define col = Character('The Collector', color="#000000")
 define scav = Character('The Scavenger', color="#000000")
 
 define fish = Character('The Fisherman', color="#000000")
+
 
 # The game starts here.
 
@@ -462,14 +513,14 @@ label scavenger_convo:
     "There's an older man lurking around the building.
     He's got a sharp smile and attentive eyes, the second I make eye contact he immediately makes his way over to me."
 
-    show bjorn talk at move_scav
+    show screen talksprite ("bjorn talk")
     with fade
 
     scav "Why hello there, little miss. I have an absolutely amazing deal for you."
 
     ni "Not interested."
 
-    hide bjorn talk
+    hide screen talksprite
     with fade
 
     jump show_current_world_location 
@@ -563,16 +614,16 @@ label fisherman_convo_1:
     "An older man sits on the edge of the boardwalk. 
     He grips a fishing pole in his hands, although how he is able to catch anything from this high up eludes me."
 
-    show volya neutral
+    show screen talksprite("volya neutral")
     with fade
 
     "He looks tired, but in a content way. Like the lulling push and pull of the waves."
 
-    show volya talk eyes left
+    show screen talksprite("volya talk eyes left")
 
     fish "You just gonna stand and stare, or are you gonna say hello?"
 
-    show volya neutral
+    show screen talksprite("volya neutral")
 
     "I jump slightly at the sudden voice. I don't know how long I was standing there."
 
@@ -580,69 +631,69 @@ label fisherman_convo_1:
 
     "He chuckles. His face is steady as stone, it's hard for me to tell what he's thinking."
 
-    show volya talk eyes closed
+    show screen talksprite("volya talk eyes closed")
 
     fish "Nope. Don't remember much of anything these days."
 
-    show volya neutral
+    show screen talksprite("volya neutral")
 
     menu:
         "Do you remember the mayor?":
             ni "Do you remember the mayor?"
 
-            show volya talk
+            show screen talksprite("volya talk")
 
             fish "Didn't know we had one."
 
-            show volya neutral
+            show screen talksprite("volya neutral")
 
             ni "Did you sell the memory?"
 
-            show volya talk
+            show screen talksprite("volya talk")
 
             fish "Can't sell what you never had."
         
-            show volya neutral
+            show screen talksprite("volya neutral")
 
         "What are you fishing for?":
             ni "What are you fishing for?"
 
-            show volya talk eyes left
+            show screen talksprite("volya talk eyes left")
 
             fish "Why don't you grab a rod and find out?"
 
-            show volya neutral
+            show screen talksprite("volya neutral")
 
             ni "No, no thank you."
 
-            show volya talk
+            show screen talksprite("volya talk")
 
             fish "Your loss."
 
-            show volya talk eyes closed
+            show screen talksprite("volya talk eyes closed")
 
             fish "Not really fishing for anything in particular. Just enjoying the ocean breeze."
 
-            show volya neutral
+            show screen talksprite("volya neutral")
 
             ni "Do you do this often?"
 
-            show volya talk
+            show screen talksprite("volya talk")
 
             fish "I can't recall."
         
-            show volya neutral
+            show screen talksprite("volya neutral")
 
         "Are you running low on sunlight?":
-            show volya neutral
+            show screen talksprite("volya neutral")
         
     ni "Are you running low on sunlight?"
 
-    show volya talk
+    show screen talksprite("volya talk")
 
     fish "Aren't we all these days?"
 
-    show volya neutral
+    show screen talksprite("volya neutral")
 
     menu:
         "Offer to share your sunlight.":
@@ -652,23 +703,23 @@ label fisherman_convo_1:
 
 label fisherman_convo_2:
 
-    show volya talk
+    show screen talksprite("volya talk")
 
     fish "I see that look, don't bother. I have no need for sunlight, 'cept for buying more bait."
 
-    show volya neutral
+    show screen talksprite("volya neutral")
 
     ni "Don't you have any memories you want to keep?"
 
-    show volya talk
+    show screen talksprite("volya talk")
 
     fish "Nope."
 
-    show volya talk eyes left
+    show screen talksprite("volya talk eyes left")
 
     fish "Do you?"
 
-    show volya neutral
+    show screen talksprite("volya neutral")
 
     "I open my mouth to speak, but hesitate. I'm not really sure of my response. Do I even have any memories I want to keep?"
 
@@ -676,42 +727,42 @@ label fisherman_convo_2:
         "Of course.":
             ni "Of course."
 
-            show volya talk eyes closed
+            show screen talksprite("volya talk eyes closed")
 
             fish "If you say so. I don't know you nor your memories, maybe you got something real special in there."
         "No... maybe, I don't know.":
             ni "No... maybe, I don't know."
             
-            show volya talk eyes closed
+            show screen talksprite("volya talk eyes closed")
 
             "He chuckles. I'm caught off guard and I'm sure the confusion shows on my face."
 
-            show volya talk
+            show screen talksprite("volya talk")
 
             fish "That sounds about right."
 
-    show volya talk eyes left
+    show screen talksprite("volya talk eyes left")
 
     fish "If we were meant to hold onto our memories, they wouldn't fade so quick, would they?"
 
-    show volya talk eyes closed
+    show screen talksprite("volya talk eyes closed")
 
     fish "You can't get caught up in the past, you'll miss the whole present."
 
-    show volya neutral
+    show screen talksprite("volya neutral")
 
     ni "I suppose. But… what if I were to forget something I'd miss."
 
-    show volya talk
+    show screen talksprite("volya talk")
 
     fish "Sit down with me."
 
-    show volya neutral
+    show screen talksprite("volya neutral")
 
     "I do. I swing my legs over the edge. 
     The boardwalk is damp, but looking out over the expansive ocean, I barely notice it."
 
-    show volya talk
+    show screen talksprite("volya talk")
 
     fish "It's almost sunrise, you can see the light peaking over the water."
 
@@ -719,14 +770,14 @@ label fisherman_convo_2:
 
     fish "Most of the folks 'round here see that shining light as a resource. Something to harvest, to hoard."
 
-    show volya talk eyes closed
+    show screen talksprite("volya talk eyes closed")
 
     fish "But it ain't none of that. It's warm and natural and a blessing upon this cold world."
     
     fish "And when you don't remember, every time you see it is like the first. 
     There's no need to hoard the past, when there's so much beauty in every present moment."
 
-    show volya neutral
+    show screen talksprite("volya neutral")
 
     "He turns to look at me. 
     His expression is the same flat stone, but his eyes shine with tears and kindness. It pushes me to talk."
@@ -735,17 +786,17 @@ label fisherman_convo_2:
 
     ni "I can't even tell which ones are worth keeping, which ones are real."
 
-    show volya talk eyes left
+    show screen talksprite("volya talk eyes left")
 
     fish "Well, I can't say I know what that's like. But what I do with any memory that sticks around..."
 
-    show volya talk
+    show screen talksprite("volya talk")
 
     fish "I let the ocean take it."
 
     fish "You could do the same."
 
-    show volya neutral
+    show screen talksprite("volya neutral")
 
     menu:
         "Toss a memory into the water.":
@@ -755,22 +806,22 @@ label fisherman_convo_2:
 
             "This isn't helping me."
 
-            show volya talk eyes left
+            show screen talksprite("volya talk eyes left")
 
             fish "That's fine too."
 
-            show volya neutral
+            show screen talksprite("volya neutral")
 
             "I turn to go. I don't have the luxury of throwing away memories for nothing. 
             Any one of them might have the answers I'm looking for."
 
-            show volya talk eyes closed
+            show screen talksprite("volya talk eyes closed")
 
             fish "I hope you find your peace, even if it's in the past."
 
-            show volya neutral
+            show screen talksprite("volya neutral")
 
-            hide volya neutral
+            hide screen talksprite 
 
             $ volyaTalked = True
 
@@ -783,11 +834,11 @@ label throw_memory:
     # if this is the last memory, jump to different scene
 
     if threwMemory == False:
-        show volya talk
+        show screen talksprite("volya talk")
 
         fish "Don't you feel lighter now?"
 
-        show volya neutral
+        show screen talksprite("volya neutral")
 
         menu:
             "Yes, I think I do.":
@@ -799,11 +850,11 @@ label throw_memory:
 
         "I stand. It's time to go."
 
-        show volya talk
+        show screen talksprite("volya talk")
 
         fish "Good luck, Niamh. I hope you find your peace."
 
-        show volya neutral
+        show screen talksprite("volya neutral")
     else:
         "I sit down on the pier again. He hands me another candle to light. 
         I repeat the same ritual as before and watch as the memory falls into the uncaring ocean."
@@ -812,23 +863,23 @@ label throw_memory:
 
         "I get up to leave."
 
-        show volya talk
+        show screen talksprite("volya talk")
 
         fish "Take care, Niamh. I'll be here if you ever want to let another one go."
 
-        show volya neutral
+        show screen talksprite("volya neutral")
 
     $ threwMemory = True
     $ volyaTalked = True
-    hide volya neutral
+    hide screen talksprite 
     jump show_current_world_location
 
 label fisherman_convo_repeat:
 
-    show volya neutral
+    show screen talksprite("volya neutral")
     with fade
 
-    show volya talk
+    show screen talksprite("volya talk")
 
     fish "Welcome back."
 
@@ -837,7 +888,7 @@ label fisherman_convo_repeat:
     else:
         fish "You here to let another piece of the past float away?"
 
-    show volya neutral
+    show screen talksprite("volya neutral")
 
     menu:
         "Nod.":
@@ -848,7 +899,7 @@ label fisherman_convo_repeat:
             else:
                 ni "No. No I'm not."
             
-            show volya talk
+            show screen talksprite("volya talk")
 
             fish "Well, I'll be here if you change your mind."
     
@@ -857,6 +908,24 @@ label fisherman_convo_repeat:
 label fisherman_last_memory:
 
     "This is my last memory."
+
+# DEBUG TEST
+# label test_volya:
+#     hide screen world
+#     hide screen shop
+#     scene black
+
+#     show screen talksprite("volya neutral")
+#     with dissolve
+
+#     pause 3
+
+#     show screen talksprite("volya talk")
+#     with dissolve
+
+#     pause 3
+
+#     return
 
 # label wharf_to_landsend:
 
