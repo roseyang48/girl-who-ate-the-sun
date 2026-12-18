@@ -342,12 +342,19 @@ transform move_fish:
 #Game Characters
 define ni = Character('Niamh', color="#000000")
 
+define girl = Character('The Girl', color="#000000")
+
 define col = Character('The Collector', color="#000000")
 
 define scav = Character('The Scavenger', color="#000000")
 
 define fish = Character('The Fisherman', color="#000000")
 
+define mayor = Character('Mayor Andres', color="#000000")
+
+define raina = Character('Raina', color="#000000")
+
+define kara = Character('Kara', color="#000000")
 
 # The game starts here.
 
@@ -360,6 +367,20 @@ label start:
     # fisherman_convo variables
     $ volyaTalked = False
     $ threwMemory = False
+
+    # andres_convo variables
+    $ andresTalked = False
+    $ questAccepted = False
+
+    # raina_convo variables
+    $ rainaTalked = False
+    $ rainaKnown = True
+
+    # scavenger_convo variables
+    $ bjornTalked = False
+
+    # obsessive_convo variables
+    $ karaTalked = False
 
     show screen menu_button
     #jump show_current_world_location
@@ -447,6 +468,8 @@ label emporium_opening:
     show screen expression "shop" pass(collector_stock, "collector_default_exit")
     jump show_current_world_location
 
+#######EMPORIUM########
+
 label emporium_collector_talk:
     "Welcome to my emporium. I hope you find the stock to your liking."
     show screen expression "shop" pass(collector_stock, "collector_default_exit")
@@ -496,35 +519,7 @@ label collector_default_exit:
         col "Return anytime if you do wish to make an exchange."
     jump show_current_world_location
 
-# label emporium:
-
-#     # "The Collector sits silently at her desk."
-#     jump show_current_world_location
-
-
-# label emporium_to_landsend:
-#     scene landsend
-#     with fade
-    
-#     if opening == True:
-        
-#         "I exit the emporium onto the main street. Land's End, I think it's called. My head feels a touch lighter."
-
-#         $ opening = False
-
-#     else:
-
-#         "I exit the emporium to Land's End. Where to now?"
-
-#     jump landsend
-
-
-# label landsend:
-#     jump show_current_world_location
-   
-
-# label camp:
-#     jump show_current_world_location
+#########CAMP###########
 
 label scavenger_convo:
 
@@ -544,90 +539,34 @@ label scavenger_convo:
     jump show_current_world_location 
 
 label camp_canopy_text:
-    "Canopy Text"
+    "It's so high up... I wonder if anyone has ever slept there."
     jump show_current_world_location
 
 label camp_firepit_text:
-    "Firepit text"
+    "A firepit! Nice and toasty."
     jump show_current_world_location
 
 label camp_water_text:
-    "Water Text"
+    "Pescasola only survives because of how many fish are down there..."
     jump show_current_world_location
 
-# label mainst:
-#     "fucking main street babey"
 
-#     menu:
-#         "Go to Land's End":
-#             jump mainst_to_landsend
-#         "Go to Coast":
-#             jump mainst_to_coast
-#         "Go to Wharf":
-#             jump mainst_to_wharf
-#         "Enter House":
-#             "it's locked bastard"
-
-# label mainst_to_landsend:
-#     scene landsend
-#     with fade
-
-#     "I walk across the bridge toward the rest of town."
-
-#     jump landsend
-
-# label mainst_to_coast:
-#     scene coast at large_size
-#     with fade
-
-#     "I climb down the rockface to the coast."
-
-#     jump coast
-
-# label mainst_to_wharf:
-#     scene wharf
-#     with fade
-    
-#     "I walk down the gravel path and across the bridge to the wharf."
-
-#     jump wharf
-
-
-# label coast:
-
-#     # coast interactions go here
-#     # for now it is a menu
-
-#     menu:
-#         "Mushrooms":
-#             "testing"
-#         "Go to Main Street":
-#             jump coast_to_mainst
-
-# label coast_to_mainst:
-#     scene mainst
-#     with fade
-
-#     "I climb up the rock face to the main street."
-
-#     jump mainst
-
-
-# label wharf:
-#     jump show_current_world_location
-
+#######WHARF#########
 
 label wharf_barrel_text:
-    "Barrels"
+    "Sometimes the fishermen will roll these for the kids to jump over."
 
     jump show_current_world_location
 
 label wharf_shack_text:
-    "Shack"
+    "They keep all the fishing equipment and the big catches in there. It kinda reeks."
 
     jump show_current_world_location
 
 label fisherman_convo_1:
+
+    if volyaTalked == True:
+        jump fisherman_convo_repeat
 
     "An older man sits on the edge of the boardwalk. 
     He grips a fishing pole in his hands, although how he is able to catch anything from this high up eludes me."
@@ -869,6 +808,8 @@ label throw_memory:
     # choice in which memory to throw goes here
 
     # if this is the last memory, jump to different scene
+    if len(player.memories) == 1:
+        jump fisherman_last_memory
 
     if threwMemory == False:
         show screen talksprite("volya talk")
@@ -939,12 +880,588 @@ label fisherman_convo_repeat:
             show screen talksprite("volya talk")
 
             fish "Well, I'll be here if you change your mind."
-    
+
+    hide screen talksprite 
     jump show_current_world_location
 
 label fisherman_last_memory:
 
-    "This is my last memory."
+    if volyaTalked == False:
+        jump fisherman_last_memory_2
+
+    ni "I think I get it now."
+            
+    show screen talksprite("volya talk")
+
+    fish "I'm glad."
+            
+    show screen talksprite("volya neutral")
+
+    ni "I don't want to stay locked in the past anymore."
+            
+    show screen talksprite("volya talk eyes closed")
+
+    fish "If that's what you want."
+            
+    show screen talksprite("volya neutral")
+
+    "He passes a candle to me. I only have one memory left, one last remnant of the past before I can be free. 
+    Free like the fisherman, free like the birds and the fish."
+
+    menu:
+        "Light the candle.":
+            "This is my last memory... Can I really just throw it away? Just like that?"
+        "No":
+            "No, no, I can't. It's the last connection I have. I stand up."
+
+            ni "No. No it's not."
+            
+            show screen talksprite("volya talk")
+
+            fish "Well, I'll be here if you change your mind."
+    
+            jump show_current_world_location
+    
+    menu:
+        "Yes.":
+            "The past is gone. I don't even remember it, and this is the last thing keeping me tied to something 
+            I can't return to. I light the candle and watch as the past is consumed by the ocean."
+            
+            show screen talksprite("volya talk")
+
+            fish "Why not grab a pole and join me?"
+
+            show screen talksprite("volya neutral")
+
+            girl "Yeah, okay. That sounds nice."
+
+            show screen end_screen()
+
+        "No.":
+            "No, no, I can't. It's the last connection I have. I stand up."
+
+            ni "No. No it's not."
+            
+            show screen talksprite("volya talk")
+
+            fish "Well, I'll be here if you change your mind."
+    
+    jump show_current_world_location
+
+label fisherman_last_memory_2:
+
+    "This is my last memory... Can I really just throw it away? Just like that?"
+    
+    menu:
+        "Yes.":
+            "The past is gone. I don't even remember it, and this is the last thing keeping me tied to something 
+            I can't return to. I light the candle and watch as the past is consumed by the ocean."
+            
+            show screen talksprite("volya talk")
+
+            fish "Don't you feel lighter now?"
+
+            show screen talksprite("volya neutral")
+
+            girl "I do. I really do."
+            
+            show screen talksprite("volya talk")
+
+            fish "That's good, that's good. Why not grab a pole and join me?"
+
+            show screen talksprite("volya neutral")
+
+            girl "Yeah, okay. That sounds nice."
+
+            show screen end_screen()
+
+        "No.":
+            "No, no, I can't. It's the last connection I have. I stand up."
+
+            ni "No. No it's not."
+            
+            show screen talksprite("volya talk")
+
+            fish "Well, I'll be here if you change your mind."
+    
+    jump show_current_world_location
+
+
+#########TOWN HALL#########
+
+label townhall_corkboard_text:
+    "Looks like the annual boat race is coming up soon!"
+    jump show_current_world_location
+
+label andres_convo:
+
+    if andresTalked == True:
+        jump andres_repeat
+
+    "A kindly looking older man sits at the desk. He looks up from his papers as I approach him."
+
+    show screen talksprite("andres talk")
+
+    mayor "Niamh? Is that really you? I had heard you were back in town but I hadn't had time to go find you. 
+    I'm so glad you made it back okay! Sit, sit, let's chat."
+
+    show screen talksprite("andres neutral")
+
+    ni "Hello, sir. I am back in Pescasola, but struggling a bit to tell what's really going on. 
+    My memories are a mess... The Collector said I consumed too much sunlight."
+
+    show screen talksprite("andres talk eyes closed")
+
+    mayor "Please Niamh, call me Andres. I'm not sure how much of a mess you mean but I'm absolutely happy 
+    to help. First thing though, have you spoken with Raina? She's been a wreck while you were gone, 
+    poor girl couldn't focus on anything else but worrying about you."
+
+    show screen talksprite("andres neutral")
+
+    if rainaKnown == False:
+        ni "I'm sorry, but who is Raina?"
+    
+        show screen talksprite("andres talk")
+
+        mayor "Oh... She's your..."
+
+        show screen talksprite("andres neutral")
+
+        "He pauses for a long moment. She was probably someone important to me."
+        
+        show screen talksprite("andres talk eyes closed")
+
+        mayor "I'll explain when we work on getting your memories back in order, how's that?"
+
+        show screen talksprite("andres neutral")
+
+        ni "Sure, she sounds nice enough."
+
+        show screen talksprite("andres talk")
+
+        mayor "Before we can get to that though, I need your help with something while 
+        I finish up my tasks for the week, then we can sit down and really hammer out your memory issues."
+        
+        show screen talksprite("andres talk eyes closed")
+
+        mayor "I want to give that my full attention, but I really do need to handle these things before I can do that. 
+        Think you can help?"
+
+        show screen talksprite("andres neutral")
+
+        "I do want to get my memories back in order, but I don't know this man... Can I really trust him?"
+    else:
+        "I feel my cheeks heat suddenly at the mention of Raina."
+        
+        if rainaTalked == True:
+            ni "Oh yes, I did run into her already."
+        
+            show screen talksprite("andres talk eyes closed")
+
+            mayor "Thank goodness, it's been rough seeing my little girl so miserable and not being able to do 
+            anything about it. She always seems to light up when you're around."
+        else:
+            ni "I haven't seen her yet, I should definitely go let her know I'm okay... 
+            well as okay as I can be given the circumstances."
+
+            show screen talksprite("andres talk")
+
+            mayor "Please do, I'm not sure how much longer I can stomach seeing her like that. 
+            Without you around I doubt she'd ever leave that library ever again."
+
+        show screen talksprite("andres talk")
+
+        mayor "In addition to Raina, I need your help with something while 
+        I finish up my tasks for the week, then we can sit down and really hammer out your memory issues."
+        
+        show screen talksprite("andres talk eyes closed")
+
+        mayor "I want to give that my full attention, but I really do need to handle these things before I can do that. 
+        Think you can help?"
+
+        show screen talksprite("andres neutral")
+
+        "I'm glad he's willing to help me with all this. Based on what little memories I have, I think I can trust him."
+
+    menu:
+        "Sure, happy to help.":
+            ni "Sure, happy to help."
+
+            ni "What do you need from me?"
+
+            show screen talksprite("andres talk")
+
+            mayor "One of the villagers, a woman named Kara, has been completely obsessed with preserving one single memory. 
+            Nobody is really sure what it is, but she has been completely entranced by it and doesn't really do 
+            anything other than frantically try to collect more sunlight to preserve it."
+
+            show screen talksprite("andres talk eyes closed")
+            
+            mayor "Honestly, I'm really worried about her."
+
+            show screen talksprite("andres neutral")
+
+            ni "Whatever it is must be super important to her..."
+
+            "I wonder if any of my memories are that important to me. I can't tell anymore."
+
+            ni "But, that does sound pretty bad. How can I help?"
+
+            show screen talksprite("andres talk")
+
+            mayor "I'm honestly not sure. People can struggle with stuff like this for so many different reasons. 
+            Maybe start with just trying to talk to her? 
+            It could end up being much easier to help her if you know what she's so obsessed with."
+
+            show screen talksprite("andres neutral")
+
+            ni "It's worth a shot. I'll give it a try."
+
+            show screen talksprite("andres talk")
+
+            mayor "Thanks, Niamh."
+
+            mayor "She lives in the residental area, just tell her I sent you." 
+            show screen talksprite("andres neutral")
+
+            $ questAccepted = True
+
+        "I'll get back to you on that.":
+            ni "I'll get back to you on that."
+
+            show screen talksprite("andres talk eyes closed")
+
+            mayor "I understand, I'll be here handling all these other tasks when you're ready!"
+            
+            show screen talksprite("andres neutral")
+            
+
+    $ andresTalked = True
+    hide screen talksprite
+    jump show_current_world_location
+
+label andres_repeat:
+
+    mayor "Hello again."
+
+    if questAccepted == False:
+        mayor "Are you able to help with that task now?"
+            
+        show screen talksprite("andres neutral")
+
+        menu:
+            "Yes.":
+                "I nod."
+
+                ni "What do you need from me?"
+
+                show screen talksprite("andres talk")
+
+                mayor "One of the villagers, a woman named Kara, has been completely obsessed with preserving one single memory. 
+                Nobody is really sure what it is, but she has been completely entranced by it and doesn't really do 
+                anything other than frantically try to collect more sunlight to preserve it."
+
+                show screen talksprite("andres talk eyes closed")
+                
+                mayor "Honestly, I'm really worried about her."
+
+                show screen talksprite("andres neutral")
+
+                ni "Whatever it is must be super important to her..."
+
+                "I wonder if any of my memories are that important to me. I can't tell anymore."
+
+                ni "But, that does sound pretty bad. How can I help?"
+
+                show screen talksprite("andres talk")
+
+                mayor "I'm honestly not sure. People can struggle with stuff like this for so many different reasons. 
+                Maybe start with just trying to talk to her? 
+                It could end up being much easier to help her if you know what she's so obsessed with."
+
+                show screen talksprite("andres neutral")
+
+                ni "It's worth a shot. I'll give it a try."
+
+                show screen talksprite("andres talk")
+
+                mayor "Thanks, Niamh."
+
+                mayor "She lives in the residental area, just tell her I sent you." 
+                show screen talksprite("andres neutral")
+
+                $ questAccepted = True
+            "Not yet.":
+                ni "Not yet."
+
+                show screen talksprite("andres talk eyes closed")
+
+                mayor "I understand, I'll be here handling all these other tasks when you're ready!"
+            
+                show screen talksprite("andres neutral")
+    else:
+        mayor "Have you spoken to Kara yet?"
+            
+        show screen talksprite("andres neutral")
+
+        ni "Not yet."
+
+        show screen talksprite("andres talk")
+
+        mayor "Let me know when you have. I'll be here."
+            
+        show screen talksprite("andres neutral")
+    
+    hide screen talksprite
+    jump show_current_world_location
+
+
+##########LIBRARY############
+
+label library_bookshelf_text:
+    "For such a small town, we sure do have an enormous book collection!"
+
+    jump show_current_world_location
+
+label library_window_text:
+    "You can see the ocean from here. It's much prettier when the sun is out though..."
+
+    jump show_current_world_location
+
+label raina_convo:
+    
+    if rainaTalked == True:
+        jump raina_convo_repeat
+    
+    "A young girl sits in a comfortable looking chair. She has a book in her hands, 
+    but quickly puts it down when I approach."
+
+    "Her eyes light up when she sees me."
+
+    show screen talksprite("raina talk smile")
+
+    raina "Niamh! How are you? Where have you been all this time?"
+
+    show screen talksprite("raina neutral")
+
+    "She immediately goes for a hug. Her arms wrapping around me."
+
+    if rainaKnown == False:
+
+        "I hesitate, arms at my side. I don't know this person."
+
+        menu:
+            "Reject the hug.":
+                "I push her away from me. She stumbles in surprise."
+
+                ni "I'm sorry. Do I know you?"
+
+                show screen talksprite("raina talk")
+
+                raina "Haha, very funny... you are joking, right?"
+
+                show screen talksprite("raina neutral")
+
+                menu:
+                    "I'm not.":
+                        ni "I'm not joking. I don't know you."
+
+                        show screen talksprite("raina talk")
+                
+                        raina "You got rid of me?"
+
+                        show screen talksprite("raina neutral")
+
+                        "She sounds heartbroken. I feel terrible, and I don't even remember her."
+
+                        ni "I just... took on too many memories and I had to get rid of some. 
+                        I didn't realize you were one of them."
+
+                        show screen talksprite("raina talk smile")
+
+                        raina "...That's okay! We can just get to know each other all over again."
+
+                        "Her smile looks forced."
+
+                        show screen talksprite("raina talk smile")
+
+                        raina "I'm Raina. I've known you my whole life. We're.... friends."
+
+                        show screen talksprite("raina neutral")
+
+                        ni "...just friends?"
+
+                        "She looks even sadder now."
+
+                        show screen talksprite("raina talk smile")
+
+                        raina "Maybe more than that."
+
+                        show screen talksprite("raina neutral")
+
+                        ni "Oh..."
+
+                        "I feel my cheeks start to heat. I have no memory of her, but she was clearly important to me."
+
+                        "I look away to hide the blush, and I notice a box full of bottles in the corner."
+
+                        jump raina_convo_bottles
+
+                    "Haha. Just kidding.":
+                        ni "Haha. Just kidding! You got me! I was just joking around."
+
+                        "It sounds fake even to me."
+
+                        ni "Sorry, I do recognize you. Names are just tough right now. My memories are all mixed up."
+
+                        show screen talksprite("raina talk smile")
+
+                        raina "Oh gosh! That's okay!  I'm Raina, we've known each other our whole lives. 
+                        How'd you manage to get your head all twisted up like that, love?"
+
+                        show screen talksprite("raina neutral")
+
+                        ni "I'm not sure, I was hoping the Mayor could help me figure all that out."
+
+                        show screen talksprite("raina talk")
+
+                        raina "Oh, yes, my father is in his office. He'll be so happy to see you again."
+
+                        show screen talksprite("raina neutral")
+
+                        if andresTalked == True:
+                            ni "I've ready spoken with him. He needs to me do something before he can help me."
+
+                            show screen talksprite("raina talk")
+
+                            raina "Oh... you should probably go do that."
+
+                            show screen talksprite ("raina talk smile")
+
+                            raina "Come back if you want to chat."
+                        
+                        else:
+                            ni "Okay, great. I'll go see him now."
+
+                            show screen talksprite("raina talk")
+
+                            raina "Oh. Okay..."
+
+                            show screen talksprite ("raina talk smile")
+
+                            raina "Come back if you want to chat."
+
+            "Return hug.":
+                "I awkwardly return the hug."
+
+                ni "Haha, I'm okay, I've been... around."
+
+                "She pulls away from the hug, and looks at mem in confusion."
+
+                show screen talksprite("raina talk")
+
+                raina "You seem weird... Are you okay?"
+
+                show screen talksprite("raina neutral")
+
+                menu:
+                    "I'm not.":
+                        ni "No, I'm not."
+                        
+                        ni "I just... took on too many memories and I had to get rid of some. 
+                        I didn't realize you were one of them."
+
+                        show screen talksprite("raina talk smile")
+
+                        raina "...That's okay! We can just get to know each other all over again."
+
+                        "Her smile looks forced."
+
+                        show screen talksprite("raina talk smile")
+
+                        raina "I'm Raina. I've known you my whole life. We're.... friends."
+
+                        show screen talksprite("raina neutral")
+
+                        ni "...just friends?"
+
+                        "She looks even sadder now."
+
+                        show screen talksprite("raina talk smile")
+
+                        raina "Maybe more than that."
+
+                        show screen talksprite("raina neutral")
+
+                        ni "Oh..."
+
+                        "I feel my cheeks start to heat. I have no memory of her, but she was clearly important to me."
+
+                        "I look away to hide the blush, and I notice a box full of bottles in the corner."
+
+                        jump raina_convo_bottles
+
+                    "Haha. Just kidding.":
+                        ni "Haha. Just kidding! You got me! I was just joking around."
+
+                        "It sounds fake even to me."
+
+                        ni "Sorry, I do recognize you. Names are just tough right now. My memories are all mixed up."
+
+                        show screen talksprite("raina talk smile")
+
+                        raina "Oh gosh! That's okay!  I'm Raina, we've known each other our whole lives. 
+                        How'd you manage to get your head all twisted up like that, love?"
+
+                        show screen talksprite("raina neutral")
+
+                        ni "I'm not sure, I was hoping the Mayor could help me figure all that out."
+
+                        show screen talksprite("raina talk")
+
+                        raina "Oh, yes, my father is in his office. He'll be so happy to see you again."
+
+                        show screen talksprite("raina neutral")
+
+                        if andresTalked == True:
+                            ni "I've ready spoken with him. He needs to me do something before he can help me."
+
+                            show screen talksprite("raina talk")
+
+                            raina "Oh... you should probably go do that."
+
+                            show screen talksprite ("raina talk smile")
+
+                            raina "Come back if you want to chat."
+                        
+                        else:
+                            ni "Okay, great. I'll go see him now."
+
+                            show screen talksprite("raina talk")
+
+                            raina "Oh. Okay..."
+
+                            show screen talksprite ("raina talk smile")
+
+                            raina "Come back if you want to chat."
+
+    $ rainaTalked = True
+    jump show_current_world_location
+
+label raina_convo_bottles:
+
+    "bottles"
+
+
+label raina_convo_repeat:
+
+    raina "Hey Niamh. Come to chat?"
+
+    menu:
+        "Yes."
+            
+
+    jump show_current_world_location
 
 # DEBUG TEST
 # label test_volya:
