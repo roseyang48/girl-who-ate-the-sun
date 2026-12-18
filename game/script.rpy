@@ -2123,6 +2123,215 @@ label raina_ending_short:
     hide screen talksprite
     jump show_current_world_location
 
+#########KARA'S HOUSE#########
+
+label kara_convo:
+
+    if karaTalked == True:
+
+        "She no longer wishes to speak to me. But at the very least, I seem to have saved her life."
+
+        jump show_current_world_location
+
+    "The house is in a terrible state. Dust covers the furniture, and the walls are cracked and peeling. Old bottles lie scattered across the floor."
+
+    "In the middle of the room, a woman sits hunched over, hands clenched around a single candle."
+
+    "Its flame is barely flickering. The wax has almost completely melted away."
+
+    show screen talksprite("kara neutral")
+
+    with fade
+
+    ni "Hello... Are you Kara?"
+
+    show screen talksprite("kara shock")
+
+    kara "Who are you? Did someone send you here?"
+
+    show screen talksprite("kara neutral")
+
+    ni "Yes, the mayor did. Andres. He said you might need some help."
+
+    show screen talksprite("kara talk")
+
+    kara "Help? No, no, I don't need help."
+
+    kara "Just sunlight. A little more sunlight. Yes, that's it... That's all I need..."
+
+    "She looks down at the candle in her hands, rubbing her thumb against its side."
+
+    show screen talksprite("kara neutral")
+
+    ni "What's that candle?"
+
+    show screen talksprite("kara shock")
+
+    kara "This candle?"
+
+    kara "..."
+
+    show screen talksprite("kara talk")
+
+    kara "It's all I have left. It's everything."
+
+    kara "I... I've been keeping it alive for so long. You don't understand... You don't know how much I've sacrificed."
+
+    kara "Thrown away... I don't even know how much I've thrown away..."
+
+    show screen talksprite("kara neutral")
+
+    ni "What happens if it burns out?"
+
+    show screen talksprite("kara shock")
+
+    kara "Don't say that!"
+
+    "She pulls the candle into her chest."
+
+    show screen talksprite("kara talk")
+
+    kara "It won't burn out. Not if I have enough sunlight. I just need another bottle. Just one more."
+
+    kara "I've tried everything. I've sold everything. I've given up on everything. I can't give this up, too."
+
+    show screen talksprite("kara neutral")
+
+    ni "Kara, you've been doing this for a long time, haven't you?"
+
+    "She doesn't answer. Her eyes are fixed on whatever is left of the fading flame."
+
+    ni "Kara? The mayor is worried about you."
+
+    show screen talksprite("kara talk")
+
+    kara "I thought if I kept it safe, if I kept it burning, eventually it wouldn't hurt anymore."
+
+    kara "But it still hurts. It still hurts so much."
+
+    show screen talksprite("kara shock")
+
+    kara "But I don't remember why? Why does it hurt?"
+
+    "Her voice begins to shake."
+
+    show screen talksprite("kara neutral")
+
+    ni "Kara, how can I-"
+
+    "She cuts me off."
+
+    show screen talksprite("kara shock")
+
+    kara "Nothing! Nothing, just... just give me some sunlight. Please."
+
+    kara "I just can't... I can't let it go out."
+
+    "She reaches toward me with one trembling hand, never letting go of the candle."
+
+    kara "Please, just a little. I know it'll work this time. I know it."
+
+    menu:
+
+        "Give Kara some sunlight.":
+
+            show screen talksprite("kara shock")
+
+            "I take out a bottle of sunlight and hold it out to her."
+
+            kara "Oh... Oh, thank you."
+
+            "She snatches it from my hands and pours its contents over the candle."
+
+            show screen talksprite("kara talk")
+
+            kara "There. There we go. See? It's getting brighter."
+
+            "The flame grows, illuminating the room in a harsh, blinding light."
+
+            kara "Just a little more. I can keep it. I can keep it forever."
+
+            "She reaches for another empty bottle, desperately searching for something that isn't there."
+
+            kara "No... no, no, no. It's not enough."
+
+            show screen talksprite("kara shock")
+
+            kara "I need more! I NEED MORE!"
+
+            "The candle erupts in a brilliant flash of light."
+
+            "For a moment, I can see every crack in the walls, every bottle scattered across the floor, every little detail of the room."
+
+            "Then everything disappears into white."
+
+            "When the light finally fades, Kara is gone."
+
+            ## IF IT’S POSSIBLE TO MAKE HER SPRITE DISAPPEAR I THINK THAT COULD BE A COOL ENDING OTHERWISE MAKE THE END STATE HERE!
+
+        "Refuse to give her sunlight.":
+
+            show screen talksprite("kara neutral")
+
+            ni "Kara, I can't give you any more. You have to let it go."
+
+            show screen talksprite("kara shock")
+
+            kara "No..."
+
+            "She curls up around the candle, shielding its dying flame with both hands."
+
+            kara "No, you don't understand. I can't. I can't let it go."
+
+            ni "It's hurting you. Look at what you've done to yourself."
+
+            show screen talksprite("kara talk")
+
+            kara "I don't care!"
+
+            kara "I don't care about any of that! I just want to keep it. I just want it to stay."
+
+            "The candle flickers weakly between her hands."
+
+            kara "Please... please don't leave me with nothing."
+
+            "I take a step toward her, but she recoils."
+
+            show screen talksprite("kara shock")
+
+            kara "GET AWAY!"
+
+            "The little flame sputters and goes out."
+
+            "Kara stares at the wick. For a moment, she doesn't move."
+
+            kara "No..."
+
+            "She slowly opens her hands. The candle has melted into a small, dark lump of wax."
+
+            "There is nothing left to save."
+
+    "The room falls silent."
+
+    "I look around at the empty bottles and the dust-covered furniture."
+
+    "Whatever Kara was trying to preserve, she had given everything to keep it alive."
+
+    ni "Kara..."
+
+    "She no longer wishes to speak to me. But at the very least, I seem to have saved her life."
+
+    $ karaTalked = True
+
+    hide screen talksprite
+
+    with fade
+
+    show screen end_screen()
+
+    jump show_current_world_location
+
+
 # DEBUG TEST
 # label test_volya:
 #     hide screen world
