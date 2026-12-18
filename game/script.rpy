@@ -174,7 +174,7 @@ init python:
 
     ##### MAIN STREET ######
     mainstEmptyHouse = interactable("sprites/bgsprites/mainst/mainst emptyhouse %s.png", "mainst_emptyhouse_text", False)
-    mainstSign = interactable("sprites/bgsprites/mainst/mainst emptyhouse %s.png", "mainst_emptyhouse_text", False)
+    mainstSign = interactable("sprites/bgsprites/mainst/mainst sign %s.png", "mainst_sign_text", False)
     mainstKaraHouse = door("sprites/bgsprites/mainst/mainst karahouse %s.png", houseWorld)
     mainstWharf = door("sprites/bgsprites/mainst/mainst wharf %s.png", wharfWorld)
     mainstWorld.add_content(mainstEmptyHouse)
@@ -2123,7 +2123,54 @@ label raina_ending_short:
     hide screen talksprite
     jump show_current_world_location
 
+
+########COAST#############
+
+label coast_crabtrap_text:
+    "Crabtrap"
+
+    jump show_current_world_location
+
+label coast_moonlight_text:
+    "Moonlight"
+
+    jump show_current_world_location
+
+label coast_mushrooms_text:
+    "Mushrooms"
+
+    jump show_current_world_location
+
+
+##########MAIN STREET##########
+
+label mainst_emptyhouse_text:
+    "Empty house"
+
+    jump show_current_world_location
+
+label mainst_sign_text:
+    "Sign"
+    
+    jump show_current_world_location
+
+
 #########KARA'S HOUSE#########
+
+label house_bed_text:
+    "House Bed"
+
+    jump show_current_world_location
+
+label house_memory_text:
+    "House memory"
+
+    jump show_current_world_location
+
+label house_window_text:
+    "house window"
+
+    jump show_current_world_location
 
 label kara_convo:
 
@@ -2330,6 +2377,10 @@ label kara_convo:
     show screen end_screen()
 
     jump show_current_world_location
+
+
+
+
 
 
 # DEBUG TEST
