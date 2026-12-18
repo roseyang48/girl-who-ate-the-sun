@@ -393,7 +393,7 @@ label start:
     #jump show_current_world_location
     #show screen expression "world" pass(player.currLocation)
 
-    scene coast at large_size
+    scene coast
     with fade
 
     ni "Huh...?"
@@ -401,7 +401,7 @@ label start:
     ni "Ugh... my head."
 
     # Screen Fade
-    scene coast at large_size
+    scene coast
     with fade
 
     ni "What's... where am I?"
