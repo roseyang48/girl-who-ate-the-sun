@@ -13,6 +13,10 @@ init python:
         
         def remove_content(self, target):
             self.contents.remove(target)
+        
+        def set_all_active(self):
+            for c in self.contents:
+                c.set_active(True)
 
     class world_content(ABC):
         @abstractmethod
@@ -29,6 +33,7 @@ init python:
             self.active = True
 
         def on_interact(self):
+            config.allow_skipping = True
             player.move_to(self.nextLocation)
     
     class interactable(world_content):
@@ -39,9 +44,11 @@ init python:
             self.disableSelf = disableSelf
 
         def on_interact(self):
+            config.allow_skipping = True
+            if self.disableSelf:
+                self.set_active(False)
             renpy.call(self.label)
-            if disableSelf:
-                set_active(False)
+
     
     class player_data:
         inventory = []
@@ -106,9 +113,15 @@ init python:
             player.remove_memory(memory)
             shop.append(memory)
             player.sunlight += price
+    
+    def discard_item(memory):
+        player.remove_memory(memory)
+    
+    def set_world_active(data):
+        data.set_all_active()
 
-    config.keymap['player_menu'] = 'K_i'
-
+    def do_nothing():
+        pass
     ##################### WORLD LOCATIONS #####################
 
     ##### TESTING #####
@@ -240,9 +253,7 @@ init python:
 
     ##################### MEMORIES #####################
 
-##################### MEMORIES #####################
-
-# mundane
+    # mundane
     Memory1 = memory_data("Bread", "The smell of fresh bread. Baked not with love, but attention to detail, to quality. The warm scent cuts through the biting cold of winter.", 10)
     Memory2 = memory_data("A lone bloom", "A flower growing from within the cracks of concrete. Delicate and weak, reaching out into the meagre sunlight of the day.", 15)
     Memory3 = memory_data("Reading", "Reading a book, the contents no longer remembered, but the texture of the pages, the cool wind, the metal of a park bench remain.", 10)
@@ -250,30 +261,30 @@ init python:
     Memory5 = memory_data("A cold morning", "Waking up to a cold morning and immediately rolling over to sleep. The harshness of the world can wait.", 5)
     Memory6 = memory_data("Illness", "A garbage bag. The smell of sickness. Taking a bite of food and throwing up. There’s illness going around.", 10)
 
-# scary
+    # scary
     Memory7 = memory_data("Abandoned", "The feeling of being alone. Abandoned. The cold months are coming. A torn blanket is the only protection.", 20)
     Memory8 = memory_data("Hiding", "A shouting voice. Clanging metal and falling ceramics. Hiding in the closet, hoping to be left alone just for today.", 20)
     Memory9 = memory_data("The Glass Boat Race", "I got invited to join one of the fishermen in the annual Pescasola Glass Boat Race. It was cool but seeing all of the animals below and seeing how far it goes down was terrifying!", 25)
 
-# happy
+    # happy
     Memory10 = memory_data("Raina", "Mayor Andres brought his daughter Raina to come visit us today and she’s super smart and pretty and cool. I hope we can be friends!", 15)
     Memory11 = memory_data("A Big Feast", "One of the nice fishermen by the docks had an extra big haul today so we had a big feast down by the beach! I love Pescasol so much!", 15)
     Memory12 = memory_data("Chocolate", "We got to try some fancy chocolate today from an out-of-towner visiting! I think humanity has peaked…", 10)
 
-# sad
+    # sad
     Memory13 = memory_data("A Fight", "Raina and I got into a huge fight about something stupid…I can’t remember what the fight was about but seeing her so angry with me felt horrible. I never want to fight with her again.", 20)
     Memory14 = memory_data("Another Family Leaves", "Another family moved out of Pescasola… There's so few of us left nowadays.", 20)
     Memory15 = memory_data("A Better World", "I dreamt of a better world again last night… The world was bright and sunlight was plentiful. Just to wake up to the darkness all over again.", 25)
 
-#### HISTORY
-# history A
+    #### HISTORY
+    # history A
     Memory16 = memory_data("Her Parents Leave", "“We’ll be gone for a few weeks this time, Niamh. Be good and listen to Andres. Don’t make trouble… sweet girl.” -Niamh's Parents\n\nThey left so early in the morning that day. I remember the fog blanketed over Pescasola’s docks that day. The gentle sound of the waves washing over the beach feels so different when the village isn’t awake yet. I hope they’re okay out there, wherever they are.", 40)
     Memory17 = memory_data("The Strange Boat", "“There was a weird boat out there, I’m telling you something is going on. We’re not alo-” -Random Man\n\nEveryone ended up just telling us kids that he had eaten some bad fish and drank seawater after being lost at sea for a while. Even now, I’m not sure what really happened that day.", 40)
 
-#history B
+    #history B
     Memory18 = memory_data("The Forgetful Fisherman", "“The fisherman by the docks? He doesn't hold onto memories anymore. You'd think its crazy but to be honest I've never seen anyone be so relaxed.”\n\nI wondered how a life like that could be relaxing. Wouldn't he be scared of forgetting what matters? I couldn't imagine living like that myself…", 45)
 
-#history C
+    #history C
     Memory19 = memory_data("A Buried Shame", "“Nobody can ever know. I won't even risk taking this one out to destroy it. I'll just... I'll…I'll flood it away. If I'm full of memories maybe it'll sink all the way to the back of my mind!”\n\nMy greatest shame. I'd have to consume an insane amount of sunlight to hide it away but I've been saving for years. It's gotta be worth it. Nobody can ever know…", 50)
     Memory20 = memory_data("The Pit of Sunlight", "“This could help so many people in Pescasola. I just have to be strong enough to hold it together for a few miles. Too dangerous to carry it all back and I don’t want anyone else to take it…”\n\nI found a pit full of sunlight miles outside of Pescasola in the forest while I was traveling to a nearby village to find some medicine for the mayor. It was greedy and probably stupid, but how could I resist trying to bring it all back for my village?", 50)
 
@@ -297,14 +308,17 @@ init python:
     player.add_memory(Memory18)
     player.add_memory(Memory19)
     player.add_memory(Memory20)
-
+    
+    collector_stock = []
+    collector_stock.append(Memory3) #MAYBE CHANGE THIS TO BE ANOTHER MEMORY!
+    currShopScreen = "buy"
     currMenuScreen = "memories"
     selectedItem: item_data = None
     selectedMemory: memory_data = None
     didBuyItem = False
-    collector_stock = []
-    collector_stock.append(Memory3) #MAYBE CHANGE THIS TO BE ANOTHER MEMORY!
-    currShopScreen: memory_data = "buy"
+    didTossItem = False
+    
+    config.keymap['player_menu'] = 'K_i'
 
 transform large_size: 
     zoom 1.15 #adjust as required
@@ -345,9 +359,10 @@ define kara = Character('Kara', color="#000000")
 # The game starts here.
 
 label start:
+    $ config.allow_skipping = True
+
     # variables---------------------
     $ opening = True
-    $ shopIntro = True
 
     # fisherman_convo variables
     $ volyaTalked = False
@@ -403,7 +418,10 @@ label start:
     jump coast_opening
 
 label show_current_world_location:
+    $ set_world_active(player.curr_location())
     window hide
+    $ config.allow_skipping = False
+    $ renpy.stop_skipping()
     show screen expression "world" pass(player.curr_location(), True)
     $ renpy.pause(100000000, hard=True)
 
@@ -470,7 +488,7 @@ label emporium_memories_text:
     jump show_current_world_location
 
 label collector_broke_label:
-    if shopIntro:
+    if opening:
         col "I thought you were in the business of selling your memories, not buying more..."
         col "Surely even in your pitiful state you can understand the difference between buying and selling, right?"
     else:
@@ -479,7 +497,7 @@ label collector_broke_label:
     jump show_current_world_location
 
 label collector_last_memory_label:
-    if shopIntro:
+    if opening:
         col "I know you're overwhelmed, but I think you'd rather keep a few memories of your own."
         col "It won't do to have you stumbling around town an amnesiac, yes?"
     else:
@@ -488,13 +506,13 @@ label collector_last_memory_label:
     jump show_current_world_location
 
 label collector_default_exit:
-    $ shopIntro = False;
     if opening:
         show collector neutral at move_col
         if didBuyItem:
             col "Feeling better? Not that I don't appreciate the business, but I certainly hope it will be under better circumstances going forward."
             col "Don't do something so rash as overdosing on sunlight again, yes?"
             $ opening = False
+            jump show_current_world_location
         else:
             col "I'm not sure you want to be wandering town in your condition... You may want to sell me at least one of your memories, that'll help take the load off."
             show screen expression "shop" pass(collector_stock, "collector_default_exit")
@@ -749,29 +767,48 @@ label fisherman_convo_2:
 
             "This isn't helping me."
 
-            show screen talksprite("volya talk eyes left")
+            jump no_throw_memory
 
-            fish "That's fine too."
+label no_throw_memory:
 
-            show screen talksprite("volya neutral")
+    show screen talksprite("volya talk eyes left")
 
-            "I turn to go. I don't have the luxury of throwing away memories for nothing. 
-            Any one of them might have the answers I'm looking for."
+    fish "That's fine too."
 
-            show screen talksprite("volya talk eyes closed")
+    show screen talksprite("volya neutral")
 
-            fish "I hope you find your peace, even if it's in the past."
+    "I turn to go. I don't have the luxury of throwing away memories for nothing. 
+    Any one of them might have the answers I'm looking for."
 
-            show screen talksprite("volya neutral")
+    show screen talksprite("volya talk eyes closed")
 
-            hide screen talksprite 
+    fish "I hope you find your peace, even if it's in the past."
 
-            $ volyaTalked = True
+    show screen talksprite("volya neutral")
 
-            jump show_current_world_location
+    hide screen talksprite 
+
+    $ volyaTalked = True
+
+    jump show_current_world_location
 
 label throw_memory:
 
+    show screen expression "toss"
+
+    # extra line for bug reasons? not sure why but this fixes it
+
+    fish "Hmm..."
+
+    if not didTossItem:
+
+        "I stand abruptly."
+
+        show screen talksprite("volya talk eyes left")
+
+        fish "Cold feet?"
+
+        jump no_throw_memory
     # choice in which memory to throw goes here
 
     # if this is the last memory, jump to different scene

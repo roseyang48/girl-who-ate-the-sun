@@ -131,16 +131,13 @@ screen world(data, new):
     
     key "player_menu" action Function(renpy.show_screen, "player_menu")
 
-    if new:
-        for c in data.contents:
-            $ c.set_active(True)
+    on "show" action (Function(data.set_all_active))
 
     if data.contents is not None:
         for c in data.contents:
             if(c.active):
                 imagebutton auto c.image action c.on_interact:
                     focus_mask True
-    
 
 screen menu_button:
     zorder 9
@@ -155,23 +152,24 @@ screen player_menu():
     key "player_menu" action Function(renpy.hide_screen, "player_menu")
     key "game_menu" action Function(renpy.hide_screen, "player_menu")
     on "show" action (SetVariable("currMenuScreen", "memories"), SetVariable("selectedItem", None), SetVariable("selectedMemory", None))
+    on "hide" action Function(set_world_active)
     fixed:
         add "temp_ui/emptytest.png"
         fixed:
             xysize (1.0, 0.1)
             add "temp_ui/top_bar.png" fit "fill" xysize (1.0, 1.0)
             fixed:
-                button action SetVariable("currMenuScreen", "inventory"):
+                button action (SetVariable("currMenuScreen", "inventory"), SetVariable("selectedItem", None), SetVariable("selectedMemory", None)):
                     xcenter 0.167
                     xysize(0.4, 1.0)
                     add If(currMenuScreen == "inventory", "temp_ui/top_bar_tab_selected.png", "temp_ui/top_bar_tab_unselected.png") fit "fill" xysize (1.0, 1.0)
                     text "Inventory" xycenter (0.5, 0.5) bold True color (255, 255, 255)
-                button action SetVariable("currMenuScreen", "memories"):
+                button action (SetVariable("currMenuScreen", "memories"), SetVariable("selectedItem", None), SetVariable("selectedMemory", None)):
                     xcenter 0.5
                     xysize(0.4, 1.0)
                     add If(currMenuScreen == "memories", "temp_ui/top_bar_tab_selected.png", "temp_ui/top_bar_tab_unselected.png") fit "fill" xysize (1.0, 1.0)
                     text "Memories" xycenter (0.5, 0.5) bold True color (255, 255, 255)
-                button action SetVariable("currMenuScreen", "map"):
+                button action (SetVariable("currMenuScreen", "map"), SetVariable("selectedItem", None), SetVariable("selectedMemory", None)):
                     xcenter 0.833
                     xysize(0.4, 1.0)
                     add If(currMenuScreen == "map", "temp_ui/top_bar_tab_selected.png", "temp_ui/top_bar_tab_unselected.png") fit "fill" xysize (1.0, 1.0)
@@ -270,12 +268,12 @@ screen shop(data, quit_label):
             xysize (1.0, 0.1)
             add "temp_ui/top_bar.png" fit "fill" xysize (1.0, 1.0)
             fixed:
-                button action SetVariable("currShopScreen", "buy"):
+                button action (SetVariable("currShopScreen", "buy"), SetVariable("selectedMemory", None)):
                     xcenter 0.333
                     xysize(0.4, 1.0)
                     add If(currShopScreen == "buy", "temp_ui/top_bar_tab_selected.png", "temp_ui/top_bar_tab_unselected.png") fit "fill" xysize (1.0, 1.0)
                     text "Buy" xycenter (0.5, 0.5) bold True color (255, 255, 255)
-                button action SetVariable("currShopScreen", "sell"):
+                button action (SetVariable("currShopScreen", "sell"), SetVariable("selectedMemory", None)):
                     xcenter 0.667
                     xysize(0.4, 1.0)
                     add If(currShopScreen == "sell", "temp_ui/top_bar_tab_selected.png", "temp_ui/top_bar_tab_unselected.png") fit "fill" xysize (1.0, 1.0)
@@ -320,12 +318,16 @@ screen shop(data, quit_label):
                 if selectedMemory == None:
                     text "No Memory Selected" xycenter (0.5, 0.2) bold True
                 else:
-                    text selectedMemory.name xycenter (0.5, 0.2) bold True
-                    text selectedMemory.description xycenter (0.5, 0.3)
+                    vbox:
+                        xysize (0.8, 1.0)
+                        xycenter (0.5, 0.3)
+                        spacing 50
+                        text selectedMemory.name xcenter 0.5 bold True
+                        text selectedMemory.description xcenter 0.5
                     hbox:
                         xysize (1.0, 0.1)
                         xalign 0.5
-                        ycenter 0.7
+                        ycenter 0.8
                         spacing 15
                         text f"Price: {selectedMemory.value * 1.2:.0f}" yalign 0.5
                         add "icons/sunlight.png" fit "contain"
@@ -366,19 +368,87 @@ screen shop(data, quit_label):
                 if selectedMemory == None:
                     text "No Memory Selected" xycenter (0.5, 0.2) bold True
                 else:
-                    text selectedMemory.name xycenter (0.5, 0.2) bold True
-                    text selectedMemory.description xycenter (0.5, 0.3)
+                    vbox:
+                        xysize (0.8, 1.0)
+                        xycenter (0.5, 0.3)
+                        spacing 50
+                        text selectedMemory.name xcenter 0.5 bold True
+                        text selectedMemory.description xcenter 0.5
                     hbox:
                         xysize (1.0, 0.1)
                         xalign 0.5
-                        ycenter 0.7
+                        ycenter 0.8
                         spacing 20
                         text f"Sells For: {selectedMemory.value:.0f}" yalign 0.5
                         add "icons/sunlight.png" fit "contain"
                         button action (Function(sell_item, data, selectedMemory, selectedMemory.value, "collector_last_memory_label"), SetVariable("selectedMemory", None), SetVariable("didBuyItem", True)):
                             xysize (0.3, 1.0)
                             add "temp_ui/item_frame.png" fit "fill" xysize (1.0, 1.0)
-                            text "Buy" xycenter (0.5, 0.5)
+                            text "Sell" xycenter (0.5, 0.5)
+
+screen toss:
+    modal True
+    zorder 10
+    style_prefix "player_menu"
+    on "show" action (SetVariable("selectedMemory", None), SetVariable("didTossItem", False))
+    fixed:
+        add "temp_ui/emptytest.png"
+        fixed:
+            xysize (1.0, 0.1)
+            add "temp_ui/top_bar.png" fit "fill" xysize (1.0, 1.0)
+            fixed:
+                text "Toss Memories Into the Sea" align (0.5, 0.5) xysize (0.8, 1.0) bold True
+                button action (Function(renpy.hide_screen, "toss")):
+                    align (1.0, 0.5)
+                    xysize (0.1, 1.0)
+                    add "temp_ui/item_frame.png" fit "fill" xysize (1.0, 1.0)
+                    text "X" xycenter (0.5, 0.5) bold True
+        fixed:
+            xysize (0.5, 0.9)
+            align (0.0, 1.0)
+            add "temp_ui/emptytest.png" fit "fill" xysize (1.0, 1.0) 
+            fixed:
+                align (0.25, 0.5)
+                xysize (0.4, 0.6)
+                viewport:
+                    mousewheel True
+                    draggable True
+                    vbox:
+                        for m in player_data.memories:
+                            button action SetVariable("selectedMemory", m):
+                                xfill True
+                                ysize 120
+                                add "temp_ui/item_frame.png" fit "fill" xysize (1.0, 1.0)
+                                text m.name xycenter (0.5, 0.5) bold True
+        fixed:
+            xysize(0.5, 0.9)
+            align (1.0, 1.0)
+            fixed:
+                xysize(0.3, 0.1)
+                align(1.0, 0.0)
+                hbox:
+                    xalign 0.9
+                    spacing 20
+                    add "icons/sunlight.png" fit "contain"
+                    text f"{player.sunlight:.0f}" yalign 0.5
+            if selectedMemory == None:
+                text "No Memory Selected" xycenter (0.5, 0.2) bold True
+            else:
+                vbox:
+                    xysize (0.8, 1.0)
+                    xycenter (0.5, 0.3)
+                    spacing 50
+                    text selectedMemory.name xcenter 0.5 bold True
+                    text selectedMemory.description xcenter 0.5
+                hbox:
+                    xysize (1.0, 0.1)
+                    xalign 0.5
+                    ycenter 0.7
+                    spacing 15
+                    button action (Function(discard_item, selectedMemory), SetVariable("selectedMemory", None), SetVariable("didTossItem", True), Function(renpy.hide_screen, "toss")):
+                        xysize (0.3, 1.0)
+                        add "temp_ui/item_frame.png" fit "fill" xysize (1.0, 1.0)
+                        text "Toss" xycenter (0.5, 0.5)
 
 style player_menu_button_text is button_text
 style player_menu_button_text:
@@ -512,7 +582,7 @@ style input:
 screen choice(items):
     zorder 3
     style_prefix "choice"
-    imagebutton idle "empty.png" action Function(renpy.run, RollForward):
+    imagebutton idle "empty.png" action Function(do_nothing):
         xfill True
         yfill True
 
