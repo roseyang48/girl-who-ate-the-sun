@@ -528,19 +528,328 @@ label collector_default_exit:
 label scavenger_convo:
 
     "There's an older man lurking around the building.
+
     He's got a sharp smile and attentive eyes, the second I make eye contact he immediately makes his way over to me."
 
-    show screen talksprite ("bjorn talk")
+    show screen talksprite("bjorn talk")
     with fade
 
     scav "Why hello there, little miss. I have an absolutely amazing deal for you."
 
+    hide screen talksprite
+    show screen talksprite("bjorn neutral")
+
     ni "Not interested."
+
+    hide screen talksprite
+    show screen talksprite("bjorn talk")
+
+    scav "Woah, woah! No need to be so hasty!"
+
+    scav "I saw you leaving the Collector's Emporium back there..."
+
+    hide screen talksprite
+    show screen talksprite("bjorn neutral")
+
+    ni "And?"
+
+    hide screen talksprite
+    show screen talksprite("bjorn talk")
+
+    scav "And that tells me you've likely got a head full of memories and, presumably, a few questions."
+
+    scav "Lucky for you, I'm something of an expert around these parts."
+
+    hide screen talksprite
+    show screen talksprite("bjorn neutral")
+
+    ni "An expert?"
+
+    hide screen talksprite
+    show screen talksprite("bjorn talk eyes closed")
+
+    "A sly smirk creeps across the man's wrinkled face."
+
+    scav "You'd be surprised what ol' Bjorn knows. Who's leaving, what people are searching for... I hear all kinds of things."
+
+    hide screen talksprite
+    show screen talksprite("bjorn neutral")
+
+    ni "And what do you want in exchange?"
+
+    hide screen talksprite
+    show screen talksprite("bjorn talk eyes closed")
+
+    scav "Ah! A clever one."
+
+    scav "A little memory, perhaps? Nothing too precious, of course."
+
+    scav "Just one little piece of your past in exchange for a little piece of information."
+
+    hide screen talksprite
+    show screen talksprite("bjorn neutral")
+
+    ni "Sounds like a scam."
+
+    hide screen talksprite
+    show screen talksprite("bjorn talk")
+
+    scav "A scam?"
+
+    hide screen talksprite
+    show screen talksprite("bjorn talk eyes closed")
+
+    scav "My dear, if I were scamming you, I'd charge twice as much!"
+
+    "He laughs at his own joke."
+
+    scav "Now, what would you like to know?"
+
+    jump scavenger_first_choices
+
+
+label scavenger_first_choices:
+
+    menu:
+
+        "What kind of information do you have?":
+            jump scavenger_information_pitch
+
+        "Do you know where I can find the mayor?":
+            jump scavenger_mayor
+
+        "Why don't you sell your own memories?":
+            jump scavenger_own_memories
+
+        "I'm not interested.":
+            jump scavenger_exit
+
+
+label scavenger_information_pitch:
+
+    hide screen talksprite
+    show screen talksprite("bjorn neutral")
+
+    ni "What kind of information do you have?"
+
+    hide screen talksprite
+    show screen talksprite("bjorn talk")
+
+    scav "Oh, all sorts! For instance, did you know there's a reason nobody lives in the old houses near the edge of town?"
+
+    hide screen talksprite
+    show screen talksprite("bjorn neutral")
+
+    ni "I thought they were just abandoned."
+
+    "At this moment, I also remember seeing some light coming from one of them..."
+
+    hide screen talksprite
+    show screen talksprite("bjorn talk")
+
+    scav "That's what they want you to think! Whole families used to live in those houses. Then one day, gone. Not a word, not a goodbye."
+
+    hide screen talksprite
+    show screen talksprite("bjorn neutral")
+
+    ni "I'm pretty sure people just move away sometimes, Bjorn."
+
+    hide screen talksprite
+    show screen talksprite("bjorn talk")
+
+    scav "Not all at once, they don't. And certainly not without taking their belongings."
+
+    hide screen talksprite
+    show screen talksprite("bjorn neutral")
+
+    ni "So what happened to them?"
+
+    hide screen talksprite
+    show screen talksprite("bjorn talk")
+
+    scav "Well, that's the interesting part. I heard they found something across the water, way off at one of the islands on the horizon."
+
+    scav "Something they weren't supposed to find."
+
+    hide screen talksprite
+    show screen talksprite("bjorn neutral")
+
+    ni "What sort of thing?"
+
+    hide screen talksprite
+    show screen talksprite("bjorn talk")
+
+    scav "Now, that's the question, isn't it? I could tell you more, of course..."
+
+    hide screen talksprite
+    show screen talksprite("bjorn neutral")
+
+    ni "For a memory?"
+
+    hide screen talksprite
+    show screen talksprite("bjorn talk eyes closed")
+
+    scav "You've caught on! A little memory for a little insight. I'd say that's a bargain."
+
+    hide screen talksprite
+    show screen talksprite("bjorn neutral")
+
+    ni "I think I'll pass."
+
+    hide screen talksprite
+    show screen talksprite("bjorn talk eyes closed")
+
+    scav "Your loss. Could've been the most interesting thing you've heard all day."
+
+    jump scavenger_first_choices
+
+
+label scavenger_mayor:
+
+    hide screen talksprite
+    show screen talksprite("bjorn neutral")
+
+    ni "Do you know where I can find the mayor?"
+
+    hide screen talksprite
+    show screen talksprite("bjorn talk")
+
+    scav "Andres? Oh, yes, yes. Town hall, naturally."
+
+    scav "The building here in Land's End with the big clock on it! Can't miss it."
+
+    scav "Though I wouldn't go in there without knowing what you're getting yourself into."
+
+    hide screen talksprite
+    show screen talksprite("bjorn neutral")
+
+    ni "Why?"
+
+    hide screen talksprite
+    show screen talksprite("bjorn talk")
+
+    scav "I've heard he's been keeping a rather important secret. Something about an old lighthouse somewhere, perhaps? Or was it the fishing boats..."
+
+    hide screen talksprite
+    show screen talksprite("bjorn neutral")
+
+    ni "You don't actually know, do you?"
+
+    hide screen talksprite
+    show screen talksprite("bjorn talk eyes closed")
+
+    scav "I know enough to know there's something worth knowing!"
+
+    hide screen talksprite
+    show screen talksprite("bjorn neutral")
+
+    ni "That's not very reassuring."
+
+    hide screen talksprite
+    show screen talksprite("bjorn talk")
+
+    scav "Well, if you want the full story, I could always make you a deal."
+
+    hide screen talksprite
+    show screen talksprite("bjorn neutral")
+
+    ni "No, thank you."
+
+    hide screen talksprite
+    show screen talksprite("bjorn talk eyes closed")
+
+    scav "Suit yourself. Tell him I said hello!"
+
+    jump scavenger_exit
+
+
+label scavenger_own_memories:
+
+    hide screen talksprite
+    show screen talksprite("bjorn neutral")
+
+    ni "Why don't you sell your own memories?"
+
+    hide screen talksprite
+    show screen talksprite("bjorn talk")
+
+    scav "My own? Oh, heavens no!"
+
+    hide screen talksprite
+    show screen talksprite("bjorn neutral")
+
+    ni "Why not? You seem pretty comfortable asking other people to do it."
+
+    hide screen talksprite
+    show screen talksprite("bjorn talk eyes closed")
+
+    "Bjorn gives a little chuckle, though his smile doesn't quite reach his eyes."
+
+    scav "Well, that's different, isn't it?"
+
+    hide screen talksprite
+    show screen talksprite("bjorn neutral")
+
+    ni "How?"
+
+    hide screen talksprite
+    show screen talksprite("bjorn talk")
+
+    scav "A man needs to know what he's worth. And what am I without my memories?"
+
+    scav "Besides, I've spent a long time collecting them. It'd be a shame to throw all that hard work away."
+
+    hide screen talksprite
+    show screen talksprite("bjorn neutral")
+
+    ni "So you just sell other people's?"
+
+    hide screen talksprite
+    show screen talksprite("bjorn talk eyes closed")
+
+    "He shrugs, completely unbothered."
+
+    scav "Someone has to make a living, little miss."
+
+    hide screen talksprite
+    show screen talksprite("bjorn neutral")
+
+    ni "That's a pretty convenient way of looking at it."
+
+    hide screen talksprite
+    show screen talksprite("bjorn talk")
+
+    scav "And a profitable one, too!"
+
+    scav "Now, was there anything else? Or are you finally ready to hear one of my offers?"
+
+    jump scavenger_first_choices
+
+
+label scavenger_exit:
+
+    hide screen talksprite
+    show screen talksprite("bjorn neutral")
+
+    ni "I should go."
+
+    hide screen talksprite
+    show screen talksprite("bjorn talk")
+
+    scav "Of course, of course! Don't let me keep you."
+
+    scav "But do come back if you find yourself in need of a little information."
+
+    hide screen talksprite
+    show screen talksprite("bjorn talk eyes closed")
+
+    scav "Ol' Bjorn is always around!"
 
     hide screen talksprite
     with fade
 
-    jump show_current_world_location 
+    jump show_current_world_location
+ 
 
 label camp_canopy_text:
     "It's so high up... I wonder if anyone has ever slept there."
