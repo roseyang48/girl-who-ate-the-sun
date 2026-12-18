@@ -770,6 +770,8 @@ label throw_memory:
     # choice in which memory to throw goes here
 
     # if this is the last memory, jump to different scene
+    if len(player.memories) == 1:
+        jump fisherman_last_memory
 
     if threwMemory == False:
         show screen talksprite("volya talk")
@@ -958,7 +960,9 @@ label andres_convo:
     if andresTalked == True:
         jump andres_repeat
 
-    "A kindly looking older man sits "
+    "A kindly looking older man sits at the desk. He looks up from his papers as I approach him."
+
+
 
 label andres_repeat:
 
