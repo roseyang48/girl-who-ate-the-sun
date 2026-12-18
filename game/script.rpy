@@ -73,7 +73,7 @@ init python:
             self.memories.remove(item)
         
         def has_memory(self, item) -> bool:
-            return self.memories.contains(item)
+            return item in self.memories
         
         def modify_sunlight(self, amount):
             self.sunlight += amount
@@ -207,7 +207,7 @@ init python:
     ##### TOWN HALL #####
     townhallCorkboard = interactable("sprites/bgsprites/townhall/townhall corkboard %s.png", "townhall_corkboard_text", False)
     townhallAndres = interactable("sprites/bgsprites/townhall/Andres %s.png", "andres_convo", True)
-    townhallMainst = door("sprites/bgsprites/townhall/townhall mainst %s.png", mainstWorld)
+    townhallMainst = door("sprites/bgsprites/townhall/townhall mainst %s.png", landsEndWorld)
     townhallLibrary = door("sprites/bgsprites/townhall/townhall library %s.png", libraryWorld)
     townhallWorld.add_content(townhallCorkboard)
     townhallWorld.add_content(townhallAndres)
@@ -1234,10 +1234,10 @@ label library_window_text:
 
 label raina_convo:
     
-    if player.has_memory(Memory10) and player.has_memory(Memory13):
-        $ rainaKnown = True
-    else:
+    if player.has_memory("Memory10") or player.has_memory("Memory13"):
         $ rainaKnown = False
+    else:
+        $ rainaKnown = True
 
     if rainaTalked == True:
         jump raina_convo_repeat
@@ -1532,13 +1532,13 @@ label raina_convo_help:
 
                 raina "Thank you."
 
-            raina "I only need around 200 more bottles, and then I'll be able to leave."
+            raina "I only need around 100 more bottles, and then I'll be able to leave."
 
             menu:
                 "Donate all sunlight":
                     $ totalDonation += player.sunlight
 
-                    if player.sunlight >= 200 or totalDonation >= 200:
+                    if player.sunlight >= 100 or totalDonation >= 100:
                         jump raina_ending_short
                     else:
                         show screen talksprite ("raina talk smile")
@@ -1599,11 +1599,6 @@ label raina_convo_help:
 
 label raina_convo_repeat:
     
-    if player.has_memory(Memory10) and player.has_memory(Memory13):
-        $ rainaKnown = True
-    else:
-        $ rainaKnown = False
-
     if rainaRejected == True:
         "Better not."
         jump show_current_world_location
@@ -1633,7 +1628,7 @@ label raina_convo_repeat:
                     ni "Yup!"
                     $ totalDonation += player.sunlight
 
-                    if player.sunlight >= 200 or totalDonation >= 200:
+                    if player.sunlight >= 100 or totalDonation >= 100:
                         jump raina_ending_short
                     else:
                         show screen talksprite ("raina talk smile")
@@ -1648,50 +1643,51 @@ label raina_convo_repeat:
                     raina "Alright, no worries. Just let me know."
         else:
             raina "Did you change your mind about helping me?"
-                menu:
-                    "Yes.":
-                        ni "What do you need?"
+            
+            menu:
+                "Yes.":
+                    ni "What do you need?"
 
-                        show screen talksprite ("raina talk")
+                    show screen talksprite ("raina talk")
 
-                        raina "You'll help?"
+                    raina "You'll help?"
 
-                        if rainaKnown == True:
-                            ni "Of course, I'll do anything for you."
+                    if rainaKnown == True:
+                        ni "Of course, I'll do anything for you."
 
-                            "The words exit my mouth before my brain has caught up. I can feel the blush rising."
+                        "The words exit my mouth before my brain has caught up. I can feel the blush rising."
 
-                            "Raina blushes too."
+                        "Raina blushes too."
 
-                            show screen talksprite ("raina talk smile")
+                        show screen talksprite ("raina talk smile")
 
-                            raina "Thanks, love."
-                        else:
-                            ni "I mean... Yeah. I'll do what I can."
+                        raina "Thanks, love."
+                    else:
+                        ni "I mean... Yeah. I'll do what I can."
 
-                            raina "Thank you."
+                        raina "Thank you."
 
-                        raina "I only need around 200 more bottles, and then I'll be able to leave."
+                    raina "I only need around 100 more bottles worth, and then I'll be able to leave."
 
-                        menu:
-                            "Donate all sunlight":
-                                $ totalDonation += player.sunlight
+                    menu:
+                        "Donate all sunlight":
+                            $ totalDonation += player.sunlight
 
-                                if player.sunlight >= 200 or totalDonation >= 200:
-                                    jump raina_ending_short
-                                else:
-                                    show screen talksprite ("raina talk smile")
+                            if player.sunlight >= 100 or totalDonation >= 100:
+                                jump raina_ending_short
+                            else:
+                                show screen talksprite ("raina talk smile")
 
-                                    raina "Thank you, Niamh! This means so much to me."
+                                raina "Thank you, Niamh! This means so much to me."
 
-                                    ni "Hopefully, I can help you get some more. I'll be back soon."
+                                ni "Hopefully, I can help you get some more. I'll be back soon."
                                     
-                            "Don't donate yet":
-                                ni "Alright, I'll see what I can do. I'll be back soon."
-                    "No, sorry.":
-                        ni "No, sorry."
+                        "Don't donate yet":
+                            ni "Alright, I'll see what I can do. I'll be back soon."
+                "No, sorry.":
+                    ni "No, sorry."
 
-                        raina "...It's okay. Let me know if you change your mind."
+                    raina "...It's okay. Let me know if you change your mind."
             
     hide screen talksprite
     jump show_current_world_location
