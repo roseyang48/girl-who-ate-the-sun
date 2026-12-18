@@ -1182,12 +1182,12 @@ label andres_repeat:
 ##########LIBRARY############
 
 label library_bookshelf_text:
-    "Bookshelf"
+    "For such a small town, we sure do have an enormous book collection!"
 
     jump show_current_world_location
 
 label library_window_text:
-    "Window"
+    "You can see the ocean from here. It's much prettier when the sun is out though..."
 
     jump show_current_world_location
 
