@@ -328,12 +328,19 @@ transform move_fish:
 #Game Characters
 define ni = Character('Niamh', color="#000000")
 
+define girl = Character('The Girl', color="#000000")
+
 define col = Character('The Collector', color="#000000")
 
 define scav = Character('The Scavenger', color="#000000")
 
 define fish = Character('The Fisherman', color="#000000")
 
+define mayor = Character('Mayor Andres', color="#000000")
+
+define rai = Character('Raina', color="#000000")
+
+define obs = Character('Kara', color="#000000")
 
 # The game starts here.
 
@@ -345,6 +352,19 @@ label start:
     # fisherman_convo variables
     $ volyaTalked = False
     $ threwMemory = False
+
+    # andres_convo variables
+    $ andresTalked = False
+
+    # raina_convo variables
+    $ rainaTalked = False
+    $ rainaKnown = True
+
+    # scavenger_convo variables
+    $ bjornTalked = False
+
+    # obsessive_convo variables
+    $ karaTalked = False
 
     show screen menu_button
     #jump show_current_world_location
@@ -429,6 +449,8 @@ label emporium_opening:
     show screen expression "shop" pass(collector_stock, "collector_default_exit")
     jump show_current_world_location
 
+#######EMPORIUM########
+
 label emporium_collector_talk:
     "Welcome to my emporium. I hope you find the stock to your liking."
     show screen expression "shop" pass(collector_stock, "collector_default_exit")
@@ -478,35 +500,7 @@ label collector_default_exit:
         col "Return anytime if you do wish to make an exchange."
     jump show_current_world_location
 
-# label emporium:
-
-#     # "The Collector sits silently at her desk."
-#     jump show_current_world_location
-
-
-# label emporium_to_landsend:
-#     scene landsend
-#     with fade
-    
-#     if opening == True:
-        
-#         "I exit the emporium onto the main street. Land's End, I think it's called. My head feels a touch lighter."
-
-#         $ opening = False
-
-#     else:
-
-#         "I exit the emporium to Land's End. Where to now?"
-
-#     jump landsend
-
-
-# label landsend:
-#     jump show_current_world_location
-   
-
-# label camp:
-#     jump show_current_world_location
+#########CAMP###########
 
 label scavenger_convo:
 
@@ -537,67 +531,8 @@ label camp_water_text:
     "Water Text"
     jump show_current_world_location
 
-# label mainst:
-#     "fucking main street babey"
 
-#     menu:
-#         "Go to Land's End":
-#             jump mainst_to_landsend
-#         "Go to Coast":
-#             jump mainst_to_coast
-#         "Go to Wharf":
-#             jump mainst_to_wharf
-#         "Enter House":
-#             "it's locked bastard"
-
-# label mainst_to_landsend:
-#     scene landsend
-#     with fade
-
-#     "I walk across the bridge toward the rest of town."
-
-#     jump landsend
-
-# label mainst_to_coast:
-#     scene coast at large_size
-#     with fade
-
-#     "I climb down the rockface to the coast."
-
-#     jump coast
-
-# label mainst_to_wharf:
-#     scene wharf
-#     with fade
-    
-#     "I walk down the gravel path and across the bridge to the wharf."
-
-#     jump wharf
-
-
-# label coast:
-
-#     # coast interactions go here
-#     # for now it is a menu
-
-#     menu:
-#         "Mushrooms":
-#             "testing"
-#         "Go to Main Street":
-#             jump coast_to_mainst
-
-# label coast_to_mainst:
-#     scene mainst
-#     with fade
-
-#     "I climb up the rock face to the main street."
-
-#     jump mainst
-
-
-# label wharf:
-#     jump show_current_world_location
-
+#######WHARF#########
 
 label wharf_barrel_text:
     "Barrels"
@@ -610,6 +545,9 @@ label wharf_shack_text:
     jump show_current_world_location
 
 label fisherman_convo_1:
+
+    if volyaTalked == True:
+        jump fisherman_convo_repeat
 
     "An older man sits on the edge of the boardwalk. 
     He grips a fishing pole in his hands, although how he is able to catch anything from this high up eludes me."
@@ -902,12 +840,130 @@ label fisherman_convo_repeat:
             show screen talksprite("volya talk")
 
             fish "Well, I'll be here if you change your mind."
-    
+
+    hide screen talksprite 
     jump show_current_world_location
 
 label fisherman_last_memory:
 
-    "This is my last memory."
+    if volyaTalked == False:
+        jump fisherman_last_memory_2
+
+    ni "I think I get it now."
+            
+    show screen talksprite("volya talk")
+
+    fish "I'm glad."
+            
+    show screen talksprite("volya neutral")
+
+    ni "I don't want to stay locked in the past anymore."
+            
+    show screen talksprite("volya talk eyes closed")
+
+    fish "If that's what you want."
+            
+    show screen talksprite("volya neutral")
+
+    "He passes a candle to me. I only have one memory left, one last remnant of the past before I can be free. 
+    Free like the fisherman, free like the birds and the fish."
+
+    menu:
+        "Light the candle.":
+            "This is my last memory... Can I really just throw it away? Just like that?"
+        "No":
+            "No, no, I can't. It's the last connection I have. I stand up."
+
+            ni "No. No it's not."
+            
+            show screen talksprite("volya talk")
+
+            fish "Well, I'll be here if you change your mind."
+    
+            jump show_current_world_location
+    
+    menu:
+        "Yes.":
+            "The past is gone. I don't even remember it, and this is the last thing keeping me tied to something 
+            I can't return to. I light the candle and watch as the past is consumed by the ocean."
+            
+            show screen talksprite("volya talk")
+
+            fish "Why not grab a pole and join me?"
+
+            show screen talksprite("volya neutral")
+
+            girl "Yeah, okay. That sounds nice."
+
+            show screen end_screen()
+
+        "No.":
+            "No, no, I can't. It's the last connection I have. I stand up."
+
+            ni "No. No it's not."
+            
+            show screen talksprite("volya talk")
+
+            fish "Well, I'll be here if you change your mind."
+    
+    jump show_current_world_location
+
+label fisherman_last_memory_2:
+
+    "This is my last memory... Can I really just throw it away? Just like that?"
+    
+    menu:
+        "Yes.":
+            "The past is gone. I don't even remember it, and this is the last thing keeping me tied to something 
+            I can't return to. I light the candle and watch as the past is consumed by the ocean."
+            
+            show screen talksprite("volya talk")
+
+            fish "Don't you feel lighter now?"
+
+            show screen talksprite("volya neutral")
+
+            girl "I do. I really do."
+            
+            show screen talksprite("volya talk")
+
+            fish "That's good, that's good. Why not grab a pole and join me?"
+
+            show screen talksprite("volya neutral")
+
+            girl "Yeah, okay. That sounds nice."
+
+            show screen end_screen()
+
+        "No.":
+            "No, no, I can't. It's the last connection I have. I stand up."
+
+            ni "No. No it's not."
+            
+            show screen talksprite("volya talk")
+
+            fish "Well, I'll be here if you change your mind."
+    
+    jump show_current_world_location
+
+
+#########TOWN HALL#########
+
+label townhall_corkboard_text:
+    "Corkboard"
+    jump show_current_world_location
+
+label andres_convo:
+
+    if andresTalked == True:
+        jump andres_repeat
+
+    "A kindly looking older man sits "
+
+label andres_repeat:
+
+    mayor "Hello again."
+
 
 # DEBUG TEST
 # label test_volya:
