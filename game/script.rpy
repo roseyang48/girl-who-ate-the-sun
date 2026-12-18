@@ -520,27 +520,27 @@ label scavenger_convo:
     jump show_current_world_location 
 
 label camp_canopy_text:
-    "Canopy Text"
+    "It's so high up... I wonder if anyone has ever slept there."
     jump show_current_world_location
 
 label camp_firepit_text:
-    "Firepit text"
+    "A firepit! Nice and toasty."
     jump show_current_world_location
 
 label camp_water_text:
-    "Water Text"
+    "Pescasola only survives because of how many fish are down there..."
     jump show_current_world_location
 
 
 #######WHARF#########
 
 label wharf_barrel_text:
-    "Barrels"
+    "Sometimes the fishermen will roll these for the kids to jump over."
 
     jump show_current_world_location
 
 label wharf_shack_text:
-    "Shack"
+    "They keep all the fishing equipment and the big catches in there. It kinda reeks."
 
     jump show_current_world_location
 
@@ -952,7 +952,7 @@ label fisherman_last_memory_2:
 #########TOWN HALL#########
 
 label townhall_corkboard_text:
-    "Corkboard"
+    "Looks like the annual boat race is coming up soon!"
     jump show_current_world_location
 
 label andres_convo:
