@@ -2127,12 +2127,12 @@ label raina_ending_short:
 ########COAST#############
 
 label coast_crabtrap_text:
-    "Crabtrap"
+    "This doesn't look like it would keep those pinchy monsters trapped very well…"
 
     jump show_current_world_location
 
 label coast_moonlight_text:
-    "Moonlight"
+    "I wonder what moonlight tastes like…"
 
     jump show_current_world_location
 
@@ -2145,12 +2145,12 @@ label coast_mushrooms_text:
 ##########MAIN STREET##########
 
 label mainst_emptyhouse_text:
-    "Empty house"
+    "Nobody's lived there for years..."
 
     jump show_current_world_location
 
 label mainst_sign_text:
-    "Sign"
+    "We Pescasolans really do love us some fish."
     
     jump show_current_world_location
 
@@ -2158,17 +2158,17 @@ label mainst_sign_text:
 #########KARA'S HOUSE#########
 
 label house_bed_text:
-    "House Bed"
+    "It looks barely slept in..."
 
     jump show_current_world_location
 
 label house_memory_text:
-    "House memory"
+    "I can't imagine any single memory could be worth all of this."
 
     jump show_current_world_location
 
 label house_window_text:
-    "house window"
+    "Somehow even the window view here seems bleak."
 
     jump show_current_world_location
 
