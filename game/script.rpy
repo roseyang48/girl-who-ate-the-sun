@@ -1201,7 +1201,11 @@ label raina_convo:
 
     "Her eyes light up when she sees me."
 
+    show screen talksprite("raina talk smile")
+
     raina "Niamh! How are you? Where have you been all this time?"
+
+    show screen talksprite("raina neutral")
 
     "She immediately goes for a hug. Her arms wrapping around me."
 
@@ -1214,14 +1218,211 @@ label raina_convo:
                 "I push her away from me. She stumbles in surprise."
 
                 ni "I'm sorry. Do I know you?"
-            "Return hug."
+
+                show screen talksprite("raina talk")
+
+                raina "Haha, very funny... you are joking, right?"
+
+                show screen talksprite("raina neutral")
+
+                menu:
+                    "I'm not.":
+                        ni "I'm not joking. I don't know you."
+
+                        show screen talksprite("raina talk")
+                
+                        raina "You got rid of me?"
+
+                        show screen talksprite("raina neutral")
+
+                        "She sounds heartbroken. I feel terrible, and I don't even remember her."
+
+                        ni "I just... took on too many memories and I had to get rid of some. 
+                        I didn't realize you were one of them."
+
+                        show screen talksprite("raina talk smile")
+
+                        raina "...That's okay! We can just get to know each other all over again."
+
+                        "Her smile looks forced."
+
+                        show screen talksprite("raina talk smile")
+
+                        raina "I'm Raina. I've known you my whole life. We're.... friends."
+
+                        show screen talksprite("raina neutral")
+
+                        ni "...just friends?"
+
+                        "She looks even sadder now."
+
+                        show screen talksprite("raina talk smile")
+
+                        raina "Maybe more than that."
+
+                        show screen talksprite("raina neutral")
+
+                        ni "Oh..."
+
+                        "I feel my cheeks start to heat. I have no memory of her, but she was clearly important to me."
+
+                        "I look away to hide the blush, and I notice a box full of bottles in the corner."
+
+                        jump raina_convo_bottles
+
+                    "Haha. Just kidding.":
+                        ni "Haha. Just kidding! You got me! I was just joking around."
+
+                        "It sounds fake even to me."
+
+                        ni "Sorry, I do recognize you. Names are just tough right now. My memories are all mixed up."
+
+                        show screen talksprite("raina talk smile")
+
+                        raina "Oh gosh! That's okay!  I'm Raina, we've known each other our whole lives. 
+                        How'd you manage to get your head all twisted up like that, love?"
+
+                        show screen talksprite("raina neutral")
+
+                        ni "I'm not sure, I was hoping the Mayor could help me figure all that out."
+
+                        show screen talksprite("raina talk")
+
+                        raina "Oh, yes, my father is in his office. He'll be so happy to see you again."
+
+                        show screen talksprite("raina neutral")
+
+                        if andresTalked == True:
+                            ni "I've ready spoken with him. He needs to me do something before he can help me."
+
+                            show screen talksprite("raina talk")
+
+                            raina "Oh... you should probably go do that."
+
+                            show screen talksprite ("raina talk smile")
+
+                            raina "Come back if you want to chat."
+                        
+                        else:
+                            ni "Okay, great. I'll go see him now."
+
+                            show screen talksprite("raina talk")
+
+                            raina "Oh. Okay..."
+
+                            show screen talksprite ("raina talk smile")
+
+                            raina "Come back if you want to chat."
+
+            "Return hug.":
+                "I awkwardly return the hug."
+
+                ni "Haha, I'm okay, I've been... around."
+
+                "She pulls away from the hug, and looks at mem in confusion."
+
+                show screen talksprite("raina talk")
+
+                raina "You seem weird... Are you okay?"
+
+                show screen talksprite("raina neutral")
+
+                menu:
+                    "I'm not.":
+                        ni "No, I'm not."
+                        
+                        ni "I just... took on too many memories and I had to get rid of some. 
+                        I didn't realize you were one of them."
+
+                        show screen talksprite("raina talk smile")
+
+                        raina "...That's okay! We can just get to know each other all over again."
+
+                        "Her smile looks forced."
+
+                        show screen talksprite("raina talk smile")
+
+                        raina "I'm Raina. I've known you my whole life. We're.... friends."
+
+                        show screen talksprite("raina neutral")
+
+                        ni "...just friends?"
+
+                        "She looks even sadder now."
+
+                        show screen talksprite("raina talk smile")
+
+                        raina "Maybe more than that."
+
+                        show screen talksprite("raina neutral")
+
+                        ni "Oh..."
+
+                        "I feel my cheeks start to heat. I have no memory of her, but she was clearly important to me."
+
+                        "I look away to hide the blush, and I notice a box full of bottles in the corner."
+
+                        jump raina_convo_bottles
+
+                    "Haha. Just kidding.":
+                        ni "Haha. Just kidding! You got me! I was just joking around."
+
+                        "It sounds fake even to me."
+
+                        ni "Sorry, I do recognize you. Names are just tough right now. My memories are all mixed up."
+
+                        show screen talksprite("raina talk smile")
+
+                        raina "Oh gosh! That's okay!  I'm Raina, we've known each other our whole lives. 
+                        How'd you manage to get your head all twisted up like that, love?"
+
+                        show screen talksprite("raina neutral")
+
+                        ni "I'm not sure, I was hoping the Mayor could help me figure all that out."
+
+                        show screen talksprite("raina talk")
+
+                        raina "Oh, yes, my father is in his office. He'll be so happy to see you again."
+
+                        show screen talksprite("raina neutral")
+
+                        if andresTalked == True:
+                            ni "I've ready spoken with him. He needs to me do something before he can help me."
+
+                            show screen talksprite("raina talk")
+
+                            raina "Oh... you should probably go do that."
+
+                            show screen talksprite ("raina talk smile")
+
+                            raina "Come back if you want to chat."
+                        
+                        else:
+                            ni "Okay, great. I'll go see him now."
+
+                            show screen talksprite("raina talk")
+
+                            raina "Oh. Okay..."
+
+                            show screen talksprite ("raina talk smile")
+
+                            raina "Come back if you want to chat."
 
     $ rainaTalked = True
     jump show_current_world_location
 
+label raina_convo_bottles:
+
+    "bottles"
+
+
 label raina_convo_repeat:
 
-    "Repeat"
+    raina "Hey Niamh. Come to chat?"
+
+    menu:
+        "Yes."
+            
 
     jump show_current_world_location
 
