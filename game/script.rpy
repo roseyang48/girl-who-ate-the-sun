@@ -205,7 +205,7 @@ init python:
     libraryBookshelf = interactable("sprites/bgsprites/library/library bookshelf %s.png", "library_bookshelf_text", False)
     libraryWindow = interactable("sprites/bgsprites/library/library window %s.png", "library_window_text", False)
     libraryRaina = interactable("sprites/bgsprites/library/raina %s.png", "raina_convo", True)
-    libraryTownhall = door("sprites/bgsprites/library/libraryTownhall %s.png", townhallWorld)
+    libraryTownhall = door("sprites/bgsprites/library/library townhall %s.png", townhallWorld)
     libraryWorld.add_content(libraryBookshelf)
     libraryWorld.add_content(libraryWindow)
     libraryWorld.add_content(libraryRaina)
@@ -338,9 +338,9 @@ define fish = Character('The Fisherman', color="#000000")
 
 define mayor = Character('Mayor Andres', color="#000000")
 
-define rai = Character('Raina', color="#000000")
+define raina = Character('Raina', color="#000000")
 
-define obs = Character('Kara', color="#000000")
+define kara = Character('Kara', color="#000000")
 
 # The game starts here.
 
@@ -355,6 +355,7 @@ label start:
 
     # andres_convo variables
     $ andresTalked = False
+    $ questAccepted = False
 
     # raina_convo variables
     $ rainaTalked = False
@@ -962,12 +963,267 @@ label andres_convo:
 
     "A kindly looking older man sits at the desk. He looks up from his papers as I approach him."
 
+    show screen talksprite("andres talk")
 
+    mayor "Niamh? Is that really you? I had heard you were back in town but I hadn't had time to go find you. 
+    I'm so glad you made it back okay! Sit, sit, let's chat."
+
+    show screen talksprite("andres neutral")
+
+    ni "Hello, sir. I am back in Pescasola, but struggling a bit to tell what's really going on. 
+    My memories are a mess... The Collector said I consumed too much sunlight."
+
+    show screen talksprite("andres talk eyes closed")
+
+    mayor "Please Niamh, call me Andres. I'm not sure how much of a mess you mean but I'm absolutely happy 
+    to help. First thing though, have you spoken with Raina? She's been a wreck while you were gone, 
+    poor girl couldn't focus on anything else but worrying about you."
+
+    show screen talksprite("andres neutral")
+
+    if rainaKnown == False:
+        ni "I'm sorry, but who is Raina?"
+    
+        show screen talksprite("andres talk")
+
+        mayor "Oh... She's your..."
+
+        show screen talksprite("andres neutral")
+
+        "He pauses for a long moment. She was probably someone important to me."
+        
+        show screen talksprite("andres talk eyes closed")
+
+        mayor "I'll explain when we work on getting your memories back in order, how's that?"
+
+        show screen talksprite("andres neutral")
+
+        ni "Sure, she sounds nice enough."
+
+        show screen talksprite("andres talk")
+
+        mayor "Before we can get to that though, I need your help with something while 
+        I finish up my tasks for the week, then we can sit down and really hammer out your memory issues."
+        
+        show screen talksprite("andres talk eyes closed")
+
+        mayor "I want to give that my full attention, but I really do need to handle these things before I can do that. 
+        Think you can help?"
+
+        show screen talksprite("andres neutral")
+
+        "I do want to get my memories back in order, but I don't know this man... Can I really trust him?"
+    else:
+        "I feel my cheeks heat suddenly at the mention of Raina."
+        
+        if rainaTalked == True:
+            ni "Oh yes, I did run into her already."
+        
+            show screen talksprite("andres talk eyes closed")
+
+            mayor "Thank goodness, it's been rough seeing my little girl so miserable and not being able to do 
+            anything about it. She always seems to light up when you're around."
+        else:
+            ni "I haven't seen her yet, I should definitely go let her know I'm okay... 
+            well as okay as I can be given the circumstances."
+
+            show screen talksprite("andres talk")
+
+            mayor "Please do, I'm not sure how much longer I can stomach seeing her like that. 
+            Without you around I doubt she'd ever leave that library ever again."
+
+        show screen talksprite("andres talk")
+
+        mayor "In addition to Raina, I need your help with something while 
+        I finish up my tasks for the week, then we can sit down and really hammer out your memory issues."
+        
+        show screen talksprite("andres talk eyes closed")
+
+        mayor "I want to give that my full attention, but I really do need to handle these things before I can do that. 
+        Think you can help?"
+
+        show screen talksprite("andres neutral")
+
+        "I'm glad he's willing to help me with all this. Based on what little memories I have, I think I can trust him."
+
+    menu:
+        "Sure, happy to help.":
+            ni "Sure, happy to help."
+
+            ni "What do you need from me?"
+
+            show screen talksprite("andres talk")
+
+            mayor "One of the villagers, a woman named Kara, has been completely obsessed with preserving one single memory. 
+            Nobody is really sure what it is, but she has been completely entranced by it and doesn't really do 
+            anything other than frantically try to collect more sunlight to preserve it."
+
+            show screen talksprite("andres talk eyes closed")
+            
+            mayor "Honestly, I'm really worried about her."
+
+            show screen talksprite("andres neutral")
+
+            ni "Whatever it is must be super important to her..."
+
+            "I wonder if any of my memories are that important to me. I can't tell anymore."
+
+            ni "But, that does sound pretty bad. How can I help?"
+
+            show screen talksprite("andres talk")
+
+            mayor "I'm honestly not sure. People can struggle with stuff like this for so many different reasons. 
+            Maybe start with just trying to talk to her? 
+            It could end up being much easier to help her if you know what she's so obsessed with."
+
+            show screen talksprite("andres neutral")
+
+            ni "It's worth a shot. I'll give it a try."
+
+            show screen talksprite("andres talk")
+
+            mayor "Thanks, Niamh."
+
+            mayor "She lives in the residental area, just tell her I sent you." 
+            show screen talksprite("andres neutral")
+
+            $ questAccepted = True
+
+        "I'll get back to you on that.":
+            ni "I'll get back to you on that."
+
+            show screen talksprite("andres talk eyes closed")
+
+            mayor "I understand, I'll be here handling all these other tasks when you're ready!"
+            
+            show screen talksprite("andres neutral")
+            
+
+    $ andresTalked = True
+    hide screen talksprite
+    jump show_current_world_location
 
 label andres_repeat:
 
     mayor "Hello again."
 
+    if questAccepted == False:
+        mayor "Are you able to help with that task now?"
+            
+        show screen talksprite("andres neutral")
+
+        menu:
+            "Yes.":
+                "I nod."
+
+                ni "What do you need from me?"
+
+                show screen talksprite("andres talk")
+
+                mayor "One of the villagers, a woman named Kara, has been completely obsessed with preserving one single memory. 
+                Nobody is really sure what it is, but she has been completely entranced by it and doesn't really do 
+                anything other than frantically try to collect more sunlight to preserve it."
+
+                show screen talksprite("andres talk eyes closed")
+                
+                mayor "Honestly, I'm really worried about her."
+
+                show screen talksprite("andres neutral")
+
+                ni "Whatever it is must be super important to her..."
+
+                "I wonder if any of my memories are that important to me. I can't tell anymore."
+
+                ni "But, that does sound pretty bad. How can I help?"
+
+                show screen talksprite("andres talk")
+
+                mayor "I'm honestly not sure. People can struggle with stuff like this for so many different reasons. 
+                Maybe start with just trying to talk to her? 
+                It could end up being much easier to help her if you know what she's so obsessed with."
+
+                show screen talksprite("andres neutral")
+
+                ni "It's worth a shot. I'll give it a try."
+
+                show screen talksprite("andres talk")
+
+                mayor "Thanks, Niamh."
+
+                mayor "She lives in the residental area, just tell her I sent you." 
+                show screen talksprite("andres neutral")
+
+                $ questAccepted = True
+            "Not yet.":
+                ni "Not yet."
+
+                show screen talksprite("andres talk eyes closed")
+
+                mayor "I understand, I'll be here handling all these other tasks when you're ready!"
+            
+                show screen talksprite("andres neutral")
+    else:
+        mayor "Have you spoken to Kara yet?"
+            
+        show screen talksprite("andres neutral")
+
+        ni "Not yet."
+
+        show screen talksprite("andres talk")
+
+        mayor "Let me know when you have. I'll be here."
+            
+        show screen talksprite("andres neutral")
+    
+    hide screen talksprite
+    jump show_current_world_location
+
+
+##########LIBRARY############
+
+label library_bookshelf_text:
+    "Bookshelf"
+
+    jump show_current_world_location
+
+label library_window_text:
+    "Window"
+
+    jump show_current_world_location
+
+label raina_convo:
+    
+    if rainaTalked == True:
+        jump raina_convo_repeat
+    
+    "A young girl sits in a comfortable looking chair. She has a book in her hands, 
+    but quickly puts it down when I approach."
+
+    "Her eyes light up when she sees me."
+
+    raina "Niamh! How are you? Where have you been all this time?"
+
+    "She immediately goes for a hug. Her arms wrapping around me."
+
+    if rainaKnown == False:
+
+        "I hesitate, arms at my side. I don't know this person."
+
+        menu:
+            "Reject the hug.":
+                "I push her away from me. She stumbles in surprise."
+
+                ni "I'm sorry. Do I know you?"
+            "Return hug."
+
+    $ rainaTalked = True
+    jump show_current_world_location
+
+label raina_convo_repeat:
+
+    "Repeat"
+
+    jump show_current_world_location
 
 # DEBUG TEST
 # label test_volya:
