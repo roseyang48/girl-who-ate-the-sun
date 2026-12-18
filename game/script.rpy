@@ -174,13 +174,15 @@ init python:
 
     ##### MAIN STREET ######
     mainstEmptyHouse = interactable("sprites/bgsprites/mainst/mainst emptyhouse %s.png", "mainst_emptyhouse_text", False)
-    mainstSign = interactable("sprites/bgsprites/mainst/mainst emptyhouse %s.png", "mainst_emptyhouse_text", False)
+    mainstSign = interactable("sprites/bgsprites/mainst/mainst sign %s.png", "mainst_sign_text", False)
     mainstKaraHouse = door("sprites/bgsprites/mainst/mainst karahouse %s.png", houseWorld)
     mainstWharf = door("sprites/bgsprites/mainst/mainst wharf %s.png", wharfWorld)
+    mainstCoast = door("sprites/bgsprites/mainst/mainst coast %s.png", coastWorld)
     mainstWorld.add_content(mainstEmptyHouse)
     mainstWorld.add_content(mainstSign)
     mainstWorld.add_content(mainstKaraHouse)
     mainstWorld.add_content(mainstWharf)
+    mainstWorld.add_content(mainstCoast)
 
     ##### COAST #####
     coastCrabtrap = interactable("sprites/bgsprites/coast/coast crabtrap %s.png", "coast_crabtrap_text", False)
@@ -385,6 +387,7 @@ label start:
 
     # obsessive_convo variables
     $ karaTalked = False
+    $ candleOut = False
 
     show screen menu_button
     #jump show_current_world_location
@@ -527,57 +530,49 @@ label collector_default_exit:
 
 label scavenger_convo:
 
-    "There's an older man lurking around the building.
+    "There's an older man lurking around the building."
 
-    He's got a sharp smile and attentive eyes, the second I make eye contact he immediately makes his way over to me."
+    "He's got a sharp smile and attentive eyes, the second I make eye contact he immediately makes his way over to me."
 
     show screen talksprite("bjorn talk")
     with fade
 
     scav "Why hello there, little miss. I have an absolutely amazing deal for you."
 
-    hide screen talksprite
     show screen talksprite("bjorn neutral")
 
     ni "Not interested."
 
-    hide screen talksprite
     show screen talksprite("bjorn talk")
 
     scav "Woah, woah! No need to be so hasty!"
 
     scav "I saw you leaving the Collector's Emporium back there..."
 
-    hide screen talksprite
     show screen talksprite("bjorn neutral")
 
     ni "And?"
 
-    hide screen talksprite
     show screen talksprite("bjorn talk")
 
     scav "And that tells me you've likely got a head full of memories and, presumably, a few questions."
 
     scav "Lucky for you, I'm something of an expert around these parts."
 
-    hide screen talksprite
     show screen talksprite("bjorn neutral")
 
     ni "An expert?"
 
-    hide screen talksprite
     show screen talksprite("bjorn talk eyes closed")
 
     "A sly smirk creeps across the man's wrinkled face."
 
     scav "You'd be surprised what ol' Bjorn knows. Who's leaving, what people are searching for... I hear all kinds of things."
 
-    hide screen talksprite
     show screen talksprite("bjorn neutral")
 
     ni "And what do you want in exchange?"
 
-    hide screen talksprite
     show screen talksprite("bjorn talk eyes closed")
 
     scav "Ah! A clever one."
@@ -586,7 +581,6 @@ label scavenger_convo:
 
     scav "Just one little piece of your past in exchange for a little piece of information."
 
-    hide screen talksprite
     show screen talksprite("bjorn neutral")
 
     ni "Sounds like a scam."
@@ -607,7 +601,6 @@ label scavenger_convo:
 
     jump scavenger_first_choices
 
-
 label scavenger_first_choices:
 
     menu:
@@ -623,7 +616,6 @@ label scavenger_first_choices:
 
         "I'm not interested.":
             jump scavenger_exit
-
 
 label scavenger_information_pitch:
 
@@ -703,7 +695,6 @@ label scavenger_information_pitch:
 
     jump scavenger_first_choices
 
-
 label scavenger_mayor:
 
     hide screen talksprite
@@ -761,7 +752,6 @@ label scavenger_mayor:
     scav "Suit yourself. Tell him I said hello!"
 
     jump scavenger_exit
-
 
 label scavenger_own_memories:
 
@@ -824,7 +814,6 @@ label scavenger_own_memories:
     scav "Now, was there anything else? Or are you finally ready to hear one of my offers?"
 
     jump scavenger_first_choices
-
 
 label scavenger_exit:
 
@@ -2123,27 +2112,89 @@ label raina_ending_short:
     hide screen talksprite
     jump show_current_world_location
 
+
+########COAST#############
+
+label coast_crabtrap_text:
+    "This doesn't look like it would keep those pinchy monsters trapped very well…"
+
+    jump show_current_world_location
+
+label coast_moonlight_text:
+    "I wonder what moonlight tastes like…"
+
+    jump show_current_world_location
+
+label coast_mushrooms_text:
+
+    if player.has_memory("Memory10") or player.has_memory("Memory13"):
+        $ rainaKnown = False
+    else:
+        $ rainaKnown = True
+
+    if rainaKnown == False:
+        "Pretty mushrooms! I wonder if anyone here knows what they're called."
+    else:
+        "Pretty mushrooms! I bet Raina would know exactly what they are."
+
+
+    jump show_current_world_location
+
+
+##########MAIN STREET##########
+
+label mainst_emptyhouse_text:
+    "Nobody's lived there for years..."
+
+    jump show_current_world_location
+
+label mainst_sign_text:
+    "We Pescasolans really do love us some fish."
+    
+    jump show_current_world_location
+
+
 #########KARA'S HOUSE#########
+
+label house_bed_text:
+    "It looks barely slept in..."
+
+    jump show_current_world_location
+
+label house_memory_text:
+    "I can't imagine any single memory could be worth all of this."
+
+    jump show_current_world_location
+
+label house_window_text:
+    "Somehow even the window view here seems bleak."
+
+    jump show_current_world_location
 
 label kara_convo:
 
-    if karaTalked == True:
+    if candleOut == True:
 
         "She no longer wishes to speak to me. But at the very least, I seem to have saved her life."
 
         jump show_current_world_location
 
-    "The house is in a terrible state. Dust covers the furniture, and the walls are cracked and peeling. Old bottles lie scattered across the floor."
+    if karaTalked == False:
+        "The house is in a terrible state. Dust covers the furniture, and the walls are cracked and peeling. 
+        Old bottles lie scattered across the floor."
 
-    "In the middle of the room, a woman sits hunched over, hands clenched around a single candle."
+        "In the middle of the room, a woman sits hunched over, hands clenched around a single candle."
 
-    "Its flame is barely flickering. The wax has almost completely melted away."
+        "Its flame is barely flickering. The wax has almost completely melted away."
+        $ karaTalked = True
 
     show screen talksprite("kara neutral")
-
     with fade
 
-    ni "Hello... Are you Kara?"
+    if questAccepted == True:
+        ni "Hello... Are you Kara?"
+    else:
+        ni "Hello?"
 
     show screen talksprite("kara shock")
 
@@ -2151,7 +2202,21 @@ label kara_convo:
 
     show screen talksprite("kara neutral")
 
-    ni "Yes, the mayor did. Andres. He said you might need some help."
+    if questAccepted == False:
+        ni "No, I just... walked in."
+
+        show screen talksprite("kara shock")
+
+        kara "Get out! Now!"
+
+        show screen talksprite("kara neutral")
+
+        "Maybe I shouldn't talk to her without a good reason..."
+
+        hide screen talksprite
+        jump show_current_world_location
+    else:
+        ni "Yes, the mayor did. Andres. He said you might need some help."
 
     show screen talksprite("kara talk")
 
@@ -2265,7 +2330,12 @@ label kara_convo:
 
             "Then everything disappears into white."
 
+            hide screen talksprite
+            with fade
+
             "When the light finally fades, Kara is gone."
+
+            show screen end_screen()
 
             ## IF IT’S POSSIBLE TO MAKE HER SPRITE DISAPPEAR I THINK THAT COULD BE A COOL ENDING OTHERWISE MAKE THE END STATE HERE!
 
@@ -2321,15 +2391,18 @@ label kara_convo:
 
     "She no longer wishes to speak to me. But at the very least, I seem to have saved her life."
 
-    $ karaTalked = True
+    $ candleOut = True
 
     hide screen talksprite
-
     with fade
 
     show screen end_screen()
 
     jump show_current_world_location
+
+
+
+
 
 
 # DEBUG TEST
