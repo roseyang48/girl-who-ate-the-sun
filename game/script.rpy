@@ -1532,7 +1532,7 @@ label library_window_text:
 
 label raina_convo:
     
-    if player.has_memory("Memory10") or player.has_memory("Memory13"):
+    if player.has_memory(Memory10) == False and player.has_memory(Memory13) == False:
         $ rainaKnown = False
     else:
         $ rainaKnown = True
@@ -1540,6 +1540,7 @@ label raina_convo:
     if rainaTalked == True:
         jump raina_convo_repeat
     
+    $ rainaTalked = True
     "A young girl sits in a comfortable looking chair. She has a book in her hands, 
     but quickly puts it down when I approach."
 
@@ -1726,6 +1727,7 @@ label raina_convo:
 
                         "She hesitates."
 
+                        $ rainaTalked = True
                         jump raina_convo_help
 
                     "Haha. Just kidding.":
@@ -1901,7 +1903,7 @@ label raina_convo_repeat:
         "Better not."
         jump show_current_world_location
 
-    if helpOffered == False:
+    if helpAsked == False:
         raina "Hey Niamh. You have time to chat?"
 
         menu:
@@ -2127,7 +2129,7 @@ label coast_moonlight_text:
 
 label coast_mushrooms_text:
 
-    if player.has_memory("Memory10") or player.has_memory("Memory13"):
+    if player.has_memory(Memory10) == False and player.has_memory(Memory13) == False:
         $ rainaKnown = False
     else:
         $ rainaKnown = True
