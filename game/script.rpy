@@ -177,10 +177,12 @@ init python:
     mainstSign = interactable("sprites/bgsprites/mainst/mainst sign %s.png", "mainst_sign_text", False)
     mainstKaraHouse = door("sprites/bgsprites/mainst/mainst karahouse %s.png", houseWorld)
     mainstWharf = door("sprites/bgsprites/mainst/mainst wharf %s.png", wharfWorld)
+    mainstCoast = door("sprites/bgsprites/mainst/mainst coast %s.png", coastWorld)
     mainstWorld.add_content(mainstEmptyHouse)
     mainstWorld.add_content(mainstSign)
     mainstWorld.add_content(mainstKaraHouse)
     mainstWorld.add_content(mainstWharf)
+    mainstWorld.add_content(mainstCoast)
 
     ##### COAST #####
     coastCrabtrap = interactable("sprites/bgsprites/coast/coast crabtrap %s.png", "coast_crabtrap_text", False)
@@ -2124,7 +2126,17 @@ label coast_moonlight_text:
     jump show_current_world_location
 
 label coast_mushrooms_text:
-    "Mushrooms"
+
+    if player.has_memory("Memory10") or player.has_memory("Memory13"):
+        $ rainaKnown = False
+    else:
+        $ rainaKnown = True
+
+    if rainaKnown == False:
+        "Pretty mushrooms! I wonder if anyone here knows what they're called."
+    else:
+        "Pretty mushrooms! I bet Raina would know exactly what they are."
+
 
     jump show_current_world_location
 
