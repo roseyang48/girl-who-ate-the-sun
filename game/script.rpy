@@ -360,6 +360,10 @@ label start:
     # raina_convo variables
     $ rainaTalked = False
     $ rainaKnown = True
+    $ helpAsked = False
+    $ rainaQuest = False
+    $ totalDonation = 0
+    $ rainaRejected = False
 
     # scavenger_convo variables
     $ bjornTalked = False
@@ -1193,6 +1197,11 @@ label library_window_text:
 
 label raina_convo:
     
+    if player.has_memory(Memory10) and player.has_memory(Memory13):
+        $ rainaKnown = True
+    else:
+        $ rainaKnown = False
+
     if rainaTalked == True:
         jump raina_convo_repeat
     
@@ -1268,7 +1277,17 @@ label raina_convo:
 
                         "I look away to hide the blush, and I notice a box full of bottles in the corner."
 
-                        jump raina_convo_bottles
+                        ni "What are those bottles for?"
+
+                        show screen talksprite ("raina talk")
+
+                        raina "Oh, the bottles..."
+
+                        show screen talksprite ("raina neutral")
+
+                        "She hesitates."
+
+                        jump raina_convo_help
 
                     "Haha. Just kidding.":
                         ni "Haha. Just kidding! You got me! I was just joking around."
@@ -1293,7 +1312,7 @@ label raina_convo:
                         show screen talksprite("raina neutral")
 
                         if andresTalked == True:
-                            ni "I've ready spoken with him. He needs to me do something before he can help me."
+                            ni "I've ready spoken with him. He needs me do something before he can help me."
 
                             show screen talksprite("raina talk")
 
@@ -1362,7 +1381,17 @@ label raina_convo:
 
                         "I look away to hide the blush, and I notice a box full of bottles in the corner."
 
-                        jump raina_convo_bottles
+                        ni "What are those bottles for?"
+
+                        show screen talksprite ("raina talk")
+
+                        raina "Oh, the bottles..."
+
+                        show screen talksprite ("raina neutral")
+
+                        "She hesitates."
+
+                        jump raina_convo_help
 
                     "Haha. Just kidding.":
                         ni "Haha. Just kidding! You got me! I was just joking around."
@@ -1387,7 +1416,7 @@ label raina_convo:
                         show screen talksprite("raina neutral")
 
                         if andresTalked == True:
-                            ni "I've ready spoken with him. He needs to me do something before he can help me."
+                            ni "I've ready spoken with him. He needs me do something before he can help me."
 
                             show screen talksprite("raina talk")
 
@@ -1407,23 +1436,349 @@ label raina_convo:
                             show screen talksprite ("raina talk smile")
 
                             raina "Come back if you want to chat."
+    else:
+        "I can't help but grin. I throw my arms around her and squeeze tight."
+
+        ni "Raina! I've missed you so much."
+
+        raina "You look rough, are you okay?"
+
+        ni "My memories are a mess, the Collector said I consumed too much sunlight.
+        But I'm working on it. How about you?"
+
+        raina "I'm doing better now that you're here, I really missed you too... 
+        I was wondering, if you're not busy, there's something I need to ask you about."
+
+        ni "What's up? Does it have to do with these bottles?"
+
+        "She sighs."
+
+        jump raina_convo_help
+
 
     $ rainaTalked = True
+    hide screen talksprite
     jump show_current_world_location
 
-label raina_convo_bottles:
+label raina_convo_help:
 
-    "bottles"
+    $ helpAsked = True
 
+    show screen talksprite ("raina talk")
 
-label raina_convo_repeat:
+    raina "Truth be told, I'm still trying to save up enough sunlight to get out of here. Did you want to help me?"
 
-    raina "Hey Niamh. Come to chat?"
+    show screen talksprite ("raina neutral")
 
     menu:
-        "Yes."
-            
+        "What do you need?":
+            $ rainaQuest = True
 
+            ni "What do you need?"
+
+            show screen talksprite ("raina talk")
+
+            raina "You'll help?"
+
+            if rainaKnown == True:
+                ni "Of course, I'll do anything for you."
+
+                "The words exit my mouth before my brain has caught up. I can feel the blush rising."
+
+                "Raina blushes too."
+
+                show screen talksprite ("raina talk smile")
+
+                raina "Thanks, love."
+            else:
+                ni "I mean... Yeah. I'll do what I can."
+
+                raina "Thank you."
+
+            raina "I only need around 200 more bottles, and then I'll be able to leave."
+
+            menu:
+                "Donate all sunlight":
+                    $ totalDonation += player.sunlight
+
+                    if player.sunlight >= 200 or totalDonation >= 200:
+                        jump raina_ending_short
+                    else:
+                        show screen talksprite ("raina talk smile")
+
+                        raina "Thank you, Niamh! This means so much to me."
+
+                        ni "Hopefully, I can help you get some more. I'll be back soon."
+                        
+                "Don't donate yet":
+                    ni "Alright, I'll see what I can do. I'll be back soon."
+            
+        "I can't.":
+            ni "I can't. I'm sorry."
+
+            raina "Oh..."
+
+            ni "My memories are a mess right now, and I need to figure that out."
+
+            if andresTalked == False:
+                ni "I think the mayor might be able to help. So I need to talk to him first."
+
+                show screen talksprite ("raina talk")
+
+                raina "Oh... yes, of course. He's upstairs in his office. I think he was hoping to see you, actually."
+
+                show screen talksprite ("raina neutral")
+                
+                ni "Okay, great. I'll go see him now."
+
+                show screen talksprite ("raina talk smile")
+
+                raina "Come back after?"
+
+                show screen talksprite ("raina neutral")
+
+                if rainaKnown == True:
+                    ni "Of course."
+                else:
+                    ni "..."
+            else:
+                ni "The mayor said he'd help me after I did a task for him."
+
+                show screen talksprite ("raina talk")
+
+                raina "Oh... of course. You should probably help him with that."
+
+                raina "Come back after you're done?"
+
+                show screen talksprite ("raina neutral")
+
+                if rainaKnown == True:
+                    ni "Of course."
+                else:
+                    ni "..."
+    
+    hide screen talksprite
+    jump show_current_world_location
+
+label raina_convo_repeat:
+    
+    if player.has_memory(Memory10) and player.has_memory(Memory13):
+        $ rainaKnown = True
+    else:
+        $ rainaKnown = False
+
+    if rainaRejected == True:
+        "Better not."
+        jump show_current_world_location
+
+    if helpOffered == False:
+        raina "Hey Niamh. You have time to chat?"
+
+        menu:
+            "Yes.":
+                "I nod."
+
+                "She smiles."
+
+                raina "Great, I actually have something to ask."
+
+                jump raina_convo_help
+            "No.":
+                ni "No, sorry."
+
+                raina "It's okay, just let me know when you are."
+    else:
+        if rainaQuest == True:
+            raina "Did you bring more sunlight?"
+            
+            menu:
+                "Donate all sunlight":
+                    ni "Yup!"
+                    $ totalDonation += player.sunlight
+
+                    if player.sunlight >= 200 or totalDonation >= 200:
+                        jump raina_ending_short
+                    else:
+                        show screen talksprite ("raina talk smile")
+
+                        raina "Thank you, Niamh!"
+
+                        ni "I'll try and get some more."
+                        
+                "Don't donate yet":
+                    ni "No, not right now."
+
+                    raina "Alright, no worries. Just let me know."
+        else:
+            raina "Did you change your mind about helping me?"
+                menu:
+                    "Yes.":
+                        ni "What do you need?"
+
+                        show screen talksprite ("raina talk")
+
+                        raina "You'll help?"
+
+                        if rainaKnown == True:
+                            ni "Of course, I'll do anything for you."
+
+                            "The words exit my mouth before my brain has caught up. I can feel the blush rising."
+
+                            "Raina blushes too."
+
+                            show screen talksprite ("raina talk smile")
+
+                            raina "Thanks, love."
+                        else:
+                            ni "I mean... Yeah. I'll do what I can."
+
+                            raina "Thank you."
+
+                        raina "I only need around 200 more bottles, and then I'll be able to leave."
+
+                        menu:
+                            "Donate all sunlight":
+                                $ totalDonation += player.sunlight
+
+                                if player.sunlight >= 200 or totalDonation >= 200:
+                                    jump raina_ending_short
+                                else:
+                                    show screen talksprite ("raina talk smile")
+
+                                    raina "Thank you, Niamh! This means so much to me."
+
+                                    ni "Hopefully, I can help you get some more. I'll be back soon."
+                                    
+                            "Don't donate yet":
+                                ni "Alright, I'll see what I can do. I'll be back soon."
+                    "No, sorry.":
+                        ni "No, sorry."
+
+                        raina "...It's okay. Let me know if you change your mind."
+            
+    hide screen talksprite
+    jump show_current_world_location
+
+label raina_ending_short:
+    show screen talksprite ("raina talk")
+
+    raina "This is... this is enough."
+
+    show screen talksprite ("raina neutral")
+
+    "She looks at the bottles of sunlight in disbelief."
+
+    show screen talksprite ("raina talk smile")
+
+    raina "...Niamh. Thank you... you have no idea what this means to me I---"
+
+    show screen talksprite ("raina neutral")
+
+    "She looks up at me and she looks serious in a way I've never seen. She's looking at me like..."
+
+    show screen talksprite ("raina talk")
+
+    raina "You should come with me."
+
+    show screen talksprite ("raina neutral")
+
+    ni "You mean...?"
+
+    if rainaKnown == True:
+
+        "She blushes."
+
+        show screen talksprite ("raina talk")
+
+        raina "I... I know we're friends but.... I like you, Niamh. Let's leave, we can go together and 
+        with the excess of memories you have we can sell them to get by until we settle somewhere new.... 
+        I want you to come with me."
+
+        show screen talksprite ("raina neutral")
+
+        menu:
+            "Accept.":
+                "I feel a matching blush cover my face."
+
+                ni "I think- No, I mean... I like you too. Let's get out of here... together."
+
+                "Her smile is worth all the sunlight in the world."
+
+                show screen end_screen()
+
+            "Reject her.":
+                ni "..."
+
+                ni "I'm sorry, Raina. I can't. You understand why right?"
+
+                show screen talksprite ("raina talk")
+
+                raina "Oh, um. Okay... My father! 
+                He's in his office if you wanted to see him. I have to go now, I'm sorry."
+
+                show screen talksprite ("raina neutral")
+
+                ni "It's not-"
+
+                hide screen talksprite
+                with fade
+                
+                "Raina runs away with heartbroken eyes before I can finish."
+
+                "..."
+
+                "I'll talk to her again, once I've figured out what happened to me."
+
+                $ rainaRejected = True
+    else:
+
+        "She takes a deep breath."
+
+        show screen talksprite ("raina talk")
+
+        raina "Look. I know you don't remember me. But... but I like you Niamh. Let's leave, we can go together and 
+        with the excess of memories you have we can sell them to get by until we settle somewhere new.... 
+        I want you to come with me."
+
+        raina "I want you to know me again."
+
+        "I'm frozen. I don't know what to do. I don't want to make her upset."
+
+        "But I don't know this person."
+
+        menu:
+            "Reject her.":
+                ni "..."
+
+            "Reject her.":
+                ni "..."
+
+            "Reject her.":
+                ni "..."
+
+        ni "I'm sorry. But... I don't remember you."
+
+        "She looks like she expected this, but I can see tears appear in her vision."
+
+        show screen talksprite ("raina talk")
+
+        raina "Okay... um, my father! 
+        He's in his office if you wanted to see him. I have to go now, I'm sorry."
+        
+        show screen talksprite ("raina neutral")
+
+        hide screen talksprite
+        with fade
+
+        "Raina runs away with heartbroken eyes. I don't try and stop her."
+
+        "..."
+
+        "I'm sorry Raina."
+
+        $ rainaRejected = True
+
+    hide screen talksprite
     jump show_current_world_location
 
 # DEBUG TEST
